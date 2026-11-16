@@ -1,30 +1,60 @@
-# 停車場 Neural A*：第一次訓練
+# 視覺式停車導引系統
 
-此專案以 [Neural A* 官方實作](https://github.com/omron-sinicx/neural-astar) 的 CNN 與 Differentiable A* 為模型，以程式合成停車場網格，使用傳統 A* 產生專家路徑，再以搜尋歷史和專家路徑間的 L1 loss 訓練。這是確認環境和訓練流程可執行的初步實驗，不是正式的論文重現或真實停車場效能評估。
+**Vision-Based Parking Guidance** 是三人共同整理程式、實驗與文件的專案。計畫以固定攝影機取得的停車場影像為起點，辨識停車格與使用狀態，轉換成 2D 地圖，並引導使用者前往選定的空車位。
 
-## 執行方式（Windows PowerShell）
+## 計畫目標
 
-```powershell
-cd 'C:\Users\johnn\Desktop\master\computer vision\Neural'
-& '.\env\python.exe' .\train.py
-& '.\env\python.exe' .\inspect_result.py
+計畫書提出以下流程；這些是預定功能，並非目前都已完成：
+
+1. **停車格與占用辨識**：使用傳統電腦視覺偵測停車格，判斷空位、占用或未知狀態。
+2. **2D 地圖**：透過單應性轉換對應影像與平面座標，呈現停車格位置與狀態。
+3. **路線規劃**：在預先定義的車道圖上，以 Dijkstra 演算法規劃入口到所選空位入口點的路線。
+4. **操作介面**：選擇空位、顯示路線，並處理車位狀態變更或無法到達等情況。
+
+初期以 Blender 模擬的單層停車場、固定攝影機與預先定義的車道網路為範圍；車輛定位、動態避障與自動停車不在初期範圍。計畫書中的正式方案以傳統視覺方法為主，不使用深度學習模型。
+
+## 目前進度
+
+| 內容 | 狀態 |
+| --- | --- |
+| [Neural A* 停車網格實驗](experiments/neural-astar/README.md) | 已有初步訓練與結果檢視程式，用於確認流程可執行 |
+| 停車格辨識、2D 地圖、Dijkstra 導引與介面 | 計畫中，尚未在此 repository 實作 |
+
+Neural A* 使用深度學習，是獨立的探索性實驗，與計畫書的傳統視覺及 Dijkstra 正式方案不同；目前結果不能代表完整系統效能。
+
+## 專案結構
+
+```text
+.
+├── README.md                 # 計畫概覽與合作方式
+├── experiments/
+│   └── neural-astar/         # 現有的停車網格探索實驗
+└── .gitignore                # 排除快取、環境與訓練輸出
 ```
 
-預設產生 100 筆訓練資料與 20 筆驗證資料、16×16 網格、batch size 4、訓練 1 epoch；有 CUDA 時自動使用 GPU。可用 `& '.\env\python.exe' .\train.py --help` 查看參數，例如 `--epochs 3 --batch-size 4 --train-count 200`。每次執行會覆寫 `outputs` 下同名檔案，需要保留的實驗請先自行複製。
+其他組員可依功能或實驗在 `experiments/` 新增資料夾，並附上 README，說明用途、依賴套件、資料來源及執行方式。等模組介面確定後，再共同規劃整合程式的位置。
 
-`env` 是使用 Conda 建立的獨立環境（Python 3.10），可直接使用上述路徑執行，無須啟動 base。此電腦既有 `conda.bat`／`conda.exe` 的啟動器目前有錯誤，但 base 的 Python 模組 `C:\Users\johnn\Anaconda3\python.exe -m conda` 可運作；本專案不修改原安裝。新環境透過 pip 安裝 PyTorch 2.5.1 + CUDA 12.4 及 `requirements.txt`。
+## 開始使用
 
-## 輸出
+接受 repository 邀請後，在終端機下載專案：
 
-- `outputs/train.npz`、`outputs/val.npz`：每筆的地圖、起點、終點與 A* 專家路徑；1 表示可通行，0 表示障礙物。
-- `outputs/model.pt`：訓練好的模型參數及設定。
-- `outputs/metrics.json`：訓練和驗證 loss、使用裝置及每個 epoch 時間。
-- `outputs/example.png`、`outputs/example.json`：單筆驗證範例的視覺化及路徑檢查；這不是整體成功率。
+```bash
+git clone https://github.com/YuShen-H/vision-based-parking-guidance.git
+cd vision-based-parking-guidance
+```
 
-訓練集與驗證集使用不同亂數種子生成；目前生成器只提供簡化的停車格、車道和障礙物。正式測試時應另外建立獨立且具有不同佈局的測試集，確認沒有重複場景，再統計成功率、路徑長度、搜尋節點及規劃時間。單一 smoke test 不能證明泛化能力或優於 A*。
+目前可執行的程式及安裝步驟請參考 [Neural A* 實驗說明](experiments/neural-astar/README.md)。
 
-官方實作使用八方向移動、斜向和水平／垂直移動均為一步，且允許通過障礙物角落；專家 A* 以相同規則產生最短路徑。這只是網格上的簡化假設，不代表車輛寬度、轉彎半徑或實際可行軌跡。
+## 合作方式
 
-## 上游來源
+1. 開始工作前，先更新本機 `main`：`git switch main`、`git pull`。
+2. 為工作建立分支，例如 `git switch -c feature/occupancy-detection`。
+3. 完成後提交並推送分支，在 GitHub 開啟 Pull request，說明修改內容及測試方式。
+4. 邀請組員檢查，確認後合併至 `main`；下次開始前再次更新 `main`。
 
-`neural-astar-upstream/` 複製官方專案 `minimal` 分支的 Python 原始碼與 LICENSE，版本 `473edbbd7d20df3e2440b55989f87e720be2d06e`。為減少首次安裝套件，僅將 `segmentation_models_pytorch` 的 import 移到 Unet 使用時才載入；目前訓練使用 CNN，不需要 Unet。`train.py` 與 `inspect_result.py` 是本專案另外建立的資料及執行流程。
+請避免提交個人環境、密碼及大型資料集或模型檔；資料來源與取得方式可記錄在各模組 README。`outputs/` 是可重新產生的訓練輸出，預設不納入版本控制。
+
+## 參考來源
+
+- [Neural A* 官方實作](https://github.com/omron-sinicx/neural-astar)：現有探索實驗使用的上游程式與授權資訊，詳見實驗說明。
+- 計畫方向整理自小組的 [Final Project Proposal](https://drive.google.com/file/d/1_Esi26kXhfLv3vO-kMUXLmp9NAH_SKyv/view)。計畫內容及分工可隨小組討論更新。
