@@ -1,0 +1,22 @@
+{
+  "version": "V4_ANGLED_60",
+  "angle_deg": 60.0,
+  "total_slots": 48,
+  "occupied": 38,
+  "zones": [
+    "A",
+    "B"
+  ],
+  "scale": 0.2,
+  "origin": [
+    -1.0,
+    -9.0,
+    0.0
+  ],
+  "entry": "ENTRY",
+  "exit": "EXIT",
+  "route_nodes": 143,
+  "route_edges": 239,
+  "reachable_slots": 48,
+  "example_destination": "R01_S08"
+}
