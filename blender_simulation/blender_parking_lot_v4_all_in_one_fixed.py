@@ -5,14 +5,17 @@
 # All generated v4 geometry belongs to one collection/controller.
 # Existing v2/v3 generated collections are preserved; optionally hidden.
 
-import bpy
+import argparse
 import csv
 import json
 import math
 import os
 import random
 import heapq
+import sys
 from collections import defaultdict
+
+import bpy
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
@@ -52,6 +55,12 @@ CAMERA_TARGET_FRACTION = 0.43
 RESOLUTION_X, RESOLUTION_Y = 1280, 720
 RENDER_ALL_CAMERAS = True
 SUN_ENERGY, WORLD_STRENGTH, EXPOSURE = 1.8, 0.55, -0.40
+
+cli = argparse.ArgumentParser(description="Render the angled parking scene and export its layout.")
+cli.add_argument("--output-dir")
+cli.add_argument("--hide-example-route", action="store_true")
+args = cli.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+SHOW_EXAMPLE_ROUTE = SHOW_EXAMPLE_ROUTE and not args.hide_example_route
 
 assert 0 < ANGLE_DEG < 90
 assert PARKING_SCALE > 0 and SLOTS_PER_ROW > 0
@@ -462,7 +471,7 @@ if example_destination:
 # ========================== 7. OUTPUT CSV / JSON ==========================
 blend_path = bpy.data.filepath
 base_dir = os.path.dirname(blend_path) if blend_path else os.path.expanduser('~/Desktop')
-output_dir = os.path.join(base_dir, OUTPUT_FOLDER)
+output_dir = os.path.abspath(args.output_dir or os.path.join(base_dir, OUTPUT_FOLDER))
 os.makedirs(output_dir, exist_ok=True)
 
 
@@ -554,6 +563,11 @@ world_max_x,world_max_y,_ = world_xyz(LOT_MAX_X,LOT_MAX_Y)
 world_center_x = (world_min_x + world_max_x)/2
 world_center_y = (world_min_y + world_max_y)/2
 world_ground_z = world_xyz(0,0,GROUND_THICKNESS)[2]
+ground_surface_z = world_xyz(0, 0, GROUND_THICKNESS / 2)[2]
+ground_world_corners = [
+    [world_min_x, world_max_y], [world_max_x, world_max_y],
+    [world_max_x, world_min_y], [world_min_x, world_min_y],
+]
 
 camera_specs = [
     ('Parking_Cam_Front_Left', world_min_x-CAMERA_OUTSIDE_MARGIN_WORLD,
@@ -580,10 +594,17 @@ for name,x,y in camera_specs:
     cam.rotation_euler = (target-cam.location).to_track_quat('-Z','Y').to_euler()
     cameras.append((cam,target))
 
+bpy.context.view_layer.update()
 camera_meta = []
 for cam,target in cameras:
+    image_ground_corners = []
+    for x, y in ground_world_corners:
+        point = world_to_camera_view(scene, cam, Vector((x, y, ground_surface_z)))
+        image_ground_corners.append([point.x * RESOLUTION_X - .5,
+                                     (1 - point.y) * RESOLUTION_Y - .5])
     camera_meta.append({
         'name':cam.name,
+        'image':cam.name+'.png',
         'position_world':list(cam.location),
         'rotation_euler_rad':list(cam.rotation_euler),
         'target_world':list(target),
@@ -591,10 +612,13 @@ for cam,target in cameras:
         'sensor_width_mm':cam.data.sensor_width,
         'matrix_world':[[float(v) for v in row] for row in cam.matrix_world],
         'resolution':[RESOLUTION_X,RESOLUTION_Y],
+        'image_ground_corners': image_ground_corners,
     })
 
 with open(os.path.join(output_dir,'camera_metadata.json'),'w',encoding='utf-8') as f:
     json.dump({'version':VERSION,'cameras':camera_meta,
+               'ground_world_corners': ground_world_corners,
+               'example_route_visible': SHOW_EXAMPLE_ROUTE,
                'camera_height_world':CAMERA_HEIGHT_WORLD,
                'camera_target_fraction':CAMERA_TARGET_FRACTION,
                'rendered':RENDER_ALL_CAMERAS},f,ensure_ascii=False,indent=2)

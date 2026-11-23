@@ -4,3 +4,5 @@ outputs/
 .env
 .venv/
 env/
+.DS_Store
+runs/
