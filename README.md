@@ -2,40 +2,29 @@
 
 **Vision-Based Parking Guidance** 是三人共同整理程式、實驗與文件的專案。計畫以固定攝影機取得的停車場影像為起點，辨識停車格與使用狀態，轉換成 2D 地圖，並引導使用者前往選定的空車位。
 
-## 執行 Lot 4 整合展示
+## Lot 4 整合狀態
 
-在 repository 根目錄執行以下 PowerShell 指令。建議使用 Python 3.10 至 3.13。
+目前成果頁暫停，正式的 U-Net 與 ConvNeXt 辨識待組員權重或同一組相機原圖的推論結果。取得這些資料和組員的 Neural A* checkpoint 後，可在 repository 根目錄用 PowerShell 執行。
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m parking_guidance
-```
-
-程式會在終端顯示五個執行步驟，並在 `outputs/lot4-<時間>/` 產生 `index.html`。用瀏覽器開啟即可切換原圖、俯視拼接、相機覆蓋、車位和路線。選擇不同空位會即時更新路線。使用 `--slot R01_S01` 可以在執行時指定車位，使用 `--output outputs/my-lot4` 可以指定新的輸出資料夾。
-
-預設讀取 `samples/lot4/` 的四張 Blender 渲染圖、場景真值和 `routes_v4.json`。路線由原本的 Blender Lot 4 規劃程式沿有向車道圖產生，從 `ENTRY` 經過車位入口後抵達車位中心。展示程式依占用狀態挑出可用路線。首次執行可得到 48 格車位，其中 10 格為可到達空位。報告也保留 `slots.json`、`routes.json`、`lot-4-map.json` 與靜態路線圖。
-
-### 用模型或既有偵測結果更新占用狀態
-
-安裝額外套件並提供組員訓練的 MultiTask U-Net 與 ConvNeXt-Tiny 權重。
-
-```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-detector.txt
 .\.venv\Scripts\python.exe -m parking_guidance `
   --model path\to\best_multitask_unet.pt `
-  --convnext path\to\convnext_tiny.pt
+  --convnext path\to\convnext_tiny.pt `
+  --neural-astar-model path\to\neural_astar_model.pt
 ```
 
-已有同一組原圖的推論輸出時，可改用 `--predictions path\to\predictions.json`。程式將各相機的車位框投影到 BEV，與場景車位多邊形比對並取得固定 ID。沒有分類、信心不足或相機間分類衝突的車位會標成未知。省略 `--convnext` 仍能產生車位框和熱圖，此時占用狀態為未知。
+已有同一組原圖的正式推論輸出時，以 `--predictions path\to\predictions.json` 取代 `--model` 和 `--convnext`。各相機的偵測框會投影到俯視圖並對應場景車位 ID。沒有分類、信心不足或不同相機間分類衝突的車位會標成未知。須有可確認的占用結果才會產生 `index.html`。
 
-若要重建範例輸入，可使用 Blender 5.2 或相容版本。建議匯出到新資料夾，再以 `--scene` 指到該資料夾，讓相機圖、場景 CSV 和規劃結果使用同一次匯出的資料。
+預設的 `samples/lot4/` 提供相機原圖、投影資料與有向車道。A* 和 Neural A* 都沿同一組合法車道連線，對已辨識的空位進行比較。成果頁可切換規劃器，並顯示每條路線的距離與搜尋節點數。`--slot R01_S01` 可指定車位，`--output outputs/my-lot4` 可指定新的輸出資料夾。
+
+若要重建範例輸入，可使用 Blender 5.2 或相容版本。匯出後，將 `--scene outputs/lot4-source` 加到上方整合指令，並使用該組相機影像的辨識結果。
 
 ```powershell
 blender --background --factory-startup --python-exit-code 1 `
   --python blender_simulation/blender_parking_lot_v4_all_in_one_fixed.py -- `
   --output-dir outputs/lot4-source --hide-example-route
-.\.venv\Scripts\python.exe -m parking_guidance --scene outputs/lot4-source
 ```
 
 ## 計畫目標
@@ -53,8 +42,8 @@ blender --background --factory-startup --python-exit-code 1 `
 
 | 內容 | 狀態 |
 | --- | --- |
-| Lot 4 整合展示 | 可從原始相機圖產生俯視圖與車位狀態，再疊上 Blender 匯出的導引路線 |
-| [停車格與占用推論](experiments/occupancy-detection/README.md) | 支援模型權重或既有 JSON。預設展示採 Blender 場景真值 |
+| Lot 4 正式成果 | 待組員的車位定位和占用辨識驗證 |
+| [停車格與占用推論](experiments/occupancy-detection/README.md) | 支援組員模型權重或同一組原圖的推論 JSON |
 | [Neural A* 停車網格實驗](experiments/neural-astar/README.md) | 已有初步訓練與結果檢視程式，用於確認流程可執行 |
 
 Neural A* 實驗對應計畫書中規劃的路徑搜尋研究，目前仍是初步流程測試，結果不能代表完整系統效能。

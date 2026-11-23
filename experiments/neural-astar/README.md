@@ -34,4 +34,6 @@ PyTorch 安裝版本與 CUDA 支援取決於個人環境；上述指令可先用
 
 ## 上游來源
 
-`neural-astar-upstream/` 包含 [Neural A* 官方專案](https://github.com/omron-sinicx/neural-astar) `minimal` 分支的 Python 原始碼與 LICENSE，版本為 `473edbbd7d20df3e2440b55989f87e720be2d06e`。唯一的上游程式修改是將 `segmentation_models_pytorch` 延遲到使用 Unet 時載入；目前的 CNN 訓練不需要該套件。`train.py` 和 `inspect_result.py` 是本專案建立的資料與執行流程。
+`neural-astar-upstream/` 包含 [Neural A* 官方專案](https://github.com/omron-sinicx/neural-astar) `minimal` 分支的 Python 原始碼與 LICENSE，版本為 `473edbbd7d20df3e2440b55989f87e720be2d06e`。本專案資料夾將 `segmentation_models_pytorch` 延遲到使用 Unet 時載入，並允許 Lot 4 推論時傳入有向車道連線。`train.py` 和 `inspect_result.py` 仍以原有八鄰網格執行。
+
+`compare_lot_routes.py` 將場景節點映射到格網供現有模型讀取，並保留車道的有向連線及各節點的獨立身分。A* 以場景邊權重計算距離，Neural A* 沿相同連線使用模型的成本圖。整合以相同場景距離與搜尋節點數呈現兩條路線。合成網格的 checkpoint 可用於流程測試，正式結果需在選定的場景與起終點驗證。

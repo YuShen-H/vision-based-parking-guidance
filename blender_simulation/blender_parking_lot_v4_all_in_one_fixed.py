@@ -504,19 +504,6 @@ write_csv('route_edges_v4.csv',edges,list(edges[0].keys()))
 write_csv('example_route_v4.csv',example_route,
           ['step','node_id','world_x','world_y','world_z'])
 
-# Export the existing planner's results so consumers can apply their own occupancy data.
-routes_by_slot = {
-    rec['slot_id']: {
-        'target_node_id': rec['target_node_id'],
-        'distance_world': distances[rec['target_node_id']],
-        'node_ids': reconstruct('ENTRY', rec['target_node_id'], previous),
-    }
-    for rec in reachable_slots
-}
-with open(os.path.join(output_dir, 'routes_v4.json'), 'w', encoding='utf-8') as f:
-    json.dump({'algorithm': 'Dijkstra', 'source_node': 'ENTRY', 'routes': routes_by_slot},
-              f, indent=2, allow_nan=False)
-
 # ========================== 8. LOW-ANGLE CAMERA SETUP ==========================
 scene = bpy.context.scene
 scene.render.engine = 'BLENDER_EEVEE'   # Blender 5.3

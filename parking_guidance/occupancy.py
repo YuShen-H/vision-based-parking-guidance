@@ -12,10 +12,8 @@ import numpy as np
 def run_detector(script, images, model, convnext, output):
     command = [
         sys.executable, "-u", str(script), "--images", *map(str, images),
-        "--model", str(model), "--out", str(output),
+        "--model", str(model), "--convnext", str(convnext), "--out", str(output),
     ]
-    if convnext:
-        command.extend(("--convnext", str(convnext)))
     subprocess.run(command, check=True)
     return output / "predictions.json"
 

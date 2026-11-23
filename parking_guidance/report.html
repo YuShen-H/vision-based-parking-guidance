@@ -115,6 +115,11 @@
       <h2>選擇目的地</h2>
       <label for="target">可到達的空位</label>
       <select id="target"></select>
+      <label for="algorithm">路徑規劃</label>
+      <select id="algorithm">
+        <option value="astar">A*</option>
+        <option value="neural_astar">Neural A*</option>
+      </select>
       <p id="route-status" aria-live="polite"></p>
       <dl>
         <dt>地面影像覆蓋率</dt><dd id="coverage"></dd>
@@ -124,7 +129,8 @@
         <dt>可到達空位</dt><dd id="reachable"></dd>
       </dl>
       <div class="links">
-        <a href="04-route.png">初始路線 PNG</a>
+        <a href="04-route.png">A* 路線圖</a>
+        <a href="04-neural-route.png">Neural A* 路線圖</a>
         <a href="routes.json">路線 JSON</a>
         <a href="slots.json">車位 JSON</a>
         <a href="summary.json">執行摘要</a>
@@ -136,14 +142,14 @@
 <script>
   const data = JSON.parse(document.getElementById("run-data").textContent);
   const get = (id) => document.getElementById(id);
-  const sourceLabels = {ground_truth: "占用資料  /  Blender 真值", predictions: "占用資料  /  偵測 JSON", model: "占用資料  /  模型推論"};
+  const sourceLabels = {predictions: "占用資料  /  匯入的偵測結果", model: "占用資料  /  模型推論"};
   const stages = {
     cameras: ["01-camera-views.jpg", "四台固定相機的原始畫面。"],
     bev: ["lot-4-mosaic.png", "使用地面投影矩陣拼成的俯視圖。"],
     coverage: ["02-coverage.png", "顏色越亮代表覆蓋相機越多。紅色是地面上未被覆蓋的位置。"],
     detector: ["", "各相機的推論多邊形與中心點熱圖。"],
     slots: ["03-slots.png", "以共同俯視座標顯示每格車位的狀態。"],
-    route: ["03-slots.png", "白點是入口。藍線由 Blender 場景匯出，末端是所選車位的中心。"],
+    route: ["03-slots.png", "白點是入口，藍線沿單行車道抵達所選車位的中心。"],
   };
   const messages = {
     target_occupied: "指定車位目前占用。",
@@ -152,6 +158,7 @@
     no_available_route: "目前沒有可到達的已確認空位。",
   };
   const target = get("target");
+  const algorithm = get("algorithm");
   const detectorImage = get("detector-image");
   const overlay = get("route-overlay");
   const preview = get("preview");
@@ -165,9 +172,7 @@
   get("detector-tab").hidden = !data.has_detector_images;
   detectorImages.forEach((file, i) => detectorImage.add(new Option(labels[i % 4] + (i < 4 ? "車位框" : "熱圖"), file)));
   target.add(new Option(data.selected_slot ? "請選擇車位" : "尚無選定車位", ""));
-  for (const [slot, route] of Object.entries(data.routes)) {
-    target.add(new Option(slot + "（" + route.distance_world.toFixed(2) + " 場景單位）", slot));
-  }
+  for (const slot of Object.keys(data.routes)) target.add(new Option(slot, slot));
   target.value = data.selected_slot || "";
   target.disabled = Object.keys(data.routes).length === 0;
   overlay.setAttribute("viewBox", "0 0 " + data.canvas.join(" "));
@@ -175,7 +180,7 @@
   get("entry").setAttribute("cy", data.entry[1]);
 
   function showRoute() {
-    const route = data.routes[target.value];
+    const route = data.routes[target.value]?.[algorithm.value];
     const points = route ? route.map_xy : [];
     const coordinates = points.map(point => point.join(",")).join(" ");
     get("outline").setAttribute("points", coordinates);
@@ -188,7 +193,8 @@
       destination.setAttribute("cy", end[1]);
     }
     get("route-status").textContent = route
-      ? data.source_node + " → " + target.value + " · " + route.distance_world.toFixed(2) + " 場景單位"
+      ? data.source_node + " → " + target.value + " · " + route.distance_world.toFixed(2)
+        + " 場景單位 · 搜尋 " + route.expanded_nodes + " 個節點"
       : messages[data.status] ?? "選擇空位以顯示路線。";
   }
 
@@ -205,6 +211,7 @@
 
   for (const button of stageButtons) button.addEventListener("click", () => showStage(button.dataset.stage));
   target.addEventListener("change", () => { showRoute(); showStage("route"); });
+  algorithm.addEventListener("change", () => { showRoute(); showStage("route"); });
   detectorImage.addEventListener("change", () => showStage("detector"));
   showRoute();
   showStage("route");

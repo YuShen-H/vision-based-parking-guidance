@@ -10,13 +10,14 @@ import cv2
 import numpy as np
 
 from .occupancy import read_predictions, run_detector
-from .planning import read_layout, read_scene_routes
+from .planning import read_layout
 from .visuals import camera_contact_sheet, camera_coverage, draw_route, draw_slots, write_report
 
 
 ROOT = Path(__file__).resolve().parents[1]
 BEV = ROOT / "experiments" / "parking-bev"
 DETECTOR = ROOT / "experiments" / "occupancy-detection" / "predict_multitask_unet.py"
+NEURAL_ASTAR = ROOT / "experiments" / "neural-astar"
 sys.path.insert(0, str(BEV))
 from build_map import project, read_image, save_image, stitch_lot, write_json
 
@@ -54,8 +55,9 @@ def load_scene(scene):
 def run(args):
     print("[1/5] Loading four Blender camera views and the scene layout", flush=True)
     metadata, paths, images, config, world_to_map = load_scene(args.scene.resolve())
+    if metadata.get("example_route_visible") is not False:
+        raise ValueError("Export the Blender input images with --hide-example-route before running guidance.")
     slots, nodes, graph = read_layout(args.scene)
-    scene_routes = read_scene_routes(args.scene, slots, graph)
     if args.slot and args.slot not in slots:
         raise ValueError(f"Unknown parking slot: {args.slot}")
     output = args.output or ROOT / "outputs" / f"lot4-{datetime.now().strftime('%Y%m%d-%H%M%S-%f')}"
@@ -75,22 +77,20 @@ def run(args):
     print("[3/5] Mapping occupancy to the scene's parking IDs", flush=True)
     slot_pixels = {slot_id: project(slot.polygon, world_to_map) for slot_id, slot in slots.items()}
     prediction_path = args.predictions
-    evidence = {}
     if args.model:
         prediction_path = run_detector(
-            DETECTOR, paths.values(), args.model.resolve(),
-            args.convnext.resolve() if args.convnext else None, output / "detection",
+            DETECTOR, paths.values(), args.model.resolve(), args.convnext.resolve(),
+            output / "detection",
         )
-    if prediction_path:
-        source = "model" if args.model else "predictions"
-        transforms = {camera: np.asarray(matrix) for camera, matrix in map_data["camera_to_map"].items()}
-        states, evidence = read_predictions(
-            prediction_path, {camera: path.name for camera, path in paths.items()},
-            transforms, slot_pixels,
-        )
-    else:
-        source = "ground_truth"
-        states = {slot_id: slot.state for slot_id, slot in slots.items()}
+    source = "model" if args.model else "predictions"
+    transforms = {camera: np.asarray(matrix) for camera, matrix in map_data["camera_to_map"].items()}
+    states, evidence = read_predictions(
+        prediction_path, {camera: path.name for camera, path in paths.items()},
+        transforms, slot_pixels,
+    )
+    counts = Counter(states.values())
+    if counts["empty"] + counts["occupied"] == 0:
+        raise ValueError("No occupancy predictions were confirmed. A result page was not generated.")
     write_json(output / "slots.json", [{
         "slot_id": slot_id, "occupancy": states[slot_id], "source": source,
         "map_polygon": slot_pixels[slot_id].round(3).tolist(),
@@ -99,26 +99,30 @@ def run(args):
     } for slot_id, slot in slots.items()])
     overlay = draw_slots(mosaic, slot_pixels, states)
     save_image(output / "03-slots.png", overlay)
-    counts = Counter(states.values())
     print(f"      {source}: {counts['empty']} free, {counts['occupied']} occupied, "
           f"{counts['unknown']} unknown", flush=True)
 
-    print("[4/5] Selecting routes exported by the Blender scene", flush=True)
+    print("[4/5] Comparing the team's A* and Neural A* on directed parking lanes", flush=True)
+    sys.path.insert(0, str(NEURAL_ASTAR))
+    from compare_lot_routes import LotRouteComparison
+
+    planner = LotRouteComparison(nodes, graph, metadata["ground_world_corners"], slots, args.neural_astar_model)
+    source_node = "ENTRY"
     routes = {}
-    available = sorted(
-        ((slot_id, route) for slot_id, route in scene_routes["routes"].items()
-         if states[slot_id] == "empty"),
-        key=lambda item: item[1]["distance_world"],
-    )
-    for slot_id, route in available:
-        world_path = [nodes[node_id] for node_id in route["node_ids"]]
+    for slot_id, slot in slots.items():
+        if states[slot_id] != "empty":
+            continue
+        comparison = planner.compare(source_node, slot)
+        if comparison is None:
+            continue
+        for route in comparison.values():
+            world_path = [nodes[node_id] for node_id in route["node_ids"]]
+            route["map_xy"] = project(world_path, world_to_map).round(3).tolist()
         routes[slot_id] = {
-            **route,
-            "access_node_id": slots[slot_id].access_node_id,
-            "map_xy": project(world_path, world_to_map).round(3).tolist(),
-            "world_xy": [list(point) for point in world_path],
+            "access_node_id": slot.access_node_id, "target_node_id": slot.target_node_id,
+            **comparison,
         }
-    source_node = scene_routes["source_node"]
+    routes = dict(sorted(routes.items(), key=lambda item: item[1]["astar"]["distance_world"]))
     entrance = project([nodes[source_node]], world_to_map)[0].round(3).tolist()
     target = args.slot or next(iter(routes), None)
     if target not in routes:
@@ -130,12 +134,14 @@ def run(args):
     else:
         status = "no_available_route"
     route_data = {
-        "algorithm": scene_routes["algorithm"], "source_node": source_node,
-        "routing_source": "blender_scene_export", "requested_slot": args.slot,
+        "algorithms": ["A*", "Neural A*"], "source_node": source_node,
+        "requested_slot": args.slot,
         "selected_slot": target, "status": status, "routes": routes,
     }
     write_json(output / "routes.json", route_data)
-    save_image(output / "04-route.png", draw_route(overlay, routes, target, entrance))
+    for algorithm, filename in (("astar", "04-route.png"), ("neural_astar", "04-neural-route.png")):
+        route = routes[target][algorithm] if target else None
+        save_image(output / filename, draw_route(overlay, route, target, entrance))
 
     print("[5/5] Writing the interactive report and run summary", flush=True)
     summary = {
@@ -157,25 +163,32 @@ def run(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run the four-camera Lot 4 parking-guidance demo.")
+    parser = argparse.ArgumentParser(description="Generate Lot 4 guidance from parking occupancy predictions.")
     parser.add_argument("--scene", type=Path, default=ROOT / "samples" / "lot4",
                         help="Lot 4 camera images and CSV/JSON exported together from Blender")
     parser.add_argument("--output", type=Path, help="New directory for this run")
     parser.add_argument("--slot", help="A fixed Blender parking ID, e.g. R01_S01")
     source = parser.add_mutually_exclusive_group()
-    source.add_argument("--predictions", type=Path, help="Replay the detector's predictions.json")
+    source.add_argument("--predictions", type=Path, help="Use the detector's results from the same scene images")
     source.add_argument("--model", type=Path, help="Run the trained MultiTask U-Net checkpoint")
-    parser.add_argument("--convnext", type=Path, help="Optional trained ConvNeXt occupancy checkpoint")
+    parser.add_argument("--convnext", type=Path, help="Trained ConvNeXt occupancy checkpoint (required with --model)")
+    parser.add_argument("--neural-astar-model", type=Path, help="Checkpoint from the team's Neural A* training")
     args = parser.parse_args()
+    if not args.model and not args.predictions:
+        parser.error("The result page requires --model and --convnext, or --predictions from the same scene.")
+    if args.model and not args.convnext:
+        parser.error("--model requires --convnext to produce occupancy predictions")
     if args.convnext and not args.model:
         parser.error("--convnext requires --model")
-    for path in (args.predictions, args.model, args.convnext):
+    if not args.neural_astar_model:
+        parser.error("The result page requires --neural-astar-model for the route comparison")
+    for path in (args.predictions, args.model, args.convnext, args.neural_astar_model):
         if path is not None and not path.is_file():
             parser.error(f"Input file not found: {path}")
     try:
         run(args)
-    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
-        parser.exit(1, f"Demo failed: {error}\n")
+    except (OSError, ValueError, KeyError, RuntimeError, ImportError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"Guidance failed: {error}\n")
 
 
 if __name__ == "__main__":

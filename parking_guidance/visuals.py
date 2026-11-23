@@ -63,11 +63,10 @@ def label(image, text, center, scale, foreground, background):
                 foreground, 1, cv2.LINE_AA)
 
 
-def draw_route(base, routes, target, entrance):
+def draw_route(base, route, target, entrance):
     result = base.copy()
     entry = tuple(np.rint(entrance).astype(int))
-    if target is not None:
-        route = routes[target]
+    if route is not None:
         points = np.rint(route["map_xy"]).astype(np.int32)
         cv2.polylines(result, [points], False, (22, 27, 20), 10, cv2.LINE_AA)
         cv2.polylines(result, [points], False, (255, 241, 64), 5, cv2.LINE_AA)
