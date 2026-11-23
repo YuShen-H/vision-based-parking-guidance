@@ -1,6 +1,9 @@
 {
   "scene": "blender_parking_lot_v2.6_eight_cameras_all_in_one.py",
   "camera_count": 8,
+  "roi_ground_truth_csv": "parking_slot_world_rois.csv",
+  "roi_camera_csv": "parking_slot_camera_rois.csv",
+  "roi_camera_json": "parking_slot_camera_rois.json",
   "ground_object": "Parking_Asphalt_Base_V2_Expanded",
   "coordinate_system": "Blender world coordinates",
   "ground_world_bounds": {
