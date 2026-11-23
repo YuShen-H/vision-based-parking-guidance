@@ -14,7 +14,7 @@ py -m venv .venv
 
 程式會在終端顯示五個執行步驟，並在 `outputs/lot4-<時間>/` 產生 `index.html`。用瀏覽器開啟即可切換原圖、俯視拼接、相機覆蓋、車位和路線。選擇不同空位會即時更新路線。使用 `--slot R01_S01` 可以在執行時指定車位，使用 `--output outputs/my-lot4` 可以指定新的輸出資料夾。
 
-預設讀取 `samples/lot4/` 的四張 Blender 渲染圖與場景真值。規劃沿 CSV 的有向車道圖，以 Dijkstra 從 `ENTRY` 到選定車位的入口節點。首次執行可得到 48 格車位，其中 10 格為可到達空位。報告也保留 `slots.json`、`routes.json`、`lot-4-map.json` 與靜態路線圖。
+預設讀取 `samples/lot4/` 的四張 Blender 渲染圖、場景真值和 `routes_v4.json`。路線由原本的 Blender Lot 4 規劃程式沿有向車道圖產生，從 `ENTRY` 經過車位入口後抵達車位中心。展示程式依占用狀態挑出可用路線。首次執行可得到 48 格車位，其中 10 格為可到達空位。報告也保留 `slots.json`、`routes.json`、`lot-4-map.json` 與靜態路線圖。
 
 ### 用模型或既有偵測結果更新占用狀態
 
@@ -29,7 +29,7 @@ py -m venv .venv
 
 已有同一組原圖的推論輸出時，可改用 `--predictions path\to\predictions.json`。程式將各相機的車位框投影到 BEV，與場景車位多邊形比對並取得固定 ID。沒有分類、信心不足或相機間分類衝突的車位會標成未知。省略 `--convnext` 仍能產生車位框和熱圖，此時占用狀態為未知。
 
-若要重建範例輸入，可使用 Blender 5.2 或相容版本。建議匯出到新資料夾，再以 `--scene` 指到該資料夾，讓相機圖與同一次的 CSV/JSON 一起使用。
+若要重建範例輸入，可使用 Blender 5.2 或相容版本。建議匯出到新資料夾，再以 `--scene` 指到該資料夾，讓相機圖、場景 CSV 和規劃結果使用同一次匯出的資料。
 
 ```powershell
 blender --background --factory-startup --python-exit-code 1 `
@@ -53,7 +53,7 @@ blender --background --factory-startup --python-exit-code 1 `
 
 | 內容 | 狀態 |
 | --- | --- |
-| Lot 4 整合展示 | 可從原始相機圖執行至俯視圖、車位狀態、Dijkstra 導引和瀏覽器報告 |
+| Lot 4 整合展示 | 可從原始相機圖產生俯視圖與車位狀態，再疊上 Blender 匯出的導引路線 |
 | [停車格與占用推論](experiments/occupancy-detection/README.md) | 支援模型權重或既有 JSON。預設展示採 Blender 場景真值 |
 | [Neural A* 停車網格實驗](experiments/neural-astar/README.md) | 已有初步訓練與結果檢視程式，用於確認流程可執行 |
 

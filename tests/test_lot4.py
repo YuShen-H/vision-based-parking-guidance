@@ -8,7 +8,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from parking_guidance.planning import read_layout
+from parking_guidance.planning import read_layout, read_rows
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +47,9 @@ class Lot4IntegrationTest(unittest.TestCase):
         slots, _, graph = read_layout(SAMPLE)
         route_data = read_json(auto / "routes.json")
         self.assertEqual(route_data["selected_slot"], "R01_S08")
+        self.assertEqual(route_data["routing_source"], "blender_scene_export")
+        example = read_rows(ROOT / "blender_simulation" / "parking_v4_outputs" / "example_route_v4.csv")
+        self.assertEqual(route_data["routes"]["R01_S08"]["node_ids"], [row["node_id"] for row in example])
         alternate_data = read_json(selected / "routes.json")
         self.assertEqual(alternate_data["selected_slot"], "R01_S01")
         self.assertEqual(len(route_data["routes"]), 10)
@@ -56,7 +59,7 @@ class Lot4IntegrationTest(unittest.TestCase):
             self.assertEqual(slots[slot].state, "empty")
             path = route["node_ids"]
             self.assertEqual(path[0], "ENTRY")
-            self.assertEqual(path[-1], slots[slot].access_node_id)
+            self.assertEqual(path[-2:], [slots[slot].access_node_id, slots[slot].target_node_id])
             length = sum(dict(graph[node])[target] for node, target in zip(path, path[1:]))
             self.assertAlmostEqual(route["distance_world"], length, places=4)
 

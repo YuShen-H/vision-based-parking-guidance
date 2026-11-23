@@ -124,7 +124,7 @@
         <dt>可到達空位</dt><dd id="reachable"></dd>
       </dl>
       <div class="links">
-        <a href="04-route.png">本次路線 PNG</a>
+        <a href="04-route.png">初始路線 PNG</a>
         <a href="routes.json">路線 JSON</a>
         <a href="slots.json">車位 JSON</a>
         <a href="summary.json">執行摘要</a>
@@ -143,7 +143,7 @@
     coverage: ["02-coverage.png", "顏色越亮代表覆蓋相機越多。紅色是地面上未被覆蓋的位置。"],
     detector: ["", "各相機的推論多邊形與中心點熱圖。"],
     slots: ["03-slots.png", "以共同俯視座標顯示每格車位的狀態。"],
-    route: ["03-slots.png", "白點是入口，藍線末端是所選車位的入口節點。"],
+    route: ["03-slots.png", "白點是入口。藍線由 Blender 場景匯出，末端是所選車位的中心。"],
   };
   const messages = {
     target_occupied: "指定車位目前占用。",
@@ -188,7 +188,7 @@
       destination.setAttribute("cy", end[1]);
     }
     get("route-status").textContent = route
-      ? "ENTRY → " + target.value + " · " + route.distance_world.toFixed(2) + " 場景單位"
+      ? data.source_node + " → " + target.value + " · " + route.distance_world.toFixed(2) + " 場景單位"
       : messages[data.status] ?? "選擇空位以顯示路線。";
   }
 

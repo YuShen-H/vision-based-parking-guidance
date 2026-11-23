@@ -72,7 +72,7 @@ def draw_route(base, routes, target, entrance):
         cv2.polylines(result, [points], False, (22, 27, 20), 10, cv2.LINE_AA)
         cv2.polylines(result, [points], False, (255, 241, 64), 5, cv2.LINE_AA)
         cv2.circle(result, tuple(points[-1]), 7, (255, 241, 64), -1, cv2.LINE_AA)
-        label(result, target + " ACCESS", points[-1] + [0, 24], 0.48, (23, 25, 19), (255, 241, 64))
+        label(result, target, points[-1] + [0, 24], 0.48, (23, 25, 19), (255, 241, 64))
     cv2.circle(result, entry, 7, (244, 247, 239), -1, cv2.LINE_AA)
     label(result, "ENTRY", (max(entry[0], 38), entry[1] - 20), 0.48, (23, 25, 19), (244, 247, 239))
     return result

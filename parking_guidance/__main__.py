@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 
 from .occupancy import read_predictions, run_detector
-from .planning import read_layout, routes_from_entry
+from .planning import read_layout, read_scene_routes
 from .visuals import camera_contact_sheet, camera_coverage, draw_route, draw_slots, write_report
 
 
@@ -55,6 +55,7 @@ def run(args):
     print("[1/5] Loading four Blender camera views and the scene layout", flush=True)
     metadata, paths, images, config, world_to_map = load_scene(args.scene.resolve())
     slots, nodes, graph = read_layout(args.scene)
+    scene_routes = read_scene_routes(args.scene, slots, graph)
     if args.slot and args.slot not in slots:
         raise ValueError(f"Unknown parking slot: {args.slot}")
     output = args.output or ROOT / "outputs" / f"lot4-{datetime.now().strftime('%Y%m%d-%H%M%S-%f')}"
@@ -93,7 +94,8 @@ def run(args):
     write_json(output / "slots.json", [{
         "slot_id": slot_id, "occupancy": states[slot_id], "source": source,
         "map_polygon": slot_pixels[slot_id].round(3).tolist(),
-        "access_node_id": slot.access_node_id, "evidence": evidence.get(slot_id, []),
+        "access_node_id": slot.access_node_id, "target_node_id": slot.target_node_id,
+        "evidence": evidence.get(slot_id, []),
     } for slot_id, slot in slots.items()])
     overlay = draw_slots(mosaic, slot_pixels, states)
     save_image(output / "03-slots.png", overlay)
@@ -101,13 +103,23 @@ def run(args):
     print(f"      {source}: {counts['empty']} free, {counts['occupied']} occupied, "
           f"{counts['unknown']} unknown", flush=True)
 
-    print("[4/5] Finding shortest directed routes from ENTRY", flush=True)
-    routes = routes_from_entry(slots, graph, states)
-    for route in routes.values():
+    print("[4/5] Selecting routes exported by the Blender scene", flush=True)
+    routes = {}
+    available = sorted(
+        ((slot_id, route) for slot_id, route in scene_routes["routes"].items()
+         if states[slot_id] == "empty"),
+        key=lambda item: item[1]["distance_world"],
+    )
+    for slot_id, route in available:
         world_path = [nodes[node_id] for node_id in route["node_ids"]]
-        route["map_xy"] = project(world_path, world_to_map).round(3).tolist()
-        route["world_xy"] = [list(point) for point in world_path]
-    entrance = project([nodes["ENTRY"]], world_to_map)[0].round(3).tolist()
+        routes[slot_id] = {
+            **route,
+            "access_node_id": slots[slot_id].access_node_id,
+            "map_xy": project(world_path, world_to_map).round(3).tolist(),
+            "world_xy": [list(point) for point in world_path],
+        }
+    source_node = scene_routes["source_node"]
+    entrance = project([nodes[source_node]], world_to_map)[0].round(3).tolist()
     target = args.slot or next(iter(routes), None)
     if target not in routes:
         target = None
@@ -118,7 +130,8 @@ def run(args):
     else:
         status = "no_available_route"
     route_data = {
-        "algorithm": "Dijkstra", "source_node": "ENTRY", "requested_slot": args.slot,
+        "algorithm": scene_routes["algorithm"], "source_node": source_node,
+        "routing_source": "blender_scene_export", "requested_slot": args.slot,
         "selected_slot": target, "status": status, "routes": routes,
     }
     write_json(output / "routes.json", route_data)
