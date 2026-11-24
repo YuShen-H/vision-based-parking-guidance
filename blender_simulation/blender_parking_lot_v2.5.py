@@ -1,0 +1,502 @@
+# Blender 5.3.0 — Parking environment V2 (independent from existing V1)
+# 84 identical parking bays, a 3x3 road network, route graph and four V2 cameras.
+# Open existing .blend in Blender > Scripting > Open this .py > Run Script.
+# No original building, V1 parking or V1 cameras are deleted.
+import bpy
+import csv
+import json
+import math
+import os
+import random
+import heapq
+from mathutils import Vector
+
+# ==================== USER SETTINGS ====================
+SLOTS_PER_ROW = 14               # Even number: half to each side of central road
+NUM_ROWS = 6                    # Exactly two parking rows around each driving aisle
+SLOT_WIDTH = 2.50               # Generator-local dimensions
+SLOT_DEPTH = 5.00
+AISLE_WIDTH = 6.00
+CROSS_ROAD_WIDTH = 6.00
+PARKING_SCALE = 0.20             # Same Blender scale as finalized first layout
+ORIGIN_X = -1.00
+ORIGIN_Y = -8.10                # Keep expanded lot in front of building (+Y side)
+ORIGIN_Z = 0.00
+OCCUPANCY_RATE = 0.80           # Exactly round(84 * 0.8) = 67 cars
+RANDOM_SEED = 24
+CREATE_CARS = True
+ADD_GREENERY = True
+ADD_FOUR_CAMERAS = True
+CAMERA_HEIGHT_ABOVE_GROUND = 5.5 # Blender world coordinates, not generator-local
+CAMERA_MARGIN_WORLD = 0.65
+CAMERA_LENS_MM = 20.0
+RENDER_FOUR_CAMERAS = False      # Set True to export PNG images too
+RENDER_RESOLUTION = (1280, 720)
+SHOW_EXAMPLE_ROUTE = True
+EXAMPLE_TARGET_SLOT = 'R05_S10'  # Occupied -> auto choose first free target
+SHOW_ONLY_VERSION_2 = True      # Hide V1 collections, reversible in Outliner
+OUTPUT_DIRECTORY_NAME = 'parking_version2_outputs'
+COLLECTION_NAME = 'Generated_Parking_Expanded_V2'
+CONTROLLER_NAME = 'Parking_Lot_Expanded_V2_Controller'
+CAMERA_COLLECTION_NAME = 'Parking_Cameras_Expanded_V2'
+
+# ==================== VALIDATE SETTINGS ====================
+assert NUM_ROWS == 6, 'This version supports exactly six rows.'
+assert SLOTS_PER_ROW >= 4 and SLOTS_PER_ROW % 2 == 0
+assert 0.0 <= OCCUPANCY_RATE <= 1.0
+assert PARKING_SCALE > 0
+random.seed(RANDOM_SEED)
+
+# ==================== MATERIALS ====================
+def material(name, rgb, roughness=0.82):
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    m.diffuse_color = (*rgb, 1)
+    m.use_nodes = True
+    node = m.node_tree.nodes.get('Principled BSDF')
+    if node:
+        node.inputs['Base Color'].default_value = (*rgb, 1)
+        node.inputs['Roughness'].default_value = roughness
+    return m
+
+M = {
+    'asphalt': material('V2_Expanded_Asphalt', (.23, .26, .29)),
+    'road': material('V2_Expanded_Road', (.19, .22, .25)),
+    'white': material('V2_Expanded_White', (.94, .94, .89)),
+    'yellow': material('V2_Expanded_Yellow', (.95, .65, .07)),
+    'curb': material('V2_Expanded_Concrete', (.51, .52, .52)),
+    'grass': material('V2_Expanded_Grass', (.17, .36, .16)),
+    'soil': material('V2_Expanded_Soil', (.26, .18, .11)),
+    'shrub': material('V2_Expanded_Shrub', (.12, .30, .09)),
+    'glass': material('V2_Expanded_Glass', (.07, .13, .18), .25),
+    'tire': material('V2_Expanded_Tire', (.04, .045, .05)),
+    'route': material('V2_Expanded_Example_Route', (1, .36, .015)),
+    'car1': material('V2_Expanded_Car_Blue', (.05, .22, .48)),
+    'car2': material('V2_Expanded_Car_Red', (.57, .08, .05)),
+    'car3': material('V2_Expanded_Car_Silver', (.65, .69, .72)),
+    'car4': material('V2_Expanded_Car_White', (.85, .86, .84)),
+}
+
+# ==================== SAFE REGENERATION ====================
+def remove_collection(name):
+    collection = bpy.data.collections.get(name)
+    if not collection:
+        return
+    for obj in list(collection.all_objects):
+        bpy.data.objects.remove(obj, do_unlink=True)
+    bpy.data.collections.remove(collection)
+
+remove_collection(COLLECTION_NAME)
+remove_collection(CAMERA_COLLECTION_NAME)
+col = bpy.data.collections.new(COLLECTION_NAME)
+bpy.context.scene.collection.children.link(col)
+ctrl = bpy.data.objects.new(CONTROLLER_NAME, None)
+col.objects.link(ctrl)
+ctrl.empty_display_type = 'CIRCLE'
+ctrl.empty_display_size = 2
+ctrl.location = (ORIGIN_X, ORIGIN_Y, ORIGIN_Z)
+ctrl.scale = (PARKING_SCALE,) * 3
+
+def add_mesh(name, verts, faces, mat):
+    mesh = bpy.data.meshes.new(name + '_Mesh')
+    mesh.from_pydata(verts, [], faces)
+    mesh.materials.append(mat)
+    mesh.update()
+    ob = bpy.data.objects.new(name, mesh)
+    col.objects.link(ob)
+    ob.parent = ctrl
+    return ob
+
+def box(name, cx, cy, cz, dx, dy, dz, mat, bevel=0):
+    x, y, z = dx/2, dy/2, dz/2
+    vs = [(cx+a*x, cy+b*y, cz+c*z) for a,b,c in
+          [(-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),
+           (-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1)]]
+    fs = [(0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]
+    ob = add_mesh(name,vs,fs,mat)
+    if bevel:
+        mod=ob.modifiers.new('Soft bevel','BEVEL')
+        mod.width=bevel
+        mod.segments=2
+        ob.modifiers.new('Weighted normals','WEIGHTED_NORMAL')
+    return ob
+
+def label(name, text, x, y, size=.8, mat=None):
+    curve = bpy.data.curves.new(name + '_Text', 'FONT')
+    curve.body = text
+    curve.size = size
+    ob = bpy.data.objects.new(name, curve)
+    col.objects.link(ob)
+    ob.parent=ctrl
+    ob.location=(x,y,.19)
+    curve.materials.append(mat or M['white'])
+    return ob
+
+def arrow(name,x,y,dx,dy,mat=None,scale=1.):
+    mat=mat or M['white']
+    ux,uy = dx,dy
+    vx,vy = -dy,dx
+    length=1.9*scale
+    head=0.65*scale
+    width=.65*scale
+    center=(x,y)
+    # Shaft + wide triangular head; flat upper-facing mesh
+    shaft_start=(x-ux*length*.5,y-uy*length*.5)
+    shaft_end=(x+ux*(length*.5-head),y+uy*(length*.5-head))
+    ps=[(shaft_start[0]-vx*.07,shaft_start[1]-vy*.07),
+        (shaft_end[0]-vx*.07,shaft_end[1]-vy*.07),
+        (shaft_end[0]-vx*width*.5,shaft_end[1]-vy*width*.5),
+        (x+ux*length*.5,y+uy*length*.5),
+        (shaft_end[0]+vx*width*.5,shaft_end[1]+vy*width*.5),
+        (shaft_end[0]+vx*.07,shaft_end[1]+vy*.07),
+        (shaft_start[0]+vx*.07,shaft_start[1]+vy*.07)]
+    add_mesh(name,[(a,b,.205) for a,b in ps],[tuple(range(len(ps)))],mat)
+
+def line(name,a,b,width,mat,z=.205):
+    ax,ay=a; bx,by=b
+    dx,dy=bx-ax,by-ay
+    dist=math.hypot(dx,dy)
+    if dist<1e-7: return
+    nx,ny=-dy/dist*width/2,dx/dist*width/2
+    pts=[(ax+nx,ay+ny,z),(ax-nx,ay-ny,z),
+         (bx-nx,by-ny,z),(bx+nx,by+ny,z)]
+    add_mesh(name,pts,[(0,1,2,3)],mat)
+
+# ==================== LAYOUT GEOMETRY ====================
+HALF_COUNT = SLOTS_PER_ROW//2
+BANK_W = HALF_COUNT*SLOT_WIDTH
+CENTRAL_X = 0.
+LEFT_BANK_RIGHT = -CROSS_ROAD_WIDTH/2
+LEFT_BANK_LEFT = LEFT_BANK_RIGHT - BANK_W
+RIGHT_BANK_LEFT = CROSS_ROAD_WIDTH/2
+RIGHT_BANK_RIGHT = RIGHT_BANK_LEFT + BANK_W
+WEST_X = LEFT_BANK_LEFT - CROSS_ROAD_WIDTH/2
+EAST_X = RIGHT_BANK_RIGHT + CROSS_ROAD_WIDTH/2
+X_LIMIT = EAST_X + CROSS_ROAD_WIDTH/2 + 1.0
+AISLES = [-26.,0.,26.]
+ROW_GAP = AISLE_WIDTH/2 + SLOT_DEPTH/2
+ROWS = [AISLES[0]-ROW_GAP, AISLES[0]+ROW_GAP,
+        AISLES[1]-ROW_GAP, AISLES[1]+ROW_GAP,
+        AISLES[2]-ROW_GAP, AISLES[2]+ROW_GAP]
+Y_LIMIT = AISLES[-1] + AISLE_WIDTH/2 + SLOT_DEPTH + 1.5
+SLOTS = []
+for row,cy in enumerate(ROWS,1):
+    aisle_y = AISLES[(row-1)//2]
+    side=1 if cy>aisle_y else -1
+    for j in range(SLOTS_PER_ROW):
+        if j<HALF_COUNT:
+            x=LEFT_BANK_LEFT+(j+.5)*SLOT_WIDTH
+        else:
+            x=RIGHT_BANK_LEFT+(j-HALF_COUNT+.5)*SLOT_WIDTH
+        SLOTS.append(dict(slot_id=f'R{row:02d}_S{j+1:02d}',row=row,index=j+1,
+                          cx=x,cy=cy,aisle_y=aisle_y,side=side,
+                          occupied=0,category='standard'))
+
+# Base covers parking and roads, with thin road-surface overlays.
+box('Parking_Asphalt_Base_V2_Expanded',0,0,0,2*X_LIMIT,2*Y_LIMIT,.16,M['asphalt'],.08)
+for i,ay in enumerate(AISLES,1):
+    box(f'Horizontal_Aisle_{i}',0,ay,.09,2*(EAST_X+CROSS_ROAD_WIDTH/2),AISLE_WIDTH,.035,M['road'],.04)
+for name,x in [('West',WEST_X),('Middle',0.),('East',EAST_X)]:
+    box(f'North_South_Connector_{name}',x,0,.09,CROSS_ROAD_WIDTH,
+        AISLES[-1]-AISLES[0]+AISLE_WIDTH,.035,M['road'],.04)
+
+# Main entrance and exit are on south edge; both link into lower aisle.
+ENTRY=(WEST_X,-Y_LIMIT+.9)
+EXIT=(EAST_X,-Y_LIMIT+.9)
+for name,x in [('Entry',WEST_X),('Exit',EAST_X)]:
+    bot=(AISLES[0] - Y_LIMIT)/2
+    box(name+'_Access_Road',x,bot,.10,CROSS_ROAD_WIDTH,
+        AISLES[0]-(-Y_LIMIT),.045,M['road'],.04)
+    label(name+'_Label',name.upper(),x-1.05,-Y_LIMIT+1.0,.75,M['yellow'])
+    arrow(name+'_Direction',x,-Y_LIMIT+3.0,0,1 if name=='Entry' else -1,M['yellow'])
+
+# Parking bay dividers, end-lines, 4 bank sections per 2-row block.
+for row,cy in enumerate(ROWS,1):
+    for bank_index,(left,right) in enumerate([(LEFT_BANK_LEFT,LEFT_BANK_RIGHT),
+                                              (RIGHT_BANK_LEFT,RIGHT_BANK_RIGHT)],1):
+        for i in range(HALF_COUNT+1):
+            x=left+i*SLOT_WIDTH
+            line(f'Parking_Bay_Line_R{row}_B{bank_index}_{i}',
+                 (x,cy-SLOT_DEPTH/2),(x,cy+SLOT_DEPTH/2),.045,M['white'])
+        aisle_y=AISLES[(row-1)//2]
+        outer_y=cy+(SLOT_DEPTH/2 if cy>aisle_y else -SLOT_DEPTH/2)
+        line(f'Parking_Back_R{row}_B{bank_index}',(left,outer_y),(right,outer_y),.045,M['white'])
+
+# Distinct one-way direction for each horizontal lane. North/south connectors
+# are two-way, so the road graph provides multiple legitimate route choices.
+for ai,ay in enumerate(AISLES):
+    direction=1 if ai in (0,2) else -1
+    for xx in [-BANK_W/2-3,-BANK_W/2+3,BANK_W/2-3,BANK_W/2+3]:
+        arrow(f'Aisle{ai+1}_Arrow_{xx}',xx,ay,direction,0,
+              M['yellow'] if ai==1 else M['white'])
+    for j in range(8):
+        xx=-X_LIMIT+2+j*(2*X_LIMIT-4)/7
+        line(f'Aisle_{ai}_Center_Dash_{j}',(xx-.45,ay),(xx+.45,ay),.055,M['white'])
+for xname,xx in [('West',WEST_X),('Center',0.),('East',EAST_X)]:
+    for yi in [-18.,-8.,8.,18.]:
+        arrow(f'Connector_{xname}_North_{yi}',xx-.9,yi,0,1,M['white'],.6)
+        arrow(f'Connector_{xname}_South_{yi}',xx+.9,yi,0,-1,M['white'],.6)
+
+# Crosswalks near road intersections; do not place landscaping in roads.
+for ai,ay in enumerate(AISLES):
+    for xname,xx in [('W',WEST_X),('C',0.),('E',EAST_X)]:
+        for k in range(5):
+            x=xx-1.5+k*.75
+            box(f'Crosswalk_{ai}_{xname}_{k}',x,ay,.21,.28,AISLE_WIDTH-.7,.016,M['white'])
+
+# Landscaped strips are only in the free buffer between parking blocks.
+if ADD_GREENERY:
+    for yi,yy in enumerate([-13.,13.]):
+        for bi,(left,right) in enumerate([(LEFT_BANK_LEFT,LEFT_BANK_RIGHT),
+                                          (RIGHT_BANK_LEFT,RIGHT_BANK_RIGHT)]):
+            w=right-left-1.0
+            mid=(left+right)/2
+            box(f'Green_Soil_{yi}_{bi}',mid,yy,.16,w,3.0,.13,M['soil'],.08)
+            box(f'Green_Grass_{yi}_{bi}',mid,yy,.25,w-.2,2.7,.055,M['grass'],.06)
+            for j in range(4):
+                sx=left+1.4+j*(w-2.8)/3
+                box(f'Shrub_{yi}_{bi}_{j}',sx,yy,.42,.7,.6,.36,M['shrub'],.12)
+
+# Cars: exact rounded 80% occupancy, random stable positions.
+selected=set(random.sample(range(len(SLOTS)),round(OCCUPANCY_RATE*len(SLOTS))))
+for i,s in enumerate(SLOTS):
+    s['occupied']=int(i in selected)
+    if not CREATE_CARS or not s['occupied']:
+        continue
+    x,y=s['cx'],s['cy']
+    cmat=M[f'car{1+i%4}']
+    box(f"Car_{s['slot_id']}_Body",x,y,.57,1.75,4.1,.66,cmat,.12)
+    box(f"Car_{s['slot_id']}_Cabin",x,y,.99,1.45,2.18,.39,M['glass'],.1)
+    for side in (-1,1):
+        for end in (-1,1):
+            box(f"Car_{s['slot_id']}_Wheel_{side}_{end}",x+side*.86,y+end*1.26,.34,
+                .20,.59,.43,M['tire'],.04)
+
+# ==================== DIRECTED ROAD NETWORK ====================
+# Junctions at three vertical roads x three horizontal aisles.
+# Each horizontal aisle is sampled at ALL slot x positions to ensure
+# every parking entrance is exactly located on a navigable edge.
+node_data={}
+edge_data=[]
+adj={}
+
+def node(node_id,x,y,kind,slot_id=''):
+    node_data[node_id]={'node_id':node_id,'x_local':x,'y_local':y,
+                        'x_world':ORIGIN_X+x*PARKING_SCALE,
+                        'y_world':ORIGIN_Y+y*PARKING_SCALE,
+                        'kind':kind,'slot_id':slot_id}
+    adj[node_id]=[]
+    return node_id
+
+def edge(a,b,kind='road',both=False):
+    ax,ay=node_data[a]['x_local'],node_data[a]['y_local']
+    bx,by=node_data[b]['x_local'],node_data[b]['y_local']
+    w=math.hypot(bx-ax,by-ay)*PARKING_SCALE
+    def emit(u,v):
+        edge_data.append({'edge_id':f'E{len(edge_data)+1:05d}',
+                          'from_node':u,'to_node':v,'weight':round(w,6),'kind':kind})
+        adj[u].append((v,w))
+    emit(a,b)
+    if both: emit(b,a)
+
+all_x=sorted(set([WEST_X,0.,EAST_X]+[s['cx'] for s in SLOTS]))
+# Horizontal rows: alternate directions to exercise route planning.
+horiz={}
+for aidx,ay in enumerate(AISLES):
+    ids=[node(f'A{aidx}_{k:03d}',x,ay,'road') for k,x in enumerate(all_x)]
+    horiz[aidx]=dict(zip(all_x,ids))
+    for i in range(len(ids)-1):
+        if aidx==1:
+            edge(ids[i+1],ids[i])  # middle road westbound
+        else:
+            edge(ids[i],ids[i+1])  # lower / upper roads eastbound
+
+# Vertical roads two-way; intersection nodes reused (no disconnected joins).
+for j,x in enumerate([WEST_X,0.,EAST_X]):
+    for a in range(len(AISLES)-1):
+        y0,y1=AISLES[a],AISLES[a+1]
+        prev=horiz[a][x]
+        divisions=5
+        for t in range(1,divisions):
+            iy=y0+(y1-y0)*t/divisions
+            curr=node(f'V{j}_{a}_{t}',x,iy,'road')
+            edge(prev,curr,both=True)
+            prev=curr
+        edge(prev,horiz[a+1][x],both=True)
+
+# Entrances and parking bay connectors, bidirectional into parking spots.
+node('ENTRY',*ENTRY,'entry')
+node('EXIT',*EXIT,'exit')
+edge('ENTRY',horiz[0][WEST_X],'entrance')
+edge(horiz[0][EAST_X],'EXIT','exit')
+for s in SLOTS:
+    aidx=(s['row']-1)//2
+    x=s['cx']; ay=s['aisle_y']
+    access_y=ay+3.25*s['side']
+    aid='ACCESS_'+s['slot_id']
+    tid='SLOT_'+s['slot_id']
+    node(aid,x,access_y,'access',s['slot_id'])
+    node(tid,x,s['cy'],'slot',s['slot_id'])
+    edge(horiz[aidx][x],aid,'parking_access',both=True)
+    edge(aid,tid,'parking_entry',both=True)
+    s['access_node_id']=aid
+    s['slot_node_id']=tid
+
+# Dijkstra reachability + sample path, optional visible route geometry.
+def shortest_path(start,goal):
+    pq=[(0.0,start)]
+    best={start:0.0}
+    parent={}
+    while pq:
+        dist,u=heapq.heappop(pq)
+        if dist>best[u]+1e-9: continue
+        if u==goal: break
+        for v,w in adj[u]:
+            nd=dist+w
+            if nd < best.get(v,float('inf')):
+                best[v]=nd; parent[v]=u
+                heapq.heappush(pq,(nd,v))
+    if goal not in best: return [],float('inf')
+    path=[goal]
+    while path[-1]!=start: path.append(parent[path[-1]])
+    return list(reversed(path)),best[goal]
+
+unreachable=[s['slot_id'] for s in SLOTS if
+             not shortest_path('ENTRY',s['slot_node_id'])[0]]
+if unreachable:
+    raise RuntimeError('Unreachable parking spots: '+', '.join(unreachable))
+
+by_slot={s['slot_id']:s for s in SLOTS}
+target=by_slot.get(EXAMPLE_TARGET_SLOT)
+if target is None or target['occupied']:
+    target=next((s for s in SLOTS if not s['occupied']),None)
+route_path=[]; route_dist=0.
+if target:
+    route_path,route_dist=shortest_path('ENTRY',target['slot_node_id'])
+    if SHOW_EXAMPLE_ROUTE:
+        for i,(a,b) in enumerate(zip(route_path,route_path[1:])):
+            aa=node_data[a]; bb=node_data[b]
+            line(f'Example_Route_{i:03d}',(aa['x_local'],aa['y_local']),
+                 (bb['x_local'],bb['y_local']),.18,M['route'],.26)
+        label('Selected_Target_Label','TARGET',target['cx']-.85,target['cy']+.9,.48,M['route'])
+
+# ==================== OUTPUT FILES ====================
+if not bpy.data.filepath:
+    root=os.path.join(os.path.expanduser('~'),'Desktop')
+else:
+    root=os.path.dirname(bpy.data.filepath)
+output_dir=os.path.join(root,OUTPUT_DIRECTORY_NAME)
+os.makedirs(output_dir,exist_ok=True)
+
+def export_csv(file_name,records,fields):
+    path=os.path.join(output_dir,file_name)
+    with open(path,'w',newline='',encoding='utf-8-sig') as f:
+        writer=csv.DictWriter(f,fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(records)
+    return path
+
+slot_csv=[]
+for s in SLOTS:
+    slot_csv.append({'slot_id':s['slot_id'],'row':s['row'],'index':s['index'],
+                     'category':'standard','occupied':s['occupied'],
+                     'center_x_local':s['cx'],'center_y_local':s['cy'],
+                     'center_x_world':ORIGIN_X+s['cx']*PARKING_SCALE,
+                     'center_y_world':ORIGIN_Y+s['cy']*PARKING_SCALE,
+                     'width_world':SLOT_WIDTH*PARKING_SCALE,
+                     'depth_world':SLOT_DEPTH*PARKING_SCALE,
+                     'access_node_id':s['access_node_id'],
+                     'target_node_id':s['slot_node_id']})
+slot_path=export_csv('parking_slots_expanded_v2.csv',slot_csv,list(slot_csv[0]))
+node_path=export_csv('route_nodes_expanded_v2.csv',list(node_data.values()),
+                     list(next(iter(node_data.values()))))
+edge_path=export_csv('route_edges_expanded_v2.csv',edge_data,list(edge_data[0]))
+path_rows=[{'order':i,'node_id':nid,
+            'x_world':node_data[nid]['x_world'],
+            'y_world':node_data[nid]['y_world']}
+           for i,nid in enumerate(route_path)]
+path_csv=export_csv('example_route_expanded_v2.csv',path_rows,
+                    ['order','node_id','x_world','y_world'])
+
+# ==================== FOUR SEPARATE CAMERAS ====================
+camera_metadata=[]
+if ADD_FOUR_CAMERAS:
+    cam_col=bpy.data.collections.new(CAMERA_COLLECTION_NAME)
+    bpy.context.scene.collection.children.link(cam_col)
+    world_low_x=ORIGIN_X-X_LIMIT*PARKING_SCALE
+    world_high_x=ORIGIN_X+X_LIMIT*PARKING_SCALE
+    world_low_y=ORIGIN_Y-Y_LIMIT*PARKING_SCALE
+    world_high_y=ORIGIN_Y+Y_LIMIT*PARKING_SCALE
+    mid=Vector((ORIGIN_X,ORIGIN_Y,ORIGIN_Z))
+    cams=[('Front_Left',world_low_x-CAMERA_MARGIN_WORLD,world_low_y-CAMERA_MARGIN_WORLD),
+          ('Front_Right',world_high_x+CAMERA_MARGIN_WORLD,world_low_y-CAMERA_MARGIN_WORLD),
+          ('Rear_Left',world_low_x-CAMERA_MARGIN_WORLD,world_high_y+CAMERA_MARGIN_WORLD),
+          ('Rear_Right',world_high_x+CAMERA_MARGIN_WORLD,world_high_y+CAMERA_MARGIN_WORLD)]
+    for tag,x,y in cams:
+        name='Expanded_V2_Cam_'+tag
+        data=bpy.data.cameras.new(name+'_Data')
+        data.type='PERSP'
+        data.lens=CAMERA_LENS_MM
+        obj=bpy.data.objects.new(name,data)
+        cam_col.objects.link(obj)
+        obj.location=(x,y,ORIGIN_Z+CAMERA_HEIGHT_ABOVE_GROUND)
+        target_vector=mid-obj.location
+        obj.rotation_euler=target_vector.to_track_quat('-Z','Y').to_euler()
+        camera_metadata.append({'camera':name,
+                                'location':list(obj.location),
+                                'rotation_euler':list(obj.rotation_euler),
+                                'lens_mm':data.lens,
+                                'target':list(mid)})
+
+    if RENDER_FOUR_CAMERAS:
+        scene=bpy.context.scene
+        prior_cam=scene.camera
+        prior_path=scene.render.filepath
+        scene.render.resolution_x,scene.render.resolution_y=RENDER_RESOLUTION
+        scene.render.resolution_percentage=100
+        scene.render.image_settings.file_format='PNG'
+        # Use the existing camera/lighting look from V1 if set up in the scene.
+        for info in camera_metadata:
+            scene.camera=bpy.data.objects[info['camera']]
+            scene.render.filepath=os.path.join(output_dir,info['camera']+'.png')
+            bpy.ops.render.render(write_still=True)
+        scene.camera=prior_cam
+        scene.render.filepath=prior_path
+
+with open(os.path.join(output_dir,'expanded_v2_metadata.json'),'w',encoding='utf-8') as f:
+    json.dump({'scale':PARKING_SCALE,'origin':[ORIGIN_X,ORIGIN_Y,ORIGIN_Z],
+               'ground_width_world':2*X_LIMIT*PARKING_SCALE,
+               'ground_depth_world':2*Y_LIMIT*PARKING_SCALE,
+               'num_slots':len(SLOTS),'num_occupied':sum(s['occupied'] for s in SLOTS),
+               'graph_nodes':len(node_data),'graph_edges':len(edge_data),
+               'unreachable_slots':unreachable,
+               'example_destination':target['slot_id'] if target else None,
+               'example_distance_world_units':route_dist,
+               'cameras':camera_metadata},f,indent=2)
+
+# ==================== SCENE VISIBILITY ====================
+if SHOW_ONLY_VERSION_2:
+    for name in ('Generated_Parking_V2_4','Generated_Parking_V2_3',
+                 'Generated_Parking_V3','Generated_Parking','Python_Parking_Lot'):
+        old=bpy.data.collections.get(name)
+        if old and old!=col:
+            old.hide_viewport=True
+            old.hide_render=True
+
+bpy.ops.object.select_all(action='DESELECT')
+ctrl.select_set(True)
+bpy.context.view_layer.objects.active=ctrl
+for screen in bpy.data.screens:
+    for area in screen.areas:
+        if area.type=='VIEW_3D':
+            area.spaces.active.overlay.show_relationship_lines=False
+
+print('\n========== EXPANDED PARKING VERSION 2 ==========')
+print('Scale:',PARKING_SCALE,' Origin:',tuple(ctrl.location))
+print('Slots:',len(SLOTS),' Occupied:',sum(s['occupied'] for s in SLOTS))
+print('Dimensions in Blender world units:',round(2*X_LIMIT*PARKING_SCALE,2),
+      'x',round(2*Y_LIMIT*PARKING_SCALE,2))
+print('Graph nodes / directed edges:',len(node_data),len(edge_data))
+print('All parking spaces accessible by route graph:',not unreachable)
+print('Example path:',target['slot_id'] if target else 'none')
+print('Files saved in:',output_dir)
+print('===============================================\n')

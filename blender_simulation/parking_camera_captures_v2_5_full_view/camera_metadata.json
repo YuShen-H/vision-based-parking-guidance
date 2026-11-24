@@ -1,0 +1,81 @@
+{
+  "scene": "Expanded V2 (blender_parking_lot_v2.5.py)",
+  "ground": "Parking_Asphalt_Base_V2_Expanded",
+  "camera_height_world": 5.5,
+  "camera_margin_world": 0.65,
+  "retreat_start": 1.35,
+  "retreat_step": 0.1,
+  "retreat_max": 5.0,
+  "frame_margin_x": 0.065,
+  "frame_margin_y": 0.07,
+  "lens_mm": 20.0,
+  "resolution": [
+    1280,
+    720
+  ],
+  "sun_energy": 1.8,
+  "world_strength": 0.55,
+  "exposure": -0.4,
+  "cameras": [
+    {
+      "camera_name": "Expanded_V2_Cam_Front_Left",
+      "image": "Parking_Cam_Front_Left.png",
+      "position_world": [
+        -11.1475,
+        -20.887501,
+        9.075
+      ],
+      "rotation_euler": [
+        1.063427,
+        -0.0,
+        -0.670795
+      ],
+      "lens_mm": 20.0
+    },
+    {
+      "camera_name": "Expanded_V2_Cam_Front_Right",
+      "image": "Parking_Cam_Front_Right.png",
+      "position_world": [
+        9.1475,
+        -20.887501,
+        9.075
+      ],
+      "rotation_euler": [
+        1.063427,
+        0.0,
+        0.670795
+      ],
+      "lens_mm": 20.0
+    },
+    {
+      "camera_name": "Expanded_V2_Cam_Rear_Left",
+      "image": "Parking_Cam_Rear_Left.png",
+      "position_world": [
+        -11.1475,
+        4.687499,
+        9.075
+      ],
+      "rotation_euler": [
+        1.063427,
+        -0.0,
+        -2.470798
+      ],
+      "lens_mm": 20.0
+    },
+    {
+      "camera_name": "Expanded_V2_Cam_Rear_Right",
+      "image": "Parking_Cam_Rear_Right.png",
+      "position_world": [
+        9.1475,
+        4.687499,
+        9.075
+      ],
+      "rotation_euler": [
+        1.063427,
+        0.0,
+        2.470798
+      ],
+      "lens_mm": 20.0
+    }
+  ]
+}

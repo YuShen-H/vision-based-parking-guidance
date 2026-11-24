@@ -1,0 +1,47 @@
+{
+  "version": "V3_ASYMMETRIC",
+  "collection": "Generated_Parking_V3_Asymmetric",
+  "total_slots": 100,
+  "occupied_slots": 80,
+  "vacant_slots": 20,
+  "west_slots": 40,
+  "east_slots": 60,
+  "scale": 0.2,
+  "origin_world": [
+    -1.0,
+    -9.0,
+    0.0
+  ],
+  "entry_world": [
+    -1.0,
+    -17.8,
+    0.0
+  ],
+  "exit_world": [
+    -1.0,
+    -0.1999999999999993,
+    0.0
+  ],
+  "dijkstra_example_slot": "EAST_R01_S07",
+  "dijkstra_example_cost_world": 9.35,
+  "graph_nodes": 306,
+  "graph_directed_edges": 614,
+  "camera_count": 4,
+  "image_resolution": [
+    1280,
+    720
+  ],
+  "lighting": {
+    "sun_energy": 1.8,
+    "world_strength": 0.55,
+    "exposure": -0.4
+  },
+  "shared_ground_samples_fraction_approx": 0.9887,
+  "shared_ground_samples": "only ground plane; ignores obstacles and occlusion",
+  "image_files": [
+    "/Users/0409ernestgmail.com/Desktop/NCU/115-1/Computer Vision/Project Proposal/Blender/parking_lot_uf/parking_v3_outputs/Parking_Cam_Front_Left.png",
+    "/Users/0409ernestgmail.com/Desktop/NCU/115-1/Computer Vision/Project Proposal/Blender/parking_lot_uf/parking_v3_outputs/Parking_Cam_Front_Right.png",
+    "/Users/0409ernestgmail.com/Desktop/NCU/115-1/Computer Vision/Project Proposal/Blender/parking_lot_uf/parking_v3_outputs/Parking_Cam_Rear_Left.png",
+    "/Users/0409ernestgmail.com/Desktop/NCU/115-1/Computer Vision/Project Proposal/Blender/parking_lot_uf/parking_v3_outputs/Parking_Cam_Rear_Right.png"
+  ]
+}
