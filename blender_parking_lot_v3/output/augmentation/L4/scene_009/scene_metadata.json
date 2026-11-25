@@ -1,0 +1,30 @@
+{
+  "level": "L4",
+  "scene_id": "scene_009",
+  "occupied_count": 48,
+  "vacant_count": 32,
+  "occupancy_rate": 0.6,
+  "scene_seed": 1049686904,
+  "status": "not_started",
+  "map_version": "V5_Courtyard_Loop",
+  "slot_count": 80,
+  "camera_count": 9,
+  "camera_names": [
+    "Front_Left",
+    "Front",
+    "Front_Right",
+    "Right",
+    "Rear_Right",
+    "Rear",
+    "Rear_Left",
+    "Left",
+    "Top"
+  ],
+  "image_resolution": [
+    1280,
+    720
+  ],
+  "occupancy_rate_percent": 60.0,
+  "ground_truth_reference": "parking_slot_camera_rois.csv",
+  "description": "80-slot exact occupancy. Image ROI is the projected ground polygon; occlusion is not assessed."
+}

@@ -1,0 +1,173 @@
+{
+  "Front_Left": {
+    "object_name": "Parking_Cam_Front_Left",
+    "location": [
+      -9.151200294494629,
+      -10.100541114807129,
+      16.799999237060547
+    ],
+    "rotation_euler_rad": [
+      0.5836360454559326,
+      -5.780750100825571e-08,
+      -0.8146795630455017
+    ],
+    "projection_type": "PERSP",
+    "ortho_scale": null,
+    "lens_mm": 38.0,
+    "sensor_width_mm": 36.0,
+    "resolution_x": 1280,
+    "resolution_y": 720
+  },
+  "Front": {
+    "object_name": "Parking_Cam_Front",
+    "location": [
+      0.0,
+      -13.052541732788086,
+      14.784000396728516
+    ],
+    "rotation_euler_rad": [
+      0.6413470506668091,
+      -0.0,
+      0.0
+    ],
+    "projection_type": "PERSP",
+    "ortho_scale": null,
+    "lens_mm": 38.0,
+    "sensor_width_mm": 36.0,
+    "resolution_x": 1280,
+    "resolution_y": 720
+  },
+  "Front_Right": {
+    "object_name": "Parking_Cam_Front_Right",
+    "location": [
+      9.151200294494629,
+      -10.100541114807129,
+      16.799999237060547
+    ],
+    "rotation_euler_rad": [
+      0.5836360454559326,
+      5.780750100825571e-08,
+      0.8146795630455017
+    ],
+    "projection_type": "PERSP",
+    "ortho_scale": null,
+    "lens_mm": 38.0,
+    "sensor_width_mm": 36.0,
+    "resolution_x": 1280,
+    "resolution_y": 720
+  },
+  "Right": {
+    "object_name": "Parking_Cam_Right",
+    "location": [
+      14.039999961853027,
+      -1.5397412776947021,
+      14.447999954223633
+    ],
+    "rotation_euler_rad": [
+      0.7380217909812927,
+      -3.040415208488412e-08,
+      1.5707964897155762
+    ],
+    "projection_type": "PERSP",
+    "ortho_scale": null,
+    "lens_mm": 38.0,
+    "sensor_width_mm": 36.0,
+    "resolution_x": 1280,
+    "resolution_y": 720
+  },
+  "Rear_Right": {
+    "object_name": "Parking_Cam_Rear_Right",
+    "location": [
+      9.446399688720703,
+      7.021058559417725,
+      16.799999237060547
+    ],
+    "rotation_euler_rad": [
+      0.5925593972206116,
+      8.95924401334014e-09,
+      2.3090057373046875
+    ],
+    "projection_type": "PERSP",
+    "ortho_scale": null,
+    "lens_mm": 38.0,
+    "sensor_width_mm": 36.0,
+    "resolution_x": 1280,
+    "resolution_y": 720
+  },
+  "Rear": {
+    "object_name": "Parking_Cam_Rear",
+    "location": [
+      0.0,
+      10.268259048461914,
+      14.784000396728516
+    ],
+    "rotation_euler_rad": [
+      0.6540453433990479,
+      -9.186612714984221e-08,
+      -3.141592502593994
+    ],
+    "projection_type": "PERSP",
+    "ortho_scale": null,
+    "lens_mm": 38.0,
+    "sensor_width_mm": 36.0,
+    "resolution_x": 1280,
+    "resolution_y": 720
+  },
+  "Rear_Left": {
+    "object_name": "Parking_Cam_Rear_Left",
+    "location": [
+      -9.446399688720703,
+      7.021058559417725,
+      16.799999237060547
+    ],
+    "rotation_euler_rad": [
+      0.5925593972206116,
+      -8.95924401334014e-09,
+      -2.3090057373046875
+    ],
+    "projection_type": "PERSP",
+    "ortho_scale": null,
+    "lens_mm": 38.0,
+    "sensor_width_mm": 36.0,
+    "resolution_x": 1280,
+    "resolution_y": 720
+  },
+  "Left": {
+    "object_name": "Parking_Cam_Left",
+    "location": [
+      -14.039999961853027,
+      -1.5397412776947021,
+      14.447999954223633
+    ],
+    "rotation_euler_rad": [
+      0.7380217909812927,
+      3.040415208488412e-08,
+      -1.5707964897155762
+    ],
+    "projection_type": "PERSP",
+    "ortho_scale": null,
+    "lens_mm": 38.0,
+    "sensor_width_mm": 36.0,
+    "resolution_x": 1280,
+    "resolution_y": 720
+  },
+  "Top": {
+    "object_name": "Parking_Cam_Top",
+    "location": [
+      0.0,
+      -1.5397412776947021,
+      44.79999923706055
+    ],
+    "rotation_euler_rad": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "projection_type": "ORTHO",
+    "ortho_scale": 30.36652183532715,
+    "lens_mm": 38.0,
+    "sensor_width_mm": 36.0,
+    "resolution_x": 1280,
+    "resolution_y": 720
+  }
+}

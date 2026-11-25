@@ -1,0 +1,540 @@
+{
+  "scene": "V4 angled 60 degree parking lot",
+  "camera_count": 9,
+  "roi_ground_truth_csv": "parking_slot_world_rois.csv",
+  "roi_camera_csv": "parking_slot_camera_rois.csv",
+  "roi_camera_json": "parking_slot_camera_rois.json",
+  "ground_object": "V4_Asphalt_Base",
+  "coordinate_system": "Blender world coordinates",
+  "ground_world_bounds": {
+    "xmin": -6.6000000000000005,
+    "xmax": 4.6000000000000005,
+    "ymin": -14.4,
+    "ymax": -3.5999999999999996
+  },
+  "camera_settings": {
+    "height_world": 3.4,
+    "outside_margin_x_world": 0.8,
+    "outside_margin_y_world": 0.8,
+    "target_fraction_x": 0.43,
+    "target_fraction_y": 0.43,
+    "lens_mm": 24.0,
+    "resolution": [
+      1280,
+      720
+    ],
+    "layout": "4 corners + 4 side midpoints + 1 overhead orthographic",
+    "top_orthographic_scale": 21.839998245239258
+  },
+  "lighting": {
+    "sun_energy": 1.8,
+    "world_strength": 0.55,
+    "exposure": -0.4
+  },
+  "cameras": [
+    {
+      "tag": "Front_Left",
+      "object_name": "V4_Parking_Cam_Front_Left",
+      "image": "Parking_Cam_Front_Left.png",
+      "position_world": [
+        -7.4000001,
+        -15.1999998,
+        3.4319999
+      ],
+      "aim_point_world": [
+        -1.784,
+        -9.7559996,
+        0.032
+      ],
+      "rotation_euler_radians": [
+        1.1607416,
+        1e-07,
+        -0.8009486
+      ],
+      "matrix_world_rows": [
+        [
+          0.6960259,
+          0.2862442,
+          -0.6584923,
+          -7.4000001
+        ],
+        [
+          -0.7180167,
+          0.2774773,
+          -0.6383247,
+          -15.1999998
+        ],
+        [
+          -1e-07,
+          0.917099,
+          0.3986596,
+          3.4319999
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection_type": "PERSP",
+      "orthographic_scale": null,
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "sensor_fit": "AUTO",
+      "resolution": [
+        1280,
+        720
+      ]
+    },
+    {
+      "tag": "Front",
+      "object_name": "V4_Parking_Cam_Front",
+      "image": "Parking_Cam_Front.png",
+      "position_world": [
+        -1.0,
+        -15.1999998,
+        3.4319999
+      ],
+      "aim_point_world": [
+        -1.0,
+        -9.7559996,
+        0.032
+      ],
+      "rotation_euler_radians": [
+        1.0125273,
+        -0.0,
+        0.0
+      ],
+      "matrix_world_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          0.5297188,
+          -0.8481733,
+          -15.1999998
+        ],
+        [
+          0.0,
+          0.8481733,
+          0.5297188,
+          3.4319999
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection_type": "PERSP",
+      "orthographic_scale": null,
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "sensor_fit": "AUTO",
+      "resolution": [
+        1280,
+        720
+      ]
+    },
+    {
+      "tag": "Front_Right",
+      "object_name": "V4_Parking_Cam_Front_Right",
+      "image": "Parking_Cam_Front_Right.png",
+      "position_world": [
+        5.4000001,
+        -15.1999998,
+        3.4319999
+      ],
+      "aim_point_world": [
+        -0.216,
+        -9.7559996,
+        0.032
+      ],
+      "rotation_euler_radians": [
+        1.1607416,
+        -1e-07,
+        0.8009486
+      ],
+      "matrix_world_rows": [
+        [
+          0.6960259,
+          -0.2862442,
+          0.6584923,
+          5.4000001
+        ],
+        [
+          0.7180167,
+          0.2774773,
+          -0.6383247,
+          -15.1999998
+        ],
+        [
+          1e-07,
+          0.917099,
+          0.3986596,
+          3.4319999
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection_type": "PERSP",
+      "orthographic_scale": null,
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "sensor_fit": "AUTO",
+      "resolution": [
+        1280,
+        720
+      ]
+    },
+    {
+      "tag": "Right",
+      "object_name": "V4_Parking_Cam_Right",
+      "image": "Parking_Cam_Right.png",
+      "position_world": [
+        5.4000001,
+        -9.0,
+        3.4319999
+      ],
+      "aim_point_world": [
+        -0.216,
+        -9.0,
+        0.032
+      ],
+      "rotation_euler_radians": [
+        1.0264062,
+        -0.0,
+        1.5707964
+      ],
+      "matrix_world_rows": [
+        [
+          -0.0,
+          -0.5178965,
+          0.8554433,
+          5.4000001
+        ],
+        [
+          1.0,
+          -1e-07,
+          0.0,
+          -9.0
+        ],
+        [
+          0.0,
+          0.8554433,
+          0.5178965,
+          3.4319999
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection_type": "PERSP",
+      "orthographic_scale": null,
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "sensor_fit": "AUTO",
+      "resolution": [
+        1280,
+        720
+      ]
+    },
+    {
+      "tag": "Rear_Right",
+      "object_name": "V4_Parking_Cam_Rear_Right",
+      "image": "Parking_Cam_Rear_Right.png",
+      "position_world": [
+        5.4000001,
+        -2.8,
+        3.4319999
+      ],
+      "aim_point_world": [
+        -0.216,
+        -8.2440004,
+        0.032
+      ],
+      "rotation_euler_radians": [
+        1.1607414,
+        1e-07,
+        2.3406444
+      ],
+      "matrix_world_rows": [
+        [
+          -0.6960261,
+          -0.2862442,
+          0.6584921,
+          5.4000001
+        ],
+        [
+          0.7180164,
+          -0.2774775,
+          0.6383249,
+          -2.8
+        ],
+        [
+          -1e-07,
+          0.9170989,
+          0.3986596,
+          3.4319999
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection_type": "PERSP",
+      "orthographic_scale": null,
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "sensor_fit": "AUTO",
+      "resolution": [
+        1280,
+        720
+      ]
+    },
+    {
+      "tag": "Rear",
+      "object_name": "V4_Parking_Cam_Rear",
+      "image": "Parking_Cam_Rear.png",
+      "position_world": [
+        -1.0,
+        -2.8,
+        3.4319999
+      ],
+      "aim_point_world": [
+        -1.0,
+        -8.2440004,
+        0.032
+      ],
+      "rotation_euler_radians": [
+        1.0125275,
+        -1e-07,
+        -3.1415925
+      ],
+      "matrix_world_rows": [
+        [
+          -1.0,
+          2e-07,
+          -1e-07,
+          -1.0
+        ],
+        [
+          -2e-07,
+          -0.5297187,
+          0.8481734,
+          -2.8
+        ],
+        [
+          1e-07,
+          0.8481734,
+          0.5297187,
+          3.4319999
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection_type": "PERSP",
+      "orthographic_scale": null,
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "sensor_fit": "AUTO",
+      "resolution": [
+        1280,
+        720
+      ]
+    },
+    {
+      "tag": "Rear_Left",
+      "object_name": "V4_Parking_Cam_Rear_Left",
+      "image": "Parking_Cam_Rear_Left.png",
+      "position_world": [
+        -7.4000001,
+        -2.8,
+        3.4319999
+      ],
+      "aim_point_world": [
+        -1.784,
+        -8.2440004,
+        0.032
+      ],
+      "rotation_euler_radians": [
+        1.1607414,
+        -1e-07,
+        -2.3406444
+      ],
+      "matrix_world_rows": [
+        [
+          -0.6960261,
+          0.2862442,
+          -0.6584921,
+          -7.4000001
+        ],
+        [
+          -0.7180164,
+          -0.2774775,
+          0.6383249,
+          -2.8
+        ],
+        [
+          1e-07,
+          0.9170989,
+          0.3986596,
+          3.4319999
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection_type": "PERSP",
+      "orthographic_scale": null,
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "sensor_fit": "AUTO",
+      "resolution": [
+        1280,
+        720
+      ]
+    },
+    {
+      "tag": "Left",
+      "object_name": "V4_Parking_Cam_Left",
+      "image": "Parking_Cam_Left.png",
+      "position_world": [
+        -7.4000001,
+        -9.0,
+        3.4319999
+      ],
+      "aim_point_world": [
+        -1.784,
+        -9.0,
+        0.032
+      ],
+      "rotation_euler_radians": [
+        1.0264062,
+        0.0,
+        -1.5707964
+      ],
+      "matrix_world_rows": [
+        [
+          -0.0,
+          0.5178965,
+          -0.8554433,
+          -7.4000001
+        ],
+        [
+          -1.0,
+          -1e-07,
+          0.0,
+          -9.0
+        ],
+        [
+          -0.0,
+          0.8554433,
+          0.5178965,
+          3.4319999
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection_type": "PERSP",
+      "orthographic_scale": null,
+      "lens_mm": 24.0,
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "sensor_fit": "AUTO",
+      "resolution": [
+        1280,
+        720
+      ]
+    },
+    {
+      "tag": "Top",
+      "object_name": "V4_Parking_Cam_Top",
+      "image": "Parking_Cam_Top.png",
+      "position_world": [
+        -1.0,
+        -9.0,
+        20.0319996
+      ],
+      "aim_point_world": [
+        -1.0,
+        -9.0,
+        0.032
+      ],
+      "rotation_euler_radians": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "matrix_world_rows": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -9.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          20.0319996
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "projection_type": "ORTHO",
+      "orthographic_scale": 21.839998245239258,
+      "lens_mm": null,
+      "sensor_width_mm": 36.0,
+      "sensor_height_mm": 24.0,
+      "sensor_fit": "AUTO",
+      "resolution": [
+        1280,
+        720
+      ]
+    }
+  ]
+}

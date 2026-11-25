@@ -1,0 +1,27 @@
+{
+  "scene_version": "V5_Irregular_Single",
+  "total_slots": 51,
+  "occupied_count": 32,
+  "vacant_count": 19,
+  "occupancy_rate": 0.62,
+  "random_seed": 52,
+  "parking_scale": 0.2,
+  "origin": [
+    0.0,
+    -10.0,
+    0.0
+  ],
+  "image_width": 1280,
+  "image_height": 720,
+  "camera_names": [
+    "Front_Left",
+    "Front",
+    "Front_Right",
+    "Right",
+    "Rear_Right",
+    "Rear",
+    "Rear_Left",
+    "Left",
+    "Top"
+  ]
+}

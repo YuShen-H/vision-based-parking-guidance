@@ -1,0 +1,21 @@
+{
+  "version": "V5_Courtyard_Loop_Augmentation",
+  "level": "L3",
+  "scene_id": "scene_002",
+  "scale": 0.2,
+  "origin": [
+    -1.0,
+    -8.1,
+    0.0
+  ],
+  "ground_width_world": 15.600000000000001,
+  "ground_depth_world": 14.8,
+  "num_slots": 80,
+  "num_occupied": 44,
+  "occupancy_rate": 0.55,
+  "graph_nodes": 234,
+  "graph_edges": 472,
+  "unreachable_slots": [],
+  "example_destination": "R01_S02",
+  "example_distance_world_units": 16.27
+}

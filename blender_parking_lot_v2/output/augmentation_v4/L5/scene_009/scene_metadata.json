@@ -1,0 +1,14 @@
+{
+  "version": "V4_ANGLED_60_9CAM_DATASET",
+  "layout": "V4 angled 60 degrees",
+  "level": "L5",
+  "scene_id": "scene_009",
+  "scene_seed": 768785227,
+  "total_slots": 48,
+  "occupied_count": 48,
+  "vacant_count": 0,
+  "occupancy_rate": 1.0,
+  "camera_count": 9,
+  "parking_angle_degrees": 60.0,
+  "route_planning_removed": true
+}
