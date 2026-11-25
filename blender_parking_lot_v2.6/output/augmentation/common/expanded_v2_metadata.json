@@ -1,0 +1,18 @@
+{
+  "scale": 0.2,
+  "origin": [
+    -1.0,
+    -8.1,
+    0.0
+  ],
+  "ground_width_world": 11.0,
+  "ground_depth_world": 14.200000000000001,
+  "num_slots": 84,
+  "num_occupied": 0,
+  "graph_nodes": 245,
+  "graph_edges": 446,
+  "unreachable_slots": [],
+  "example_destination": "R05_S10",
+  "example_distance_world_units": 19.77,
+  "cameras": []
+}

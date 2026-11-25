@@ -1,0 +1,28 @@
+{
+  "level": "L4",
+  "scene_id": "scene_001",
+  "occupied_count": 65,
+  "vacant_count": 19,
+  "occupancy_rate": 0.7738095238095238,
+  "scene_seed": 257153779,
+  "slot_count": 84,
+  "camera_count": 9,
+  "camera_names": [
+    "Front_Left",
+    "Front",
+    "Front_Right",
+    "Right",
+    "Rear_Right",
+    "Rear",
+    "Rear_Left",
+    "Left",
+    "Top"
+  ],
+  "image_resolution": [
+    1280,
+    720
+  ],
+  "ground_truth_reference": "parking_slot_camera_rois.csv",
+  "occupancy_rate_percent": 77.380952,
+  "description": "Actual discrete occupied cars / 84 slots; ground-plane ROI does not measure occlusion."
+}

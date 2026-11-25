@@ -1,0 +1,18 @@
+{
+  "level": "L4",
+  "scene_id": "scene_008",
+  "scale": 0.2,
+  "origin": [
+    -1.0,
+    -8.1,
+    0.0
+  ],
+  "num_slots": 84,
+  "num_occupied": 58,
+  "occupancy_rate": 0.6904761904761905,
+  "graph_nodes": 245,
+  "graph_edges": 446,
+  "unreachable_slots": [],
+  "example_destination": "R01_S06",
+  "example_distance_world_units": 6.170000000000001
+}
