@@ -1,0 +1,22 @@
+{
+  "data": "prepared",
+  "annotations": [
+    "ufpr05_spots.json"
+  ],
+  "splits": "runs\\unet_1k\\splits_images.json",
+  "pretrained": "runs\\unet_boundary\\best_boundary_unet.pt",
+  "out": "runs\\multitask_unet",
+  "epochs": 30,
+  "batch_size": 2,
+  "lr": 0.0002,
+  "height": 384,
+  "width": 512,
+  "workers": 0,
+  "seg_weight": 0.2,
+  "corner_weight": 10.0,
+  "heat_threshold": 0.3,
+  "nms_iou": 0.15,
+  "match_iou": 0.5,
+  "val_max": 0,
+  "seed": 42
+}
