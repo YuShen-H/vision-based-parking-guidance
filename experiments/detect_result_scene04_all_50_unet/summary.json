@@ -1,0 +1,496 @@
+{
+  "source": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50",
+  "model": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\v1_bev_redetect\\best_bev_unet.pt",
+  "bev_reference": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L1\\scene_008\\Parking_Cam_Top.png",
+  "axis_aligned": true,
+  "overall": {
+    "images": 50,
+    "detected_slots": 4197,
+    "occupied": 2061,
+    "empty": 2136
+  },
+  "by_level": {
+    "L1": {
+      "images": 10,
+      "detected_slots": 840,
+      "occupied": 79,
+      "empty": 761
+    },
+    "L2": {
+      "images": 10,
+      "detected_slots": 841,
+      "occupied": 250,
+      "empty": 591
+    },
+    "L3": {
+      "images": 10,
+      "detected_slots": 840,
+      "occupied": 424,
+      "empty": 416
+    },
+    "L4": {
+      "images": 10,
+      "detected_slots": 840,
+      "occupied": 588,
+      "empty": 252
+    },
+    "L5": {
+      "images": 10,
+      "detected_slots": 836,
+      "occupied": 720,
+      "empty": 116
+    }
+  },
+  "per_image": [
+    {
+      "level": "L1",
+      "scene": "scene_001",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L1\\scene_001\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L1\\scene_001\\bev.png",
+      "detected_slots": 84,
+      "occupied": 0,
+      "empty": 84
+    },
+    {
+      "level": "L1",
+      "scene": "scene_002",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L1\\scene_002\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L1\\scene_002\\bev.png",
+      "detected_slots": 84,
+      "occupied": 10,
+      "empty": 74
+    },
+    {
+      "level": "L1",
+      "scene": "scene_003",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L1\\scene_003\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L1\\scene_003\\bev.png",
+      "detected_slots": 84,
+      "occupied": 7,
+      "empty": 77
+    },
+    {
+      "level": "L1",
+      "scene": "scene_004",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L1\\scene_004\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L1\\scene_004\\bev.png",
+      "detected_slots": 84,
+      "occupied": 8,
+      "empty": 76
+    },
+    {
+      "level": "L1",
+      "scene": "scene_005",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L1\\scene_005\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L1\\scene_005\\bev.png",
+      "detected_slots": 84,
+      "occupied": 3,
+      "empty": 81
+    },
+    {
+      "level": "L1",
+      "scene": "scene_006",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L1\\scene_006\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L1\\scene_006\\bev.png",
+      "detected_slots": 84,
+      "occupied": 16,
+      "empty": 68
+    },
+    {
+      "level": "L1",
+      "scene": "scene_007",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L1\\scene_007\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L1\\scene_007\\bev.png",
+      "detected_slots": 84,
+      "occupied": 13,
+      "empty": 71
+    },
+    {
+      "level": "L1",
+      "scene": "scene_008",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L1\\scene_008\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L1\\scene_008\\bev.png",
+      "detected_slots": 84,
+      "occupied": 6,
+      "empty": 78
+    },
+    {
+      "level": "L1",
+      "scene": "scene_009",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L1\\scene_009\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L1\\scene_009\\bev.png",
+      "detected_slots": 84,
+      "occupied": 2,
+      "empty": 82
+    },
+    {
+      "level": "L1",
+      "scene": "scene_010",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L1\\scene_010\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L1\\scene_010\\bev.png",
+      "detected_slots": 84,
+      "occupied": 14,
+      "empty": 70
+    },
+    {
+      "level": "L2",
+      "scene": "scene_001",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L2\\scene_001\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L2\\scene_001\\bev.png",
+      "detected_slots": 84,
+      "occupied": 26,
+      "empty": 58
+    },
+    {
+      "level": "L2",
+      "scene": "scene_002",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L2\\scene_002\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L2\\scene_002\\bev.png",
+      "detected_slots": 84,
+      "occupied": 18,
+      "empty": 66
+    },
+    {
+      "level": "L2",
+      "scene": "scene_003",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L2\\scene_003\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L2\\scene_003\\bev.png",
+      "detected_slots": 84,
+      "occupied": 17,
+      "empty": 67
+    },
+    {
+      "level": "L2",
+      "scene": "scene_004",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L2\\scene_004\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L2\\scene_004\\bev.png",
+      "detected_slots": 84,
+      "occupied": 33,
+      "empty": 51
+    },
+    {
+      "level": "L2",
+      "scene": "scene_005",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L2\\scene_005\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L2\\scene_005\\bev.png",
+      "detected_slots": 84,
+      "occupied": 21,
+      "empty": 63
+    },
+    {
+      "level": "L2",
+      "scene": "scene_006",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L2\\scene_006\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L2\\scene_006\\bev.png",
+      "detected_slots": 84,
+      "occupied": 27,
+      "empty": 57
+    },
+    {
+      "level": "L2",
+      "scene": "scene_007",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L2\\scene_007\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L2\\scene_007\\bev.png",
+      "detected_slots": 84,
+      "occupied": 27,
+      "empty": 57
+    },
+    {
+      "level": "L2",
+      "scene": "scene_008",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L2\\scene_008\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L2\\scene_008\\bev.png",
+      "detected_slots": 84,
+      "occupied": 30,
+      "empty": 54
+    },
+    {
+      "level": "L2",
+      "scene": "scene_009",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L2\\scene_009\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L2\\scene_009\\bev.png",
+      "detected_slots": 85,
+      "occupied": 19,
+      "empty": 66
+    },
+    {
+      "level": "L2",
+      "scene": "scene_010",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L2\\scene_010\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L2\\scene_010\\bev.png",
+      "detected_slots": 84,
+      "occupied": 32,
+      "empty": 52
+    },
+    {
+      "level": "L3",
+      "scene": "scene_001",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L3\\scene_001\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L3\\scene_001\\bev.png",
+      "detected_slots": 84,
+      "occupied": 42,
+      "empty": 42
+    },
+    {
+      "level": "L3",
+      "scene": "scene_002",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L3\\scene_002\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L3\\scene_002\\bev.png",
+      "detected_slots": 84,
+      "occupied": 43,
+      "empty": 41
+    },
+    {
+      "level": "L3",
+      "scene": "scene_003",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L3\\scene_003\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L3\\scene_003\\bev.png",
+      "detected_slots": 84,
+      "occupied": 34,
+      "empty": 50
+    },
+    {
+      "level": "L3",
+      "scene": "scene_004",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L3\\scene_004\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L3\\scene_004\\bev.png",
+      "detected_slots": 84,
+      "occupied": 46,
+      "empty": 38
+    },
+    {
+      "level": "L3",
+      "scene": "scene_005",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L3\\scene_005\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L3\\scene_005\\bev.png",
+      "detected_slots": 84,
+      "occupied": 47,
+      "empty": 37
+    },
+    {
+      "level": "L3",
+      "scene": "scene_006",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L3\\scene_006\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L3\\scene_006\\bev.png",
+      "detected_slots": 84,
+      "occupied": 39,
+      "empty": 45
+    },
+    {
+      "level": "L3",
+      "scene": "scene_007",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L3\\scene_007\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L3\\scene_007\\bev.png",
+      "detected_slots": 84,
+      "occupied": 49,
+      "empty": 35
+    },
+    {
+      "level": "L3",
+      "scene": "scene_008",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L3\\scene_008\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L3\\scene_008\\bev.png",
+      "detected_slots": 84,
+      "occupied": 43,
+      "empty": 41
+    },
+    {
+      "level": "L3",
+      "scene": "scene_009",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L3\\scene_009\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L3\\scene_009\\bev.png",
+      "detected_slots": 84,
+      "occupied": 41,
+      "empty": 43
+    },
+    {
+      "level": "L3",
+      "scene": "scene_010",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L3\\scene_010\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L3\\scene_010\\bev.png",
+      "detected_slots": 84,
+      "occupied": 40,
+      "empty": 44
+    },
+    {
+      "level": "L4",
+      "scene": "scene_001",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L4\\scene_001\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L4\\scene_001\\bev.png",
+      "detected_slots": 84,
+      "occupied": 65,
+      "empty": 19
+    },
+    {
+      "level": "L4",
+      "scene": "scene_002",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L4\\scene_002\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L4\\scene_002\\bev.png",
+      "detected_slots": 84,
+      "occupied": 51,
+      "empty": 33
+    },
+    {
+      "level": "L4",
+      "scene": "scene_003",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L4\\scene_003\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L4\\scene_003\\bev.png",
+      "detected_slots": 84,
+      "occupied": 60,
+      "empty": 24
+    },
+    {
+      "level": "L4",
+      "scene": "scene_004",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L4\\scene_004\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L4\\scene_004\\bev.png",
+      "detected_slots": 84,
+      "occupied": 61,
+      "empty": 23
+    },
+    {
+      "level": "L4",
+      "scene": "scene_005",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L4\\scene_005\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L4\\scene_005\\bev.png",
+      "detected_slots": 84,
+      "occupied": 60,
+      "empty": 24
+    },
+    {
+      "level": "L4",
+      "scene": "scene_006",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L4\\scene_006\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L4\\scene_006\\bev.png",
+      "detected_slots": 84,
+      "occupied": 54,
+      "empty": 30
+    },
+    {
+      "level": "L4",
+      "scene": "scene_007",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L4\\scene_007\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L4\\scene_007\\bev.png",
+      "detected_slots": 84,
+      "occupied": 55,
+      "empty": 29
+    },
+    {
+      "level": "L4",
+      "scene": "scene_008",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L4\\scene_008\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L4\\scene_008\\bev.png",
+      "detected_slots": 84,
+      "occupied": 58,
+      "empty": 26
+    },
+    {
+      "level": "L4",
+      "scene": "scene_009",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L4\\scene_009\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L4\\scene_009\\bev.png",
+      "detected_slots": 84,
+      "occupied": 65,
+      "empty": 19
+    },
+    {
+      "level": "L4",
+      "scene": "scene_010",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L4\\scene_010\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L4\\scene_010\\bev.png",
+      "detected_slots": 84,
+      "occupied": 59,
+      "empty": 25
+    },
+    {
+      "level": "L5",
+      "scene": "scene_001",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L5\\scene_001\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L5\\scene_001\\bev.png",
+      "detected_slots": 84,
+      "occupied": 75,
+      "empty": 9
+    },
+    {
+      "level": "L5",
+      "scene": "scene_002",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L5\\scene_002\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L5\\scene_002\\bev.png",
+      "detected_slots": 83,
+      "occupied": 78,
+      "empty": 5
+    },
+    {
+      "level": "L5",
+      "scene": "scene_003",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L5\\scene_003\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L5\\scene_003\\bev.png",
+      "detected_slots": 83,
+      "occupied": 69,
+      "empty": 14
+    },
+    {
+      "level": "L5",
+      "scene": "scene_004",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L5\\scene_004\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L5\\scene_004\\bev.png",
+      "detected_slots": 84,
+      "occupied": 73,
+      "empty": 11
+    },
+    {
+      "level": "L5",
+      "scene": "scene_005",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L5\\scene_005\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L5\\scene_005\\bev.png",
+      "detected_slots": 83,
+      "occupied": 73,
+      "empty": 10
+    },
+    {
+      "level": "L5",
+      "scene": "scene_006",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L5\\scene_006\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L5\\scene_006\\bev.png",
+      "detected_slots": 84,
+      "occupied": 71,
+      "empty": 13
+    },
+    {
+      "level": "L5",
+      "scene": "scene_007",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L5\\scene_007\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L5\\scene_007\\bev.png",
+      "detected_slots": 84,
+      "occupied": 67,
+      "empty": 17
+    },
+    {
+      "level": "L5",
+      "scene": "scene_008",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L5\\scene_008\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L5\\scene_008\\bev.png",
+      "detected_slots": 83,
+      "occupied": 79,
+      "empty": 4
+    },
+    {
+      "level": "L5",
+      "scene": "scene_009",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L5\\scene_009\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L5\\scene_009\\bev.png",
+      "detected_slots": 84,
+      "occupied": 67,
+      "empty": 17
+    },
+    {
+      "level": "L5",
+      "scene": "scene_010",
+      "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene04-all-50\\L5\\scene_010\\bev.png",
+      "overlay": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\scene04_all_50_unet\\L5\\scene_010\\bev.png",
+      "detected_slots": 84,
+      "occupied": 68,
+      "empty": 16
+    }
+  ]
+}
