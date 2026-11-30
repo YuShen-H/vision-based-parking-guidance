@@ -2,6 +2,10 @@
 
 **Vision-Based Parking Guidance** 是三人共同整理程式、實驗與文件的專案。計畫以固定攝影機取得的停車場影像為起點，辨識停車格與使用狀態，轉換成 2D 地圖，並引導使用者前往選定的空車位。
 
+## 04 版 A* 停車導引展示
+
+可離線操作已完成辨識的 Scene 1–5，從停車場入口規劃到指定空位的最短路線。[下載與操作說明](experiments/parking-bev/scene04-navigation/README.md)
+
 ## Lot 4 整合狀態
 
 目前成果頁暫停，正式的 U-Net 與 ConvNeXt 辨識待組員權重或同一組相機原圖的推論結果。取得這些資料和組員的 Neural A* checkpoint 後，可在 repository 根目錄用 PowerShell 執行。
