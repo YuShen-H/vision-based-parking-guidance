@@ -1,0 +1,142 @@
+{
+  "method": "04 Homography/SENA adapted for the four NCU photographs",
+  "image_sources": {
+    "cam01-lower-left.png": "6515e5a136476bfb9d6582759fcd8b998ab43b5b300560fe518ef336062934f4",
+    "cam02-lower-right.png": "4919a75d1fabcf2d385613afc6295c3ff3af0680d181f4879ade86db13291e0c",
+    "cam03-upper-right.png": "e5bf18434e3c2f44da92020002c86a6cd7fb010140160e2a4b8102195fff6178",
+    "cam04-upper-left.png": "d23831fdb1800bf91d0b5668c1613cfcbb242a8748a2c83b05c6604e7c453ce7"
+  },
+  "output_sha256": "8c7976e95b143100a77702a678f2b3b071a807b0551bdb1fc725c113814b36a5",
+  "image_size": [
+    1418,
+    695
+  ],
+  "homographies_image_to_canvas": [
+    [
+      [
+        0.5328923751207855,
+        0.10368772492379678,
+        45.149207333476525
+      ],
+      [
+        0.07263063242910865,
+        1.2369078071496513,
+        -193.35482988473757
+      ],
+      [
+        -0.00020363614350317436,
+        0.0008078954597466075,
+        0.508640234509365
+      ]
+    ],
+    [
+      [
+        1.5000582278097665,
+        9.509431794186554,
+        -1795.425189989409
+      ],
+      [
+        -1.6896288817000658,
+        6.1933571751344365,
+        100.76544421052994
+      ],
+      [
+        -0.0004911318294478859,
+        0.005694330984806898,
+        1.0
+      ]
+    ],
+    [
+      [
+        -9.479773483547653,
+        56.040585933521456,
+        699.0864023813224
+      ],
+      [
+        -5.95475926979221,
+        -1.3187319409413423,
+        9025.219504612623
+      ],
+      [
+        0.0017777042281423249,
+        0.0352924426818136,
+        1.0
+      ]
+    ],
+    [
+      [
+        14.895303621773426,
+        -3.0730189917477406,
+        -27843.38520942037
+      ],
+      [
+        -19.792155277759463,
+        5.619079993206931,
+        30.177019213914587
+      ],
+      [
+        -0.01326203536010203,
+        -0.07357281184510671,
+        1.0
+      ]
+    ]
+  ],
+  "canvas_bounds_xyxy": [
+    112,
+    76,
+    1530,
+    771
+  ],
+  "camera_owner_pixels": {
+    "cam01": 741263,
+    "cam02": 123448,
+    "cam03": 43478,
+    "cam04": 51455
+  },
+  "uncovered_or_excluded_pixels": 25866,
+  "pairwise_xfeat": [
+    {
+      "cameras": [
+        "cam01",
+        "cam02"
+      ],
+      "matches": 32,
+      "elevated": 23
+    },
+    {
+      "cameras": [
+        "cam01",
+        "cam04"
+      ],
+      "matches": 25,
+      "elevated": 2
+    }
+  ],
+  "local_surface_edits": [
+    {
+      "camera": "cam01",
+      "evidence": "two-view silhouette plane",
+      "pixels": 7896
+    },
+    {
+      "camera": "cam01",
+      "evidence": "two-view silhouette plane",
+      "pixels": 9540
+    },
+    {
+      "camera": "cam01",
+      "evidence": "two-view silhouette plane",
+      "pixels": 6707
+    },
+    {
+      "camera": "cam01",
+      "evidence": "two-view silhouette plane",
+      "pixels": 12048
+    },
+    {
+      "camera": "cam01",
+      "evidence": "two-view silhouette plane",
+      "pixels": 6698
+    }
+  ]
+}
