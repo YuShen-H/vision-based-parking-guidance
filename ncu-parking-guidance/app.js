@@ -9,12 +9,18 @@ const map = get("map");
 const image = get("map-image");
 const overlay = get("map-overlay");
 const slotLayer = get("slot-overlay");
+const schematic = get("site-schematic");
+const routeStart = get("route-start");
 const routeLayer = get("route-overlay");
 const select = get("slot-select");
 const destination = get("destination-marker");
 const file = get("predictions-file");
 const nearest = get("nearest");
 const restore = get("restore");
+const criterion = get("recommendation-criterion");
+const buildingSelect = get("building-select");
+const buildings = globalThis.parkingBuildingEntrances;
+const formatDistance = (distance) => Math.round(distance).toLocaleString("zh-TW");
 const summary = get("snapshot-status");
 const slots = new Map(site.slots.map((slot) => [slot.id, slot]));
 const polygons = new Map();
@@ -36,19 +42,28 @@ function position(element, [x, y]) {
 map.style.setProperty("--map-ratio", site.width / site.height);
 overlay.setAttribute("viewBox", "0 0 " + site.width + " " + site.height);
 position(get("entry-marker"), layout.nodes.ENTRY);
-image.addEventListener("error", () => {
-    map.hidden = true;
-    get("map-error").hidden = false;
-});
-image.src = site.image;
+if (image) {
+    image.addEventListener("error", () => {
+        map.hidden = true;
+        get("map-error").hidden = false;
+    });
+    image.src = site.image;
+}
+if (schematic) globalThis.drawParkingSchematic(schematic, layout, svg);
 
 for (const slot of site.slots) {
-    const outline = svg("polygon", { points: slot.quad.map((point) => point.join(",")).join(" "), class: "slot-shape" });
-    const title = svg("title", {});
-    outline.append(title);
-    outline.addEventListener("click", () => choose(slot.id));
-    slotLayer.append(outline);
-    polygons.set(slot.id, { outline, title });
+    let entry;
+    if (schematic) {
+        entry = globalThis.createSchematicSlot(slot, svg);
+    } else {
+        const outline = svg("polygon", { points: slot.quad.map((point) => point.join(",")).join(" "), class: "slot-shape" });
+        const title = svg("title", {});
+        outline.append(title);
+        entry = { outline, title };
+    }
+    entry.outline.addEventListener("click", () => choose(slot.id));
+    slotLayer.append(entry.outline);
+    polygons.set(slot.id, entry);
 }
 
 function renderSnapshot() {
@@ -73,6 +88,7 @@ function renderSnapshot() {
     }
     for (const [state, value] of Object.entries(counts)) get(state + "-count").textContent = value;
     nearest.disabled = !guidance.nearest();
+    if (criterion) updateRecommendationControls();
     restore.hidden = states === original;
     choose(selected);
 }
@@ -85,7 +101,7 @@ function writeStatus(tone, state, title, detail) {
     get("route-detail").textContent = detail;
 }
 
-function choose(id) {
+function choose(id, reason = "") {
     if (selected) polygons.get(selected).outline.dataset.selected = "false";
     selected = slots.has(id) ? id : "";
     select.value = selected;
@@ -95,15 +111,16 @@ function choose(id) {
     const route = guidance.route(selected);
     drawRoute(route);
     destination.hidden = !route;
-    get("route-start").hidden = !route;
+    if (routeStart) routeStart.hidden = !route;
     get("route-distance").hidden = !route;
 
     if (route) {
         const end = route.points.at(-1);
         position(destination, end);
         destination.textContent = selected;
-        get("distance-value").textContent = Math.round(route.distance).toLocaleString("zh-TW");
-        writeStatus("ready", "已規劃", "前往 " + selected, "沿單向車道前往車格，路線終點位於格內。");
+        get("distance-value").textContent = formatDistance(route.distance);
+        writeStatus("ready", reason ? "已推薦" : "已規劃", "前往 " + selected,
+            reason || "沿單向車道前往車格，路線終點位於格內。");
     } else if (state === "occupied") {
         writeStatus("blocked", "已占用", selected, "請選擇地圖上標示的空位。");
     } else if (state === "unknown") {
@@ -111,7 +128,7 @@ function choose(id) {
     } else if (state === "empty") {
         writeStatus("blocked", "無可達路線", selected, "目前的車道圖沒有到這個車格的路線。");
     } else {
-        writeStatus("idle", "待選位", "選擇一個空位", "起點設在俯視圖左側車道。");
+        writeStatus("idle", "待選位", "選擇一個空位", "起點標在地圖左側。");
     }
 }
 
@@ -149,9 +166,55 @@ get("clear-route").addEventListener("click", () => {
     choose("");
     select.focus();
 });
+const recommendationHelp = {
+    route: "依示意圖上單向車道的行車路線長度排序。",
+    entrance: "依入口與車格中心的直線距離排序。",
+    building: "依車格到建築入口的直線距離排序。入口位置為示意。",
+};
+
+function updateRecommendationControls() {
+    const building = buildings.find(({ id }) => id === buildingSelect.value);
+    const showBuilding = criterion.value === "building";
+    const marker = get("building-marker");
+    get("building-field").hidden = !showBuilding;
+    marker.hidden = !showBuilding || !building;
+    if (!marker.hidden) {
+        position(marker, building.point);
+        marker.dataset.side = building.id;
+        get("building-marker-label").textContent = building.label;
+    }
+    get("recommendation-help").textContent = nearest.disabled
+        ? "目前沒有可到達的空位。"
+        : recommendationHelp[criterion.value];
+}
+
+if (criterion) {
+    for (const building of buildings) buildingSelect.add(new Option(building.label, building.id));
+    for (const field of [criterion, buildingSelect]) {
+        field.addEventListener("change", () => {
+            updateRecommendationControls();
+            choose(selected);
+        });
+    }
+}
+
 nearest.addEventListener("click", () => {
-    const best = guidance.nearest();
-    if (best) choose(best.slotId);
+    if (!criterion) {
+        const best = guidance.nearest();
+        if (best) choose(best.slotId);
+        return;
+    }
+    const building = buildings.find(({ id }) => id === buildingSelect.value);
+    const best = globalThis.recommendParkingSlot(layout, guidance, criterion.value, building?.point);
+    if (!best) return;
+
+    const directDistance = formatDistance(best.distance) + " px";
+    const reasons = {
+        route: "可到達的空位中，這一格的行車路徑最短。",
+        entrance: "距離停車場入口最近，直線距離 " + directDistance + "。",
+        building: "距離" + building?.label + "最近，直線距離 " + directDistance + "。",
+    };
+    choose(best.slotId, reasons[criterion.value]);
 });
 
 const importButton = get("import-trigger");

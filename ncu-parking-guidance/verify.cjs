@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const { createHash } = require("node:crypto");
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
-for (const file of ["site-data", "layout", "routing", "snapshot"]) require("./" + file);
+for (const file of ["site-data", "layout", "routing", "snapshot", "recommendation"]) require("./" + file);
 
 const site = globalThis.parkingSite;
 const layout = buildParkingLayout(site);
@@ -90,4 +90,36 @@ assert.equal(createParkingGuidance(layout, updated).nearest(), null);
 assert.throws(() => readParkingSnapshot({ width: 1280, slots: [] }, site));
 assert.throws(() => readParkingSnapshot({ slots: [{ quad: [[1, 1], [10, 1], [10, 8], [1, 8]] }] }, site));
 assert.throws(() => readParkingSnapshot({ slots: [{ quad: [[0, 0], [0, 0], [0, 0], [0, 0]] }] }, site));
-console.log("Verified 39 vehicle bays, 11 empty-space routes, all directed edges, both assets, and JSON import.");
+const candidates = [
+    ["route", undefined, "N01"],
+    ["entrance", nodes.ENTRY, "M01"],
+    ...parkingBuildingEntrances.map(({ point }, index) => ["building", point, ["N12", "N13", "N01"][index]]),
+];
+for (const [criterion, point, expected] of candidates) {
+    const best = recommendParkingSlot(layout, guidance, criterion, point);
+    const rankedDistances = empty.map((slot) => {
+        if (criterion === "route") return distance[slot.target];
+        const [x, y] = nodes[slot.target];
+        return Math.hypot(x - point[0], y - point[1]);
+    });
+    assert.equal(best.slotId, expected);
+    assert.ok(Math.abs(best.distance - Math.min(...rankedDistances)) < 1e-8);
+    assert.equal(best.routeDistance, guidance.route(expected).distance);
+}
+
+const noVacancies = createParkingGuidance(layout, updated);
+for (const [criterion, point] of candidates) {
+    assert.equal(recommendParkingSlot(layout, noVacancies, criterion, point), null);
+}
+assert.equal(recommendParkingSlot(layout, guidance, "building"), null);
+
+const firstUnavailable = createParkingGuidance(layout, { ...states, N01: "occupied", M01: "unknown" });
+assert.equal(recommendParkingSlot(layout, firstUnavailable, "route").slotId, "N02");
+assert.notEqual(recommendParkingSlot(layout, firstUnavailable, "entrance").slotId, "M01");
+
+const blockedLayout = { ...layout, edges: edges.filter(({ to }) => to !== "N01-access") };
+const blockedGuidance = createParkingGuidance(blockedLayout, states);
+assert.equal(blockedGuidance.route("N01"), null);
+assert.equal(recommendParkingSlot(blockedLayout, blockedGuidance, "route").slotId, "M01");
+
+console.log("Verified 39 bays, 11 routes, JSON import, and all three recommendation criteria.");
