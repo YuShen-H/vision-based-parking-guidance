@@ -4,108 +4,110 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="在中央大學停車場示意圖上尋找空位、選擇車格並查看導引路線。">
-    <meta name="theme-color" content="#f5f6f8">
-    <title>中大停車導引 V3</title>
+    <meta name="theme-color" content="#111418">
+    <title>中大停車導引 V3-1</title>
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v3.css">
+    <link rel="stylesheet" href="v3-1.css">
     <script src="site-data.js" defer></script>
     <script src="layout.js" defer></script>
     <script src="routing.js" defer></script>
     <script src="snapshot.js" defer></script>
     <script src="schematic.js" defer></script>
     <script src="recommendation.js" defer></script>
+    <script src="route-visual.js" defer></script>
     <script src="app.js" defer></script>
 </head>
-<body>
+<body class="map-application">
     <header class="topbar">
         <div class="shell topbar-inner">
-            <div class="brand"><span class="brand-icon" aria-hidden="true">P</span>中大停車導引</div>
+            <div class="brand"><span class="brand-icon" aria-hidden="true">P</span>中大停車導引 <span class="version-label">V3-1</span></div>
             <span class="snapshot-pill"><span aria-hidden="true"></span>離線快照</span>
         </div>
     </header>
 
-    <main class="shell workspace">
-        <div class="heading">
-            <h1>停車導引</h1>
-            <p>依照你的目的，推薦一個可到達的空位。</p>
-        </div>
+    <main class="map-workspace">
+        <section class="map-stage" aria-label="停車場地圖">
+            <div id="map" class="map">
+                <svg id="map-overlay" class="map-overlay" aria-hidden="true">
+                    <g id="site-schematic"></g>
+                    <g id="slot-overlay"></g>
+                    <g id="route-overlay" class="route-overlay"></g>
+                </svg>
+                <span id="entry-marker" class="entry-marker" aria-hidden="true">
+                    <span class="car-symbol">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M5 11l1.55-4A2 2 0 0 1 8.42 5.7h7.16a2 2 0 0 1 1.87 1.3L19 11m-14 0a2 2 0 0 0-1 1.73V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4.27A2 2 0 0 0 19 11m-14 0h14M6 18v1.4m12-1.4v1.4M7 14.6h1m8 0h1" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span class="entry-label">起點</span>
+                </span>
+                <span id="building-marker" class="building-marker" aria-hidden="true" hidden>
+                    <span id="building-marker-label" class="building-marker-label"></span>
+                </span>
+            </div>
+            <ul class="legend map-legend" aria-label="車格圖例">
+                <li><span class="legend-swatch available" aria-hidden="true"></span>空位</li>
+                <li><span class="legend-swatch taken" aria-hidden="true"></span>已占用</li>
+                <li><span class="legend-swatch unconfirmed" aria-hidden="true"></span>未知</li>
+            </ul>
+        </section>
 
-        <div class="workspace-grid">
-            <section class="card map-card" aria-labelledby="map-heading">
-                <div class="map-header">
-                    <div>
-                        <h2 id="map-heading">停車場地圖</h2>
-                        <p>國立中央大學</p>
-                    </div>
-                    <ul class="legend" aria-label="車格圖例">
-                        <li><span class="legend-swatch available" aria-hidden="true"></span>空位</li>
-                        <li><span class="legend-swatch taken" aria-hidden="true"></span>已占用</li>
-                        <li><span class="legend-swatch unconfirmed" aria-hidden="true"></span>未知</li>
-                    </ul>
+        <aside class="card controls" aria-label="停車導引控制面板">
+            <section class="destination-focus" aria-label="目的車格" aria-live="polite" aria-atomic="true">
+                <div class="focus-heading">
+                    <span>目的車格</span>
+                    <button type="button" id="clear-route" class="text-button" disabled>清除路線</button>
                 </div>
-                <div id="map" class="map">
-                    <svg id="map-overlay" class="map-overlay" aria-hidden="true">
-                        <g id="site-schematic"></g>
-                        <g id="slot-overlay"></g>
-                        <g id="route-overlay" class="route-overlay"></g>
-                    </svg>
-                    <span id="entry-marker" class="entry-marker" aria-hidden="true">
-                        <span class="car-symbol">
-                            <svg viewBox="0 0 24 24" fill="none">
-                                <path d="M5 11l1.55-4A2 2 0 0 1 8.42 5.7h7.16a2 2 0 0 1 1.87 1.3L19 11m-14 0a2 2 0 0 0-1 1.73V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4.27A2 2 0 0 0 19 11m-14 0h14M6 18v1.4m12-1.4v1.4M7 14.6h1m8 0h1" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </span>
-                        <span class="entry-label">起點</span>
-                    </span>
-                    <span id="building-marker" class="building-marker" aria-hidden="true" hidden>
-                        <span id="building-marker-label" class="building-marker-label"></span>
-                    </span>
-                    <span id="destination-marker" class="destination-marker" aria-hidden="true" hidden></span>
+                <p id="focus-target" class="focus-target" data-active="false">—</p>
+                <p id="focus-meta" class="focus-meta">選擇空位以規劃路線</p>
+                <div class="focus-details">
+                    <span id="route-status" class="route-status">待選位</span>
+                    <p id="route-title" class="screen-reader">選擇一個空位</p>
+                    <p id="route-detail" class="route-detail">起點標在地圖左側。</p>
                 </div>
-                <div class="map-meta">車道與車格示意 · 距離為圖面像素</div>
             </section>
+            <dl class="availability" aria-label="車格統計">
+                <div class="availability-open"><dt>空位</dt><dd id="empty-count">–</dd></div>
+                <div><dt>已占用</dt><dd id="occupied-count">–</dd></div>
+                <div><dt>未知</dt><dd id="unknown-count">–</dd></div>
+            </dl>
 
-            <aside class="card controls" aria-labelledby="control-heading">
-                <h2 id="control-heading">智慧車位推薦</h2>
-                <dl class="availability" aria-label="車格統計">
-                    <div class="availability-open"><dt>空位</dt><dd id="empty-count">–</dd></div>
-                    <div><dt>已占用</dt><dd id="occupied-count">–</dd></div>
-                    <div><dt>未知</dt><dd id="unknown-count">–</dd></div>
-                </dl>
-
-                <div class="recommendation-fields">
-                    <div class="field">
-                        <label for="recommendation-criterion">推薦依據</label>
-                        <div class="select-wrap">
-                            <select id="recommendation-criterion" aria-describedby="recommendation-help">
-                                <option value="route">行車路徑最短</option>
-                                <option value="entrance">最靠近停車場入口</option>
-                                <option value="building">最靠近指定建築</option>
-                            </select>
-                            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-                                <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div id="building-field" class="field" hidden>
-                        <label for="building-select">指定建築入口</label>
-                        <div class="select-wrap">
-                            <select id="building-select"></select>
-                            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-                                <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <p id="recommendation-help" class="recommendation-help"></p>
-                </div>
-                <button type="button" class="button primary" id="nearest">
-                    <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
-                        <path d="m19.9 4.2-5 15.2-3.4-7-7-3.4L19.9 4.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                    </svg>
-                    推薦車位
-                </button>
+            <div class="recommendation-fields">
                 <div class="field">
-                    <label for="slot-select">手動選擇車格</label>
+                    <label for="recommendation-criterion">推薦依據</label>
+                    <div class="select-wrap">
+                        <select id="recommendation-criterion" aria-describedby="recommendation-help">
+                            <option value="route">行車路徑最短</option>
+                            <option value="entrance">最靠近停車場入口</option>
+                            <option value="building">最靠近指定建築</option>
+                        </select>
+                        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                            <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div id="building-field" class="field" hidden>
+                    <label for="building-select">指定建築入口</label>
+                    <div class="select-wrap">
+                        <select id="building-select"></select>
+                        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                            <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <p id="recommendation-help" class="recommendation-help"></p>
+            </div>
+            <button type="button" class="button primary" id="nearest">
+                <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+                    <path d="m19.9 4.2-5 15.2-3.4-7-7-3.4L19.9 4.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+                推薦車位
+            </button>
+            <details class="data-settings manual-settings">
+                <summary>手動選擇車格</summary>
+                <div class="field">
+                    <label for="slot-select" class="screen-reader">手動選擇車格</label>
                     <div class="select-wrap">
                         <select id="slot-select"></select>
                         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
@@ -113,35 +115,24 @@
                         </svg>
                     </div>
                 </div>
+            </details>
 
-                <div class="route-card">
-                    <div class="route-card-header">
-                        <h3>導引路線</h3>
-                        <button type="button" id="clear-route" class="text-button" disabled>清除</button>
-                    </div>
-                    <div class="route-readout" aria-live="polite" aria-atomic="true">
-                        <span id="route-status" class="route-status">待選位</span>
-                        <p id="route-title" class="route-title">選擇一個空位</p>
-                        <p id="route-detail" class="route-detail">起點標在地圖左側。</p>
-                        <dl id="route-distance" class="route-distance" hidden>
-                            <dt>行車路線長度</dt>
-                            <dd><strong id="distance-value"></strong><span> px</span></dd>
-                        </dl>
-                    </div>
+            <details class="data-settings">
+                <summary>路線資訊與資料設定</summary>
+                <dl id="route-distance" class="route-distance" hidden>
+                    <dt>行車路線長度</dt>
+                    <dd><strong id="distance-value"></strong><span> px</span></dd>
+                </dl>
+                <p class="data-note">估時以每秒 50 圖面像素計算，僅供示意。</p>
+                <div class="snapshot-actions">
+                    <button type="button" id="import-trigger" class="text-button">匯入辨識 JSON</button>
+                    <button type="button" id="restore" class="text-button" hidden>還原原始結果</button>
+                    <input type="file" id="predictions-file" accept=".json,application/json" hidden>
                 </div>
-
-                <details class="data-settings">
-                    <summary>資料設定</summary>
-                    <div class="snapshot-actions">
-                        <button type="button" id="import-trigger" class="text-button">匯入辨識 JSON</button>
-                        <button type="button" id="restore" class="text-button" hidden>還原原始結果</button>
-                        <input type="file" id="predictions-file" accept=".json,application/json" hidden>
-                    </div>
-                    <p id="snapshot-status" class="data-note" role="status">目前使用隊友提供的辨識結果。</p>
-                </details>
-                <noscript>請啟用 JavaScript 以操作導引。</noscript>
-            </aside>
-        </div>
+                <p id="snapshot-status" class="data-note" role="status">目前使用隊友提供的辨識結果。</p>
+            </details>
+            <noscript>請啟用 JavaScript 以操作導引。</noscript>
+        </aside>
     </main>
 </body>
 </html>

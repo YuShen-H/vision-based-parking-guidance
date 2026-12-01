@@ -1,6 +1,6 @@
 "use strict";
 
-globalThis.drawParkingSchematic = function drawParkingSchematic(layer, layout, svg) {
+globalThis.drawParkingSchematic = function drawParkingSchematic(layer, layout, svg, curvePath) {
     const paths = [
         { class: "site-outline", d: "M157 37H1540Q1586 37 1625 112L1770 326Q1790 357 1790 405V740Q1790 803 1752 855L1655 1089Q1638 1137 1590 1137H341Q294 1137 269 1094L78 792Q49 743 49 675V158Q49 37 157 37Z" },
         { class: "parking-island", d: "M251 75 1489 42Q1507 41 1512 62L1546 217Q1551 239 1529 242L270 251Q247 252 247 230V97Q247 81 251 75Z" },
@@ -12,12 +12,10 @@ globalThis.drawParkingSchematic = function drawParkingSchematic(layer, layout, s
     for (const attributes of paths) layer.append(svg("path", attributes));
 
     const road = layout.edges.filter(({ kind }) => kind === "road" || kind === "entrance");
-    const points = [layout.nodes[road[0].from], ...road.map(({ to }) => layout.nodes[to])]
-        .map((point) => point.join(",")).join(" ");
-    layer.append(
-        svg("polyline", { class: "lane-edge", points }),
-        svg("polyline", { class: "lane-surface", points }),
-    );
+    const points = [layout.nodes[road[0].from], ...road.map(({ to }) => layout.nodes[to])];
+    const tag = curvePath ? "path" : "polyline";
+    const geometry = curvePath ? { d: curvePath(points) } : { points: points.map((point) => point.join(",")).join(" ") };
+    layer.append(svg(tag, { ...geometry, class: "lane-edge" }), svg(tag, { ...geometry, class: "lane-surface" }));
 
     const restricted = svg("g", { class: "restricted-area" });
     restricted.append(svg("path", {
@@ -38,7 +36,7 @@ globalThis.drawParkingSchematic = function drawParkingSchematic(layer, layout, s
     }
 };
 
-globalThis.createSchematicSlot = function createSchematicSlot(slot, svg) {
+globalThis.createSchematicSlot = function createSchematicSlot(slot, svg, pulse) {
     const center = [0, 1].map((axis) => slot.quad.reduce((sum, point) => sum + point[axis], 0) / 4);
     const vertices = slot.quad.map((point) => point.map((value, axis) => (
         center[axis] + (value - center[axis]) * .9
@@ -59,6 +57,8 @@ globalThis.createSchematicSlot = function createSchematicSlot(slot, svg) {
     const title = svg("title", {});
     const label = svg("text", { x: center[0], y: center[1], class: "slot-label" });
     label.textContent = slot.id;
-    outline.append(title, svg("path", { d: shape, class: "slot-tile" }), label);
+    outline.append(title);
+    if (pulse) outline.append(svg("path", { d: shape, class: "slot-pulse" }));
+    outline.append(svg("path", { d: shape, class: "slot-tile" }), label);
     return { outline, title };
 };

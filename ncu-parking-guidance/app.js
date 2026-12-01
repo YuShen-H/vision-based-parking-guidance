@@ -14,6 +14,8 @@ const routeStart = get("route-start");
 const routeLayer = get("route-overlay");
 const select = get("slot-select");
 const destination = get("destination-marker");
+const focusTarget = get("focus-target");
+const demoPixelsPerSecond = 50;
 const file = get("predictions-file");
 const nearest = get("nearest");
 const restore = get("restore");
@@ -49,12 +51,12 @@ if (image) {
     });
     image.src = site.image;
 }
-if (schematic) globalThis.drawParkingSchematic(schematic, layout, svg);
+if (schematic) globalThis.drawParkingSchematic(schematic, layout, svg, globalThis.parkingCurvePath);
 
 for (const slot of site.slots) {
     let entry;
     if (schematic) {
-        entry = globalThis.createSchematicSlot(slot, svg);
+        entry = globalThis.createSchematicSlot(slot, svg, Boolean(focusTarget));
     } else {
         const outline = svg("polygon", { points: slot.quad.map((point) => point.join(",")).join(" "), class: "slot-shape" });
         const title = svg("title", {});
@@ -110,14 +112,17 @@ function choose(id, reason = "") {
     const state = states[selected];
     const route = guidance.route(selected);
     drawRoute(route);
-    destination.hidden = !route;
+    if (destination) destination.hidden = !route;
+    if (focusTarget) updateDestinationFocus(route);
     if (routeStart) routeStart.hidden = !route;
     get("route-distance").hidden = !route;
 
     if (route) {
         const end = route.points.at(-1);
-        position(destination, end);
-        destination.textContent = selected;
+        if (destination) {
+            position(destination, end);
+            destination.textContent = selected;
+        }
         get("distance-value").textContent = formatDistance(route.distance);
         writeStatus("ready", reason ? "已推薦" : "已規劃", "前往 " + selected,
             reason || "沿單向車道前往車格，路線終點位於格內。");
@@ -132,9 +137,31 @@ function choose(id, reason = "") {
     }
 }
 
+function updateDestinationFocus(route) {
+    const slot = slots.get(selected);
+    focusTarget.textContent = slot?.id ?? "—";
+    focusTarget.dataset.active = String(Boolean(route));
+    const meta = get("focus-meta");
+    if (!slot) {
+        meta.textContent = "選擇空位以規劃路線";
+        return;
+    }
+    const row = site.slots.filter((item) => item.row === slot.row);
+    const location = slot.id.startsWith("E") ? slot.row
+        : slot.row + (slot === row.at(-1) ? "最右" : slot === row[0] ? "最左" : "");
+    const seconds = route && Math.max(1, Math.round(route.distance / demoPixelsPerSecond));
+    meta.textContent = route ? location + "・約 " + seconds + " 秒" : location;
+    if (route) meta.title = "示意估時，以每秒 50 圖面像素計算";
+    else meta.removeAttribute("title");
+}
+
 function drawRoute(route) {
     routeLayer.replaceChildren();
     if (!route) return;
+    if (globalThis.drawPolishedParkingRoute) {
+        globalThis.drawPolishedParkingRoute(routeLayer, route, site, svg);
+        return;
+    }
     const points = route.points.map((p) => p.join(",")).join(" ");
     routeLayer.append(svg("polyline", { points, class: "route-shadow" }), svg("polyline", { points, class: "route-line" }));
     let elapsed = 0;
@@ -164,7 +191,7 @@ function drawRoute(route) {
 select.addEventListener("change", () => choose(select.value));
 get("clear-route").addEventListener("click", () => {
     choose("");
-    select.focus();
+    (focusTarget ? nearest : select).focus();
 });
 const recommendationHelp = {
     route: "依示意圖上單向車道的行車路線長度排序。",
@@ -248,4 +275,9 @@ restore.addEventListener("click", () => {
     summary.textContent = "已還原隊友提供的離線占用快照。";
     importButton.focus();
 });
+if (focusTarget) {
+    criterion.value = "building";
+    buildingSelect.value = "east";
+}
 renderSnapshot();
+if (focusTarget && !nearest.disabled) nearest.click();
