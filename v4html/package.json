@@ -1,0 +1,16 @@
+{
+  "name": "ncu-parking-guidance",
+  "version": "1.0.0",
+  "private": true,
+  "main": "azure/functions.cjs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "func start",
+    "verify": "node verify.cjs"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.7.0",
+    "@azure/storage-blob": "^12.27.0",
+    "@azure/web-pubsub": "^1.1.0"
+  }
+}

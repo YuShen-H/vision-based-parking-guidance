@@ -1,0 +1,7 @@
+.git
+.gitignore
+.funcignore
+local.settings.json
+node_modules
+*.md
+verify.cjs
