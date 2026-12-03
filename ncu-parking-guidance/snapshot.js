@@ -52,9 +52,14 @@
             if (payload.length !== 1) throw new Error("請匯入只含一張俯視圖的 predictions.json。");
             [record] = payload;
         }
-        if (!record || typeof record !== "object" || !Array.isArray(record.slots)
-            || (record.width !== undefined && record.width !== site.width)
-            || (record.height !== undefined && record.height !== site.height)) {
+        if (!record || typeof record !== "object" || !Array.isArray(record.slots)) {
+            throw new Error("需要使用本場地俯視圖座標的辨識 JSON。");
+        }
+        const { width, height } = record;
+        const imageBounds = site.imageBounds;
+        const usesCroppedImage = imageBounds && (width === imageBounds.width || height === imageBounds.height);
+        const bounds = usesCroppedImage ? imageBounds : site;
+        if ((width !== undefined && width !== bounds.width) || (height !== undefined && height !== bounds.height)) {
             throw new Error("需要使用本場地俯視圖座標的辨識 JSON。");
         }
         if (record.slots.length > 500) throw new Error("這份檔案的車格數超過匯入上限。");
@@ -64,7 +69,8 @@
         let matched = 0;
         for (const detection of record.slots) {
             if (!detection || typeof detection !== "object") throw new Error("辨識項目格式不正確。");
-            const polygon = normalize(detection.quad, site);
+            const quad = normalize(detection.quad, bounds);
+            const polygon = usesCroppedImage ? quad.map(([x, y]) => [x + imageBounds.x, y + imageBounds.y]) : quad;
             const state = detection.occupancy === "" ? "unknown" : (detection.occupancy ?? "unknown");
             if (!validStates.has(state)) throw new Error("車格狀態須為 empty、occupied 或 unknown。");
             const size = area(polygon);

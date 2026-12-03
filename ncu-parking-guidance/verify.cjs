@@ -18,11 +18,18 @@ assert.equal(slots.length, 39);
 assert.equal(new Set(slots.map(({ id }) => id)).size, 39);
 assert.equal(empty.length, 11);
 assert.equal(slots.filter(({ id }) => states[id] === "occupied").length, 28);
-for (const [filename, hash] of [[site.image, site.bevSha256], [site.reference, site.referenceSha256]]) {
+for (const [filename, hash, { width, height }] of [
+    [site.image, site.bevSha256, site.imageBounds], [site.reference, site.referenceSha256, site],
+]) {
     const bytes = readFileSync(join(__dirname, filename));
     assert.equal(createHash("sha256").update(bytes).digest("hex"), hash);
-    assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [site.width, site.height]);
+    assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [width, height]);
 }
+const { x, y, width, height } = site.imageBounds;
+assert.ok(x >= 0 && y >= 0 && width > 0 && height > 0 && x + width <= site.width && y + height <= site.height);
+assert.ok([...Object.values(nodes), ...slots.flatMap(({ quad }) => quad)].every(([px, py]) => (
+    px >= x && px < x + width && py >= y && py < y + height
+)));
 
 // An independent Bellman–Ford pass audits the A* weights.
 const distance = Object.fromEntries(Object.keys(nodes).map((id) => [id, Infinity]));
@@ -76,6 +83,11 @@ for (const edge of edges) {
 }
 
 assert.deepEqual(readParkingSnapshot([{ image: "test.png", slots }], site), states);
+const croppedSlots = slots.map(({ quad, occupancy }) => ({
+    quad: quad.map(([px, py]) => [px - x, py - y]), occupancy,
+}));
+assert.deepEqual(readParkingSnapshot({ width, height, slots: croppedSlots }, site), states);
+assert.throws(() => readParkingSnapshot({ width, height: site.height, slots: [] }, site));
 const [first, second] = empty;
 const updated = readParkingSnapshot({ slots: [
     { quad: first.quad.slice().reverse(), occupancy: "occupied" },

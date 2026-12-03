@@ -7,6 +7,7 @@ const names = { empty: "空位", occupied: "已占用", unknown: "未知" };
 const get = (id) => document.getElementById(id);
 const map = get("map");
 const image = get("map-image");
+const viewport = image ? site.imageBounds : { x: 0, y: 0, width: site.width, height: site.height };
 const overlay = get("map-overlay");
 const slotLayer = get("slot-overlay");
 const schematic = get("site-schematic");
@@ -37,12 +38,12 @@ function svg(tag, attributes) {
 }
 
 function position(element, [x, y]) {
-    element.style.left = (100 * x / site.width) + "%";
-    element.style.top = (100 * y / site.height) + "%";
+    element.style.left = (100 * (x - viewport.x) / viewport.width) + "%";
+    element.style.top = (100 * (y - viewport.y) / viewport.height) + "%";
 }
 
-map.style.setProperty("--map-ratio", site.width / site.height);
-overlay.setAttribute("viewBox", "0 0 " + site.width + " " + site.height);
+map.style.setProperty("--map-ratio", viewport.width / viewport.height);
+overlay.setAttribute("viewBox", [viewport.x, viewport.y, viewport.width, viewport.height].join(" "));
 position(get("entry-marker"), layout.nodes.ENTRY);
 if (image) {
     image.addEventListener("error", () => {

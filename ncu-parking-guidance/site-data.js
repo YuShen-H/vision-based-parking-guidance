@@ -2,8 +2,9 @@ globalThis.parkingSite = {
   "width": 1826,
   "height": 1164,
   "image": "assets/bev.png",
+  "imageBounds": {"x": 19, "y": 22, "width": 1778, "height": 1125},
   "reference": "assets/detections.png",
-  "bevSha256": "257f798548a429da335862a49cc83cec6bbdb999189f5e49bd5cd7c1b23f8b94",
+  "bevSha256": "a465c9864df2285db7aeb43d3af751cc475b33a009cd22b7334b5844ec5e5065",
   "referenceSha256": "e1f360c367f83b9ccbc493e32ec5462567eed8e20c7087cf3f0518f8d915730f",
   "slots": [
         {"id": "N01", "row": "北側", "quad": [[280, 80], [372, 80], [375, 226], [280, 226]], "occupancy": "empty"},
