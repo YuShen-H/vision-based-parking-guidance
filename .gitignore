@@ -4,3 +4,6 @@ outputs/
 .env
 .venv/
 env/
+node_modules/
+runs/
+.DS_Store

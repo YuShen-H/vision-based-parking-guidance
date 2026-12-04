@@ -1,0 +1,11 @@
+﻿scene,view,prior_partition,true_slots,detected_slots,matched_slots,localization_f1,true_empty,reported_empty,matched_empty,false_empty,missed_empty,occupied_called_empty,empty_precision,empty_recall,empty_f1,reported_occupied,reported_unknown,overlay
+1,fused,val,84,19,1,0.019417475728155338,42,4,0,4,42,0,0.0,0.0,0.0,15,0,fused/scene1-fused-occupancy.png
+1,top,val,84,84,84,1.0,42,42,42,0,0,0,1.0,1.0,1.0,42,0,top/scene1-top-occupancy.png
+2,fused,train,84,18,2,0.0392156862745098,40,4,0,4,40,0,0.0,0.0,0.0,14,0,fused/scene2-fused-occupancy.png
+2,top,train,84,84,84,1.0,40,40,40,0,0,0,1.0,1.0,1.0,44,0,top/scene2-top-occupancy.png
+3,fused,train,84,15,1,0.0202020202020202,50,3,0,3,50,0,0.0,0.0,0.0,8,4,fused/scene3-fused-occupancy.png
+3,top,train,84,84,84,1.0,50,50,50,0,0,0,1.0,1.0,1.0,34,0,top/scene3-top-occupancy.png
+4,fused,train,84,14,1,0.02040816326530612,38,3,0,3,38,0,0.0,0.0,0.0,11,0,fused/scene4-fused-occupancy.png
+4,top,train,84,84,84,1.0,38,38,38,0,0,0,1.0,1.0,1.0,46,0,top/scene4-top-occupancy.png
+5,fused,train,84,20,2,0.038461538461538464,37,6,0,6,37,0,0.0,0.0,0.0,12,2,fused/scene5-fused-occupancy.png
+5,top,train,84,84,84,1.0,37,37,37,0,0,0,1.0,1.0,1.0,47,0,top/scene5-top-occupancy.png

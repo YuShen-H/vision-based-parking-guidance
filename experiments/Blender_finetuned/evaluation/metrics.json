@@ -1,0 +1,6113 @@
+{
+  "epoch": 16,
+  "match_iou": 0.5,
+  "heat_threshold": 0.15,
+  "occupancy_threshold": 0.5,
+  "validation": {
+    "gt_slots": 8120,
+    "predicted_slots": 8099,
+    "matched_slots": 8010,
+    "correctly_localized_and_classified": 8010,
+    "localization_precision": 0.989010989010989,
+    "localization_recall": 0.9864532019704434,
+    "localization_f1": 0.9877304396078673,
+    "matched_mean_iou": 0.7527239276824075,
+    "matched_occupancy_accuracy": 1.0,
+    "joint_f1": 0.9877304396078673,
+    "joint_macro_f1": 0.9877677735828234,
+    "joint_f1_by_class": {
+      "empty": 0.9851689764162412,
+      "occupied": 0.9903665707494057
+    },
+    "gt_by_class": {
+      "empty": 4119,
+      "occupied": 4001
+    },
+    "predicted_by_class": {
+      "empty": 4107,
+      "occupied": 3992
+    },
+    "matched_confusion_true_rows_predicted_columns": [
+      [
+        4052,
+        0
+      ],
+      [
+        0,
+        3958
+      ]
+    ]
+  },
+  "test": {
+    "images": 135,
+    "scenes": 15,
+    "gt_slots": 8120,
+    "predicted_slots": 8094,
+    "matched_slots": 8000,
+    "correctly_localized_and_classified": 8000,
+    "localization_precision": 0.9883864591055103,
+    "localization_recall": 0.9852216748768473,
+    "localization_f1": 0.9868015295423708,
+    "matched_mean_iou": 0.7531307635307312,
+    "matched_occupancy_accuracy": 1.0,
+    "joint_f1": 0.9868015295423708,
+    "joint_macro_f1": 0.9867993294557451,
+    "joint_f1_by_class": {
+      "empty": 0.9851778656126482,
+      "occupied": 0.988420793298842
+    },
+    "gt_by_class": {
+      "empty": 4056,
+      "occupied": 4064
+    },
+    "predicted_by_class": {
+      "empty": 4040,
+      "occupied": 4054
+    },
+    "matched_confusion_true_rows_predicted_columns": [
+      [
+        3988,
+        0
+      ],
+      [
+        0,
+        4012
+      ]
+    ],
+    "by_layout_or_scene": {
+      "blender_parking_lot_v1": {
+        "gt_slots": 2980,
+        "predicted_slots": 2980,
+        "matched_slots": 2950,
+        "correctly_localized_and_classified": 2950,
+        "localization_precision": 0.9899328859060402,
+        "localization_recall": 0.9899328859060402,
+        "localization_f1": 0.9899328859060402,
+        "matched_mean_iou": 0.7648743955967789,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9899328859060402,
+        "joint_macro_f1": 0.9899295106283594,
+        "joint_f1_by_class": {
+          "empty": 0.9892110586648685,
+          "occupied": 0.9906479625918504
+        },
+        "gt_by_class": {
+          "empty": 1483,
+          "occupied": 1497
+        },
+        "predicted_by_class": {
+          "empty": 1483,
+          "occupied": 1497
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            1467,
+            0
+          ],
+          [
+            0,
+            1483
+          ]
+        ]
+      },
+      "blender_parking_lot_v2": {
+        "gt_slots": 1960,
+        "predicted_slots": 1960,
+        "matched_slots": 1936,
+        "correctly_localized_and_classified": 1936,
+        "localization_precision": 0.9877551020408163,
+        "localization_recall": 0.9877551020408163,
+        "localization_f1": 0.9877551020408163,
+        "matched_mean_iou": 0.7634413518196295,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9877551020408163,
+        "joint_macro_f1": 0.9876555650728069,
+        "joint_f1_by_class": {
+          "empty": 0.9865470852017937,
+          "occupied": 0.9887640449438202
+        },
+        "gt_by_class": {
+          "empty": 892,
+          "occupied": 1068
+        },
+        "predicted_by_class": {
+          "empty": 892,
+          "occupied": 1068
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            880,
+            0
+          ],
+          [
+            0,
+            1056
+          ]
+        ]
+      },
+      "blender_parking_lot_v3": {
+        "gt_slots": 3180,
+        "predicted_slots": 3154,
+        "matched_slots": 3114,
+        "correctly_localized_and_classified": 3114,
+        "localization_precision": 0.9873176918199112,
+        "localization_recall": 0.9792452830188679,
+        "localization_f1": 0.9832649194821598,
+        "matched_mean_iou": 0.7355954348466759,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9832649194821598,
+        "joint_macro_f1": 0.9834082294509778,
+        "joint_f1_by_class": {
+          "empty": 0.9808726838015541,
+          "occupied": 0.9859437751004017
+        },
+        "gt_by_class": {
+          "empty": 1681,
+          "occupied": 1499
+        },
+        "predicted_by_class": {
+          "empty": 1665,
+          "occupied": 1489
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            1641,
+            0
+          ],
+          [
+            0,
+            1473
+          ]
+        ]
+      }
+    },
+    "by_image": [
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L1\\scene_008\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L1/scene_008",
+        "camera": "Front_Left",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 71,
+        "correctly_localized_and_classified": 71,
+        "localization_precision": 0.9861111111111112,
+        "localization_recall": 0.9861111111111112,
+        "localization_f1": 0.9861111111111112,
+        "matched_mean_iou": 0.7562565870687995,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9861111111111112,
+        "joint_macro_f1": 0.9925373134328358,
+        "joint_f1_by_class": {
+          "empty": 0.9850746268656716,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 67,
+          "occupied": 5
+        },
+        "predicted_by_class": {
+          "empty": 67,
+          "occupied": 5
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            66,
+            0
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L1\\scene_008\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L1/scene_008",
+        "camera": "Front",
+        "gt_slots": 66,
+        "predicted_slots": 66,
+        "matched_slots": 66,
+        "correctly_localized_and_classified": 66,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8240255876020952,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 62,
+          "occupied": 4
+        },
+        "predicted_by_class": {
+          "empty": 62,
+          "occupied": 4
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            62,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L1\\scene_008\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L1/scene_008",
+        "camera": "Front_Right",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 67,
+        "correctly_localized_and_classified": 67,
+        "localization_precision": 0.9305555555555556,
+        "localization_recall": 0.9305555555555556,
+        "localization_f1": 0.9305555555555556,
+        "matched_mean_iou": 0.7755399106153801,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9305555555555556,
+        "joint_macro_f1": 0.8701492537313433,
+        "joint_f1_by_class": {
+          "empty": 0.9402985074626866,
+          "occupied": 0.8
+        },
+        "gt_by_class": {
+          "empty": 67,
+          "occupied": 5
+        },
+        "predicted_by_class": {
+          "empty": 67,
+          "occupied": 5
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            63,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L1\\scene_008\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L1/scene_008",
+        "camera": "Right",
+        "gt_slots": 46,
+        "predicted_slots": 46,
+        "matched_slots": 46,
+        "correctly_localized_and_classified": 46,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7789613474970278,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 44,
+          "occupied": 2
+        },
+        "predicted_by_class": {
+          "empty": 44,
+          "occupied": 2
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            44,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L1\\scene_008\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L1/scene_008",
+        "camera": "Rear_Right",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 72,
+        "correctly_localized_and_classified": 72,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7497550116644965,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 66,
+          "occupied": 6
+        },
+        "predicted_by_class": {
+          "empty": 66,
+          "occupied": 6
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            66,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L1\\scene_008\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L1/scene_008",
+        "camera": "Rear",
+        "gt_slots": 66,
+        "predicted_slots": 66,
+        "matched_slots": 66,
+        "correctly_localized_and_classified": 66,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.826258861657345,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 60,
+          "occupied": 6
+        },
+        "predicted_by_class": {
+          "empty": 60,
+          "occupied": 6
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            60,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L1\\scene_008\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L1/scene_008",
+        "camera": "Rear_Left",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 69,
+        "correctly_localized_and_classified": 69,
+        "localization_precision": 0.9583333333333334,
+        "localization_recall": 0.9583333333333334,
+        "localization_f1": 0.9583333333333334,
+        "matched_mean_iou": 0.7616012130958446,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9583333333333334,
+        "joint_macro_f1": 0.9772727272727273,
+        "joint_f1_by_class": {
+          "empty": 0.9545454545454546,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 66,
+          "occupied": 6
+        },
+        "predicted_by_class": {
+          "empty": 66,
+          "occupied": 6
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            63,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L1\\scene_008\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L1/scene_008",
+        "camera": "Left",
+        "gt_slots": 46,
+        "predicted_slots": 46,
+        "matched_slots": 46,
+        "correctly_localized_and_classified": 46,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7759137360945992,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 42,
+          "occupied": 4
+        },
+        "predicted_by_class": {
+          "empty": 42,
+          "occupied": 4
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            42,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L1\\scene_008\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L1/scene_008",
+        "camera": "Top",
+        "gt_slots": 84,
+        "predicted_slots": 84,
+        "matched_slots": 84,
+        "correctly_localized_and_classified": 84,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7300481342134022,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 78,
+          "occupied": 6
+        },
+        "predicted_by_class": {
+          "empty": 78,
+          "occupied": 6
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            78,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L2\\scene_004\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L2/scene_004",
+        "camera": "Front_Left",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 72,
+        "correctly_localized_and_classified": 72,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7425015767415365,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 43,
+          "occupied": 29
+        },
+        "predicted_by_class": {
+          "empty": 43,
+          "occupied": 29
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            43,
+            0
+          ],
+          [
+            0,
+            29
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L2\\scene_004\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L2/scene_004",
+        "camera": "Front",
+        "gt_slots": 66,
+        "predicted_slots": 66,
+        "matched_slots": 66,
+        "correctly_localized_and_classified": 66,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8191474567760121,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 41,
+          "occupied": 25
+        },
+        "predicted_by_class": {
+          "empty": 41,
+          "occupied": 25
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            41,
+            0
+          ],
+          [
+            0,
+            25
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L2\\scene_004\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L2/scene_004",
+        "camera": "Front_Right",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 68,
+        "correctly_localized_and_classified": 68,
+        "localization_precision": 0.9444444444444444,
+        "localization_recall": 0.9444444444444444,
+        "localization_f1": 0.9444444444444444,
+        "matched_mean_iou": 0.7601205601411707,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9444444444444444,
+        "joint_macro_f1": 0.9415584415584416,
+        "joint_f1_by_class": {
+          "empty": 0.9545454545454546,
+          "occupied": 0.9285714285714286
+        },
+        "gt_by_class": {
+          "empty": 44,
+          "occupied": 28
+        },
+        "predicted_by_class": {
+          "empty": 44,
+          "occupied": 28
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            42,
+            0
+          ],
+          [
+            0,
+            26
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L2\\scene_004\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L2/scene_004",
+        "camera": "Right",
+        "gt_slots": 46,
+        "predicted_slots": 46,
+        "matched_slots": 46,
+        "correctly_localized_and_classified": 46,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7680486596148947,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 27,
+          "occupied": 19
+        },
+        "predicted_by_class": {
+          "empty": 27,
+          "occupied": 19
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            27,
+            0
+          ],
+          [
+            0,
+            19
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L2\\scene_004\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L2/scene_004",
+        "camera": "Rear_Right",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 72,
+        "correctly_localized_and_classified": 72,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7330926259358724,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 41,
+          "occupied": 31
+        },
+        "predicted_by_class": {
+          "empty": 41,
+          "occupied": 31
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            41,
+            0
+          ],
+          [
+            0,
+            31
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L2\\scene_004\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L2/scene_004",
+        "camera": "Rear",
+        "gt_slots": 66,
+        "predicted_slots": 66,
+        "matched_slots": 66,
+        "correctly_localized_and_classified": 66,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8175725069912997,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 39,
+          "occupied": 27
+        },
+        "predicted_by_class": {
+          "empty": 39,
+          "occupied": 27
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            39,
+            0
+          ],
+          [
+            0,
+            27
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L2\\scene_004\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L2/scene_004",
+        "camera": "Rear_Left",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 69,
+        "correctly_localized_and_classified": 69,
+        "localization_precision": 0.9583333333333334,
+        "localization_recall": 0.9583333333333334,
+        "localization_f1": 0.9583333333333334,
+        "matched_mean_iou": 0.7528519008470618,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9583333333333334,
+        "joint_macro_f1": 0.9595028067361668,
+        "joint_f1_by_class": {
+          "empty": 0.9534883720930233,
+          "occupied": 0.9655172413793104
+        },
+        "gt_by_class": {
+          "empty": 43,
+          "occupied": 29
+        },
+        "predicted_by_class": {
+          "empty": 43,
+          "occupied": 29
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            41,
+            0
+          ],
+          [
+            0,
+            28
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L2\\scene_004\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L2/scene_004",
+        "camera": "Left",
+        "gt_slots": 46,
+        "predicted_slots": 46,
+        "matched_slots": 46,
+        "correctly_localized_and_classified": 46,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.774054071177607,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 31,
+          "occupied": 15
+        },
+        "predicted_by_class": {
+          "empty": 31,
+          "occupied": 15
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            31,
+            0
+          ],
+          [
+            0,
+            15
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L2\\scene_004\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L2/scene_004",
+        "camera": "Top",
+        "gt_slots": 84,
+        "predicted_slots": 84,
+        "matched_slots": 84,
+        "correctly_localized_and_classified": 84,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.737640244620187,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 51,
+          "occupied": 33
+        },
+        "predicted_by_class": {
+          "empty": 51,
+          "occupied": 33
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            51,
+            0
+          ],
+          [
+            0,
+            33
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L3\\scene_008\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L3/scene_008",
+        "camera": "Front_Left",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 72,
+        "correctly_localized_and_classified": 72,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7405221197340224,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 35,
+          "occupied": 37
+        },
+        "predicted_by_class": {
+          "empty": 35,
+          "occupied": 37
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            35,
+            0
+          ],
+          [
+            0,
+            37
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L3\\scene_008\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L3/scene_008",
+        "camera": "Front",
+        "gt_slots": 66,
+        "predicted_slots": 66,
+        "matched_slots": 66,
+        "correctly_localized_and_classified": 66,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8092756560354522,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 32,
+          "occupied": 34
+        },
+        "predicted_by_class": {
+          "empty": 32,
+          "occupied": 34
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            32,
+            0
+          ],
+          [
+            0,
+            34
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L3\\scene_008\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L3/scene_008",
+        "camera": "Front_Right",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 69,
+        "correctly_localized_and_classified": 69,
+        "localization_precision": 0.9583333333333334,
+        "localization_recall": 0.9583333333333334,
+        "localization_f1": 0.9583333333333334,
+        "matched_mean_iou": 0.7592298535333164,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9583333333333334,
+        "joint_macro_f1": 0.9583333333333333,
+        "joint_f1_by_class": {
+          "empty": 0.9444444444444444,
+          "occupied": 0.9722222222222222
+        },
+        "gt_by_class": {
+          "empty": 36,
+          "occupied": 36
+        },
+        "predicted_by_class": {
+          "empty": 36,
+          "occupied": 36
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            34,
+            0
+          ],
+          [
+            0,
+            35
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L3\\scene_008\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L3/scene_008",
+        "camera": "Right",
+        "gt_slots": 46,
+        "predicted_slots": 46,
+        "matched_slots": 46,
+        "correctly_localized_and_classified": 46,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.76714971791143,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 20,
+          "occupied": 26
+        },
+        "predicted_by_class": {
+          "empty": 20,
+          "occupied": 26
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            26
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L3\\scene_008\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L3/scene_008",
+        "camera": "Rear_Right",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 72,
+        "correctly_localized_and_classified": 72,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7278772989908854,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 33,
+          "occupied": 39
+        },
+        "predicted_by_class": {
+          "empty": 33,
+          "occupied": 39
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            33,
+            0
+          ],
+          [
+            0,
+            39
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L3\\scene_008\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L3/scene_008",
+        "camera": "Rear",
+        "gt_slots": 66,
+        "predicted_slots": 66,
+        "matched_slots": 66,
+        "correctly_localized_and_classified": 66,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8168393337365353,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 30,
+          "occupied": 36
+        },
+        "predicted_by_class": {
+          "empty": 30,
+          "occupied": 36
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            30,
+            0
+          ],
+          [
+            0,
+            36
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L3\\scene_008\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L3/scene_008",
+        "camera": "Rear_Left",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 70,
+        "correctly_localized_and_classified": 70,
+        "localization_precision": 0.9722222222222222,
+        "localization_recall": 0.9722222222222222,
+        "localization_f1": 0.9722222222222222,
+        "matched_mean_iou": 0.7408487592424665,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9722222222222222,
+        "joint_macro_f1": 0.9720279720279721,
+        "joint_f1_by_class": {
+          "empty": 0.9696969696969697,
+          "occupied": 0.9743589743589743
+        },
+        "gt_by_class": {
+          "empty": 33,
+          "occupied": 39
+        },
+        "predicted_by_class": {
+          "empty": 33,
+          "occupied": 39
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            32,
+            0
+          ],
+          [
+            0,
+            38
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L3\\scene_008\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L3/scene_008",
+        "camera": "Left",
+        "gt_slots": 46,
+        "predicted_slots": 46,
+        "matched_slots": 46,
+        "correctly_localized_and_classified": 46,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7647899130116338,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 23,
+          "occupied": 23
+        },
+        "predicted_by_class": {
+          "empty": 23,
+          "occupied": 23
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            23,
+            0
+          ],
+          [
+            0,
+            23
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L3\\scene_008\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L3/scene_008",
+        "camera": "Top",
+        "gt_slots": 84,
+        "predicted_slots": 84,
+        "matched_slots": 84,
+        "correctly_localized_and_classified": 84,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7434840883527484,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 41,
+          "occupied": 43
+        },
+        "predicted_by_class": {
+          "empty": 41,
+          "occupied": 43
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            41,
+            0
+          ],
+          [
+            0,
+            43
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L4\\scene_008\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L4/scene_008",
+        "camera": "Front_Left",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 71,
+        "correctly_localized_and_classified": 71,
+        "localization_precision": 0.9861111111111112,
+        "localization_recall": 0.9861111111111112,
+        "localization_f1": 0.9861111111111112,
+        "matched_mean_iou": 0.7413658894283671,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9861111111111112,
+        "joint_macro_f1": 0.9893617021276595,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.9787234042553191
+        },
+        "gt_by_class": {
+          "empty": 25,
+          "occupied": 47
+        },
+        "predicted_by_class": {
+          "empty": 25,
+          "occupied": 47
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            25,
+            0
+          ],
+          [
+            0,
+            46
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L4\\scene_008\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L4/scene_008",
+        "camera": "Front",
+        "gt_slots": 66,
+        "predicted_slots": 66,
+        "matched_slots": 66,
+        "correctly_localized_and_classified": 66,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8093480196866122,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 22,
+          "occupied": 44
+        },
+        "predicted_by_class": {
+          "empty": 22,
+          "occupied": 44
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            22,
+            0
+          ],
+          [
+            0,
+            44
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L4\\scene_008\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L4/scene_008",
+        "camera": "Front_Right",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 70,
+        "correctly_localized_and_classified": 70,
+        "localization_precision": 0.9722222222222222,
+        "localization_recall": 0.9722222222222222,
+        "localization_f1": 0.9722222222222222,
+        "matched_mean_iou": 0.7453501565115792,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9722222222222222,
+        "joint_macro_f1": 0.9791666666666667,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.9583333333333334
+        },
+        "gt_by_class": {
+          "empty": 24,
+          "occupied": 48
+        },
+        "predicted_by_class": {
+          "empty": 24,
+          "occupied": 48
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            24,
+            0
+          ],
+          [
+            0,
+            46
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L4\\scene_008\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L4/scene_008",
+        "camera": "Right",
+        "gt_slots": 46,
+        "predicted_slots": 46,
+        "matched_slots": 46,
+        "correctly_localized_and_classified": 46,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7572150023087211,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 16,
+          "occupied": 30
+        },
+        "predicted_by_class": {
+          "empty": 16,
+          "occupied": 30
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            16,
+            0
+          ],
+          [
+            0,
+            30
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L4\\scene_008\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L4/scene_008",
+        "camera": "Rear_Right",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 72,
+        "correctly_localized_and_classified": 72,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7384455998738607,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 20,
+          "occupied": 52
+        },
+        "predicted_by_class": {
+          "empty": 20,
+          "occupied": 52
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            52
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L4\\scene_008\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L4/scene_008",
+        "camera": "Rear",
+        "gt_slots": 66,
+        "predicted_slots": 66,
+        "matched_slots": 66,
+        "correctly_localized_and_classified": 66,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8218327724572384,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 18,
+          "occupied": 48
+        },
+        "predicted_by_class": {
+          "empty": 18,
+          "occupied": 48
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            18,
+            0
+          ],
+          [
+            0,
+            48
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L4\\scene_008\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L4/scene_008",
+        "camera": "Rear_Left",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 70,
+        "correctly_localized_and_classified": 70,
+        "localization_precision": 0.9722222222222222,
+        "localization_recall": 0.9722222222222222,
+        "localization_f1": 0.9722222222222222,
+        "matched_mean_iou": 0.7516734531947544,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9722222222222222,
+        "joint_macro_f1": 0.9663865546218486,
+        "joint_f1_by_class": {
+          "empty": 0.9523809523809523,
+          "occupied": 0.9803921568627451
+        },
+        "gt_by_class": {
+          "empty": 21,
+          "occupied": 51
+        },
+        "predicted_by_class": {
+          "empty": 21,
+          "occupied": 51
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L4\\scene_008\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L4/scene_008",
+        "camera": "Left",
+        "gt_slots": 46,
+        "predicted_slots": 46,
+        "matched_slots": 46,
+        "correctly_localized_and_classified": 46,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.760455090066661,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 16,
+          "occupied": 30
+        },
+        "predicted_by_class": {
+          "empty": 16,
+          "occupied": 30
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            16,
+            0
+          ],
+          [
+            0,
+            30
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L4\\scene_008\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L4/scene_008",
+        "camera": "Top",
+        "gt_slots": 84,
+        "predicted_slots": 84,
+        "matched_slots": 84,
+        "correctly_localized_and_classified": 84,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7382049560546875,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 26,
+          "occupied": 58
+        },
+        "predicted_by_class": {
+          "empty": 26,
+          "occupied": 58
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            26,
+            0
+          ],
+          [
+            0,
+            58
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L5\\scene_010\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L5/scene_010",
+        "camera": "Front_Left",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 72,
+        "correctly_localized_and_classified": 72,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7398605876498752,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 11,
+          "occupied": 61
+        },
+        "predicted_by_class": {
+          "empty": 11,
+          "occupied": 61
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            11,
+            0
+          ],
+          [
+            0,
+            61
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L5\\scene_010\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L5/scene_010",
+        "camera": "Front",
+        "gt_slots": 66,
+        "predicted_slots": 66,
+        "matched_slots": 66,
+        "correctly_localized_and_classified": 66,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8114837877678148,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 9,
+          "occupied": 57
+        },
+        "predicted_by_class": {
+          "empty": 9,
+          "occupied": 57
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            9,
+            0
+          ],
+          [
+            0,
+            57
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L5\\scene_010\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L5/scene_010",
+        "camera": "Front_Right",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 70,
+        "correctly_localized_and_classified": 70,
+        "localization_precision": 0.9722222222222222,
+        "localization_recall": 0.9722222222222222,
+        "localization_f1": 0.9722222222222222,
+        "matched_mean_iou": 0.7573428017752512,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9722222222222222,
+        "joint_macro_f1": 0.9836065573770492,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.9672131147540983
+        },
+        "gt_by_class": {
+          "empty": 11,
+          "occupied": 61
+        },
+        "predicted_by_class": {
+          "empty": 11,
+          "occupied": 61
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            11,
+            0
+          ],
+          [
+            0,
+            59
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L5\\scene_010\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L5/scene_010",
+        "camera": "Right",
+        "gt_slots": 46,
+        "predicted_slots": 46,
+        "matched_slots": 46,
+        "correctly_localized_and_classified": 46,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7614696336829144,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 8,
+          "occupied": 38
+        },
+        "predicted_by_class": {
+          "empty": 8,
+          "occupied": 38
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            38
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L5\\scene_010\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L5/scene_010",
+        "camera": "Rear_Right",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 72,
+        "correctly_localized_and_classified": 72,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7392710579766167,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 14,
+          "occupied": 58
+        },
+        "predicted_by_class": {
+          "empty": 14,
+          "occupied": 58
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            14,
+            0
+          ],
+          [
+            0,
+            58
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L5\\scene_010\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L5/scene_010",
+        "camera": "Rear",
+        "gt_slots": 66,
+        "predicted_slots": 66,
+        "matched_slots": 66,
+        "correctly_localized_and_classified": 66,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8175544738769531,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 11,
+          "occupied": 55
+        },
+        "predicted_by_class": {
+          "empty": 11,
+          "occupied": 55
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            11,
+            0
+          ],
+          [
+            0,
+            55
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L5\\scene_010\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L5/scene_010",
+        "camera": "Rear_Left",
+        "gt_slots": 72,
+        "predicted_slots": 72,
+        "matched_slots": 70,
+        "correctly_localized_and_classified": 70,
+        "localization_precision": 0.9722222222222222,
+        "localization_recall": 0.9722222222222222,
+        "localization_f1": 0.9722222222222222,
+        "matched_mean_iou": 0.7455126626150949,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9722222222222222,
+        "joint_macro_f1": 0.9830508474576272,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.9661016949152542
+        },
+        "gt_by_class": {
+          "empty": 13,
+          "occupied": 59
+        },
+        "predicted_by_class": {
+          "empty": 13,
+          "occupied": 59
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            13,
+            0
+          ],
+          [
+            0,
+            57
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L5\\scene_010\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L5/scene_010",
+        "camera": "Left",
+        "gt_slots": 46,
+        "predicted_slots": 46,
+        "matched_slots": 46,
+        "correctly_localized_and_classified": 46,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7645830900772758,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 8,
+          "occupied": 38
+        },
+        "predicted_by_class": {
+          "empty": 8,
+          "occupied": 38
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            38
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L5\\scene_010\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v1/output/augmentation/L5/scene_010",
+        "camera": "Top",
+        "gt_slots": 84,
+        "predicted_slots": 84,
+        "matched_slots": 84,
+        "correctly_localized_and_classified": 84,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.737129393078032,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 15,
+          "occupied": 69
+        },
+        "predicted_by_class": {
+          "empty": 15,
+          "occupied": 69
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            15,
+            0
+          ],
+          [
+            0,
+            69
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L1\\scene_009\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L1/scene_009",
+        "camera": "Front_Left",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7845319906870524,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 40,
+          "occupied": 8
+        },
+        "predicted_by_class": {
+          "empty": 40,
+          "occupied": 8
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            40,
+            0
+          ],
+          [
+            0,
+            8
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L1\\scene_009\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L1/scene_009",
+        "camera": "Front",
+        "gt_slots": 36,
+        "predicted_slots": 36,
+        "matched_slots": 35,
+        "correctly_localized_and_classified": 35,
+        "localization_precision": 0.9722222222222222,
+        "localization_recall": 0.9722222222222222,
+        "localization_f1": 0.9722222222222222,
+        "matched_mean_iou": 0.760234614780971,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9722222222222222,
+        "joint_macro_f1": 0.984375,
+        "joint_f1_by_class": {
+          "empty": 0.96875,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 32,
+          "occupied": 4
+        },
+        "predicted_by_class": {
+          "empty": 32,
+          "occupied": 4
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            31,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L1\\scene_009\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L1/scene_009",
+        "camera": "Front_Right",
+        "gt_slots": 47,
+        "predicted_slots": 47,
+        "matched_slots": 47,
+        "correctly_localized_and_classified": 47,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7614505848986037,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 40,
+          "occupied": 7
+        },
+        "predicted_by_class": {
+          "empty": 40,
+          "occupied": 7
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            40,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L1\\scene_009\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L1/scene_009",
+        "camera": "Right",
+        "gt_slots": 40,
+        "predicted_slots": 40,
+        "matched_slots": 39,
+        "correctly_localized_and_classified": 39,
+        "localization_precision": 0.975,
+        "localization_recall": 0.975,
+        "localization_f1": 0.975,
+        "matched_mean_iou": 0.7352399092454177,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.975,
+        "joint_macro_f1": 0.9857142857142858,
+        "joint_f1_by_class": {
+          "empty": 0.9714285714285714,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 35,
+          "occupied": 5
+        },
+        "predicted_by_class": {
+          "empty": 35,
+          "occupied": 5
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            34,
+            0
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L1\\scene_009\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L1/scene_009",
+        "camera": "Rear_Right",
+        "gt_slots": 47,
+        "predicted_slots": 47,
+        "matched_slots": 47,
+        "correctly_localized_and_classified": 47,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7580512838160738,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 40,
+          "occupied": 7
+        },
+        "predicted_by_class": {
+          "empty": 40,
+          "occupied": 7
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            40,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L1\\scene_009\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L1/scene_009",
+        "camera": "Rear",
+        "gt_slots": 36,
+        "predicted_slots": 36,
+        "matched_slots": 36,
+        "correctly_localized_and_classified": 36,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7700017823113335,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 29,
+          "occupied": 7
+        },
+        "predicted_by_class": {
+          "empty": 29,
+          "occupied": 7
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            29,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L1\\scene_009\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L1/scene_009",
+        "camera": "Rear_Left",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.773467222849528,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 40,
+          "occupied": 8
+        },
+        "predicted_by_class": {
+          "empty": 40,
+          "occupied": 8
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            40,
+            0
+          ],
+          [
+            0,
+            8
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L1\\scene_009\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L1/scene_009",
+        "camera": "Left",
+        "gt_slots": 42,
+        "predicted_slots": 42,
+        "matched_slots": 39,
+        "correctly_localized_and_classified": 39,
+        "localization_precision": 0.9285714285714286,
+        "localization_recall": 0.9285714285714286,
+        "localization_f1": 0.9285714285714286,
+        "matched_mean_iou": 0.7555949382292919,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9285714285714286,
+        "joint_macro_f1": 0.9571428571428571,
+        "joint_f1_by_class": {
+          "empty": 0.9142857142857143,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 35,
+          "occupied": 7
+        },
+        "predicted_by_class": {
+          "empty": 35,
+          "occupied": 7
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            32,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L1\\scene_009\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L1/scene_009",
+        "camera": "Top",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8269020716349283,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 40,
+          "occupied": 8
+        },
+        "predicted_by_class": {
+          "empty": 40,
+          "occupied": 8
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            40,
+            0
+          ],
+          [
+            0,
+            8
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L2\\scene_006\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L2/scene_006",
+        "camera": "Front_Left",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7750140825907389,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 32,
+          "occupied": 16
+        },
+        "predicted_by_class": {
+          "empty": 32,
+          "occupied": 16
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            32,
+            0
+          ],
+          [
+            0,
+            16
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L2\\scene_006\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L2/scene_006",
+        "camera": "Front",
+        "gt_slots": 36,
+        "predicted_slots": 36,
+        "matched_slots": 35,
+        "correctly_localized_and_classified": 35,
+        "localization_precision": 0.9722222222222222,
+        "localization_recall": 0.9722222222222222,
+        "localization_f1": 0.9722222222222222,
+        "matched_mean_iou": 0.7496303013392858,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9722222222222222,
+        "joint_macro_f1": 0.9772727272727273,
+        "joint_f1_by_class": {
+          "empty": 0.9545454545454546,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 22,
+          "occupied": 14
+        },
+        "predicted_by_class": {
+          "empty": 22,
+          "occupied": 14
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            21,
+            0
+          ],
+          [
+            0,
+            14
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L2\\scene_006\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L2/scene_006",
+        "camera": "Front_Right",
+        "gt_slots": 47,
+        "predicted_slots": 47,
+        "matched_slots": 46,
+        "correctly_localized_and_classified": 46,
+        "localization_precision": 0.9787234042553191,
+        "localization_recall": 0.9787234042553191,
+        "localization_f1": 0.9787234042553191,
+        "matched_mean_iou": 0.75054931640625,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9787234042553191,
+        "joint_macro_f1": 0.96875,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.9375
+        },
+        "gt_by_class": {
+          "empty": 31,
+          "occupied": 16
+        },
+        "predicted_by_class": {
+          "empty": 31,
+          "occupied": 16
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            31,
+            0
+          ],
+          [
+            0,
+            15
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L2\\scene_006\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L2/scene_006",
+        "camera": "Right",
+        "gt_slots": 40,
+        "predicted_slots": 40,
+        "matched_slots": 38,
+        "correctly_localized_and_classified": 38,
+        "localization_precision": 0.95,
+        "localization_recall": 0.95,
+        "localization_f1": 0.95,
+        "matched_mean_iou": 0.726068095157021,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.95,
+        "joint_macro_f1": 0.9655172413793103,
+        "joint_f1_by_class": {
+          "empty": 0.9310344827586207,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 29,
+          "occupied": 11
+        },
+        "predicted_by_class": {
+          "empty": 29,
+          "occupied": 11
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            27,
+            0
+          ],
+          [
+            0,
+            11
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L2\\scene_006\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L2/scene_006",
+        "camera": "Rear_Right",
+        "gt_slots": 47,
+        "predicted_slots": 47,
+        "matched_slots": 47,
+        "correctly_localized_and_classified": 47,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7503977024808843,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 32,
+          "occupied": 15
+        },
+        "predicted_by_class": {
+          "empty": 32,
+          "occupied": 15
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            32,
+            0
+          ],
+          [
+            0,
+            15
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L2\\scene_006\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L2/scene_006",
+        "camera": "Rear",
+        "gt_slots": 36,
+        "predicted_slots": 36,
+        "matched_slots": 36,
+        "correctly_localized_and_classified": 36,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7641460100809733,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 27,
+          "occupied": 9
+        },
+        "predicted_by_class": {
+          "empty": 27,
+          "occupied": 9
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            27,
+            0
+          ],
+          [
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L2\\scene_006\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L2/scene_006",
+        "camera": "Rear_Left",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7701806227366129,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 32,
+          "occupied": 16
+        },
+        "predicted_by_class": {
+          "empty": 32,
+          "occupied": 16
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            32,
+            0
+          ],
+          [
+            0,
+            16
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L2\\scene_006\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L2/scene_006",
+        "camera": "Left",
+        "gt_slots": 42,
+        "predicted_slots": 42,
+        "matched_slots": 40,
+        "correctly_localized_and_classified": 40,
+        "localization_precision": 0.9523809523809523,
+        "localization_recall": 0.9523809523809523,
+        "localization_f1": 0.9523809523809523,
+        "matched_mean_iou": 0.758421516418457,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9523809523809523,
+        "joint_macro_f1": 0.9642857142857143,
+        "joint_f1_by_class": {
+          "empty": 0.9285714285714286,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 28,
+          "occupied": 14
+        },
+        "predicted_by_class": {
+          "empty": 28,
+          "occupied": 14
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            26,
+            0
+          ],
+          [
+            0,
+            14
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L2\\scene_006\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L2/scene_006",
+        "camera": "Top",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8290026982625326,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 32,
+          "occupied": 16
+        },
+        "predicted_by_class": {
+          "empty": 32,
+          "occupied": 16
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            32,
+            0
+          ],
+          [
+            0,
+            16
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L3\\scene_001\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L3/scene_001",
+        "camera": "Front_Left",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7803142070770264,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 24,
+          "occupied": 24
+        },
+        "predicted_by_class": {
+          "empty": 24,
+          "occupied": 24
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            24,
+            0
+          ],
+          [
+            0,
+            24
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L3\\scene_001\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L3/scene_001",
+        "camera": "Front",
+        "gt_slots": 36,
+        "predicted_slots": 36,
+        "matched_slots": 35,
+        "correctly_localized_and_classified": 35,
+        "localization_precision": 0.9722222222222222,
+        "localization_recall": 0.9722222222222222,
+        "localization_f1": 0.9722222222222222,
+        "matched_mean_iou": 0.7475736345563616,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9722222222222222,
+        "joint_macro_f1": 0.9705882352941176,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.9411764705882353
+        },
+        "gt_by_class": {
+          "empty": 19,
+          "occupied": 17
+        },
+        "predicted_by_class": {
+          "empty": 19,
+          "occupied": 17
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            19,
+            0
+          ],
+          [
+            0,
+            16
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L3\\scene_001\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L3/scene_001",
+        "camera": "Front_Right",
+        "gt_slots": 47,
+        "predicted_slots": 47,
+        "matched_slots": 47,
+        "correctly_localized_and_classified": 47,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.751024936107879,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 23,
+          "occupied": 24
+        },
+        "predicted_by_class": {
+          "empty": 23,
+          "occupied": 24
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            23,
+            0
+          ],
+          [
+            0,
+            24
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L3\\scene_001\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L3/scene_001",
+        "camera": "Right",
+        "gt_slots": 40,
+        "predicted_slots": 40,
+        "matched_slots": 38,
+        "correctly_localized_and_classified": 38,
+        "localization_precision": 0.95,
+        "localization_recall": 0.95,
+        "localization_f1": 0.95,
+        "matched_mean_iou": 0.7319387636686626,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.95,
+        "joint_macro_f1": 0.9523809523809523,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.9047619047619048
+        },
+        "gt_by_class": {
+          "empty": 19,
+          "occupied": 21
+        },
+        "predicted_by_class": {
+          "empty": 19,
+          "occupied": 21
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            19,
+            0
+          ],
+          [
+            0,
+            19
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L3\\scene_001\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L3/scene_001",
+        "camera": "Rear_Right",
+        "gt_slots": 47,
+        "predicted_slots": 47,
+        "matched_slots": 47,
+        "correctly_localized_and_classified": 47,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7402272325880984,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 24,
+          "occupied": 23
+        },
+        "predicted_by_class": {
+          "empty": 24,
+          "occupied": 23
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            24,
+            0
+          ],
+          [
+            0,
+            23
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L3\\scene_001\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L3/scene_001",
+        "camera": "Rear",
+        "gt_slots": 36,
+        "predicted_slots": 36,
+        "matched_slots": 36,
+        "correctly_localized_and_classified": 36,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7697616683112251,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 17,
+          "occupied": 19
+        },
+        "predicted_by_class": {
+          "empty": 17,
+          "occupied": 19
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            17,
+            0
+          ],
+          [
+            0,
+            19
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L3\\scene_001\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L3/scene_001",
+        "camera": "Rear_Left",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7605011463165283,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 24,
+          "occupied": 24
+        },
+        "predicted_by_class": {
+          "empty": 24,
+          "occupied": 24
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            24,
+            0
+          ],
+          [
+            0,
+            24
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L3\\scene_001\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L3/scene_001",
+        "camera": "Left",
+        "gt_slots": 42,
+        "predicted_slots": 42,
+        "matched_slots": 40,
+        "correctly_localized_and_classified": 40,
+        "localization_precision": 0.9523809523809523,
+        "localization_recall": 0.9523809523809523,
+        "localization_f1": 0.9523809523809523,
+        "matched_mean_iou": 0.7408753395080566,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9523809523809523,
+        "joint_macro_f1": 0.9522727272727273,
+        "joint_f1_by_class": {
+          "empty": 0.9545454545454546,
+          "occupied": 0.95
+        },
+        "gt_by_class": {
+          "empty": 22,
+          "occupied": 20
+        },
+        "predicted_by_class": {
+          "empty": 22,
+          "occupied": 20
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            21,
+            0
+          ],
+          [
+            0,
+            19
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L3\\scene_001\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L3/scene_001",
+        "camera": "Top",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8198491732279459,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 24,
+          "occupied": 24
+        },
+        "predicted_by_class": {
+          "empty": 24,
+          "occupied": 24
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            24,
+            0
+          ],
+          [
+            0,
+            24
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L4\\scene_007\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L4/scene_007",
+        "camera": "Front_Left",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7706309954325358,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 10,
+          "occupied": 38
+        },
+        "predicted_by_class": {
+          "empty": 10,
+          "occupied": 38
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            10,
+            0
+          ],
+          [
+            0,
+            38
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L4\\scene_007\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L4/scene_007",
+        "camera": "Front",
+        "gt_slots": 36,
+        "predicted_slots": 36,
+        "matched_slots": 36,
+        "correctly_localized_and_classified": 36,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7359698083665636,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 7,
+          "occupied": 29
+        },
+        "predicted_by_class": {
+          "empty": 7,
+          "occupied": 29
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            7,
+            0
+          ],
+          [
+            0,
+            29
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L4\\scene_007\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L4/scene_007",
+        "camera": "Front_Right",
+        "gt_slots": 47,
+        "predicted_slots": 47,
+        "matched_slots": 47,
+        "correctly_localized_and_classified": 47,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.75026280829247,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 9,
+          "occupied": 38
+        },
+        "predicted_by_class": {
+          "empty": 9,
+          "occupied": 38
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            9,
+            0
+          ],
+          [
+            0,
+            38
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L4\\scene_007\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L4/scene_007",
+        "camera": "Right",
+        "gt_slots": 40,
+        "predicted_slots": 40,
+        "matched_slots": 37,
+        "correctly_localized_and_classified": 37,
+        "localization_precision": 0.925,
+        "localization_recall": 0.925,
+        "localization_f1": 0.925,
+        "matched_mean_iou": 0.7280180132066881,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.925,
+        "joint_macro_f1": 0.9516129032258065,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.9032258064516129
+        },
+        "gt_by_class": {
+          "empty": 9,
+          "occupied": 31
+        },
+        "predicted_by_class": {
+          "empty": 9,
+          "occupied": 31
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            9,
+            0
+          ],
+          [
+            0,
+            28
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L4\\scene_007\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L4/scene_007",
+        "camera": "Rear_Right",
+        "gt_slots": 47,
+        "predicted_slots": 47,
+        "matched_slots": 47,
+        "correctly_localized_and_classified": 47,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7482639069252826,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 10,
+          "occupied": 37
+        },
+        "predicted_by_class": {
+          "empty": 10,
+          "occupied": 37
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            10,
+            0
+          ],
+          [
+            0,
+            37
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L4\\scene_007\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L4/scene_007",
+        "camera": "Rear",
+        "gt_slots": 36,
+        "predicted_slots": 36,
+        "matched_slots": 36,
+        "correctly_localized_and_classified": 36,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7678573396470811,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 9,
+          "occupied": 27
+        },
+        "predicted_by_class": {
+          "empty": 9,
+          "occupied": 27
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            9,
+            0
+          ],
+          [
+            0,
+            27
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L4\\scene_007\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L4/scene_007",
+        "camera": "Rear_Left",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7479325930277506,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 10,
+          "occupied": 38
+        },
+        "predicted_by_class": {
+          "empty": 10,
+          "occupied": 38
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            10,
+            0
+          ],
+          [
+            0,
+            38
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L4\\scene_007\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L4/scene_007",
+        "camera": "Left",
+        "gt_slots": 42,
+        "predicted_slots": 42,
+        "matched_slots": 41,
+        "correctly_localized_and_classified": 41,
+        "localization_precision": 0.9761904761904762,
+        "localization_recall": 0.9761904761904762,
+        "localization_f1": 0.9761904761904762,
+        "matched_mean_iou": 0.742113206444717,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9761904761904762,
+        "joint_macro_f1": 0.984375,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.96875
+        },
+        "gt_by_class": {
+          "empty": 10,
+          "occupied": 32
+        },
+        "predicted_by_class": {
+          "empty": 10,
+          "occupied": 32
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            10,
+            0
+          ],
+          [
+            0,
+            31
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L4\\scene_007\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L4/scene_007",
+        "camera": "Top",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8198959827423096,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 10,
+          "occupied": 38
+        },
+        "predicted_by_class": {
+          "empty": 10,
+          "occupied": 38
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            10,
+            0
+          ],
+          [
+            0,
+            38
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L5\\scene_005\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L5/scene_005",
+        "camera": "Front_Left",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7777674198150635,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 2,
+          "occupied": 46
+        },
+        "predicted_by_class": {
+          "empty": 2,
+          "occupied": 46
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            46
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L5\\scene_005\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L5/scene_005",
+        "camera": "Front",
+        "gt_slots": 36,
+        "predicted_slots": 36,
+        "matched_slots": 36,
+        "correctly_localized_and_classified": 36,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7361724641587999,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 2,
+          "occupied": 34
+        },
+        "predicted_by_class": {
+          "empty": 2,
+          "occupied": 34
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            34
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L5\\scene_005\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L5/scene_005",
+        "camera": "Front_Right",
+        "gt_slots": 47,
+        "predicted_slots": 47,
+        "matched_slots": 47,
+        "correctly_localized_and_classified": 47,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.747477429978391,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 2,
+          "occupied": 45
+        },
+        "predicted_by_class": {
+          "empty": 2,
+          "occupied": 45
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            45
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L5\\scene_005\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L5/scene_005",
+        "camera": "Right",
+        "gt_slots": 40,
+        "predicted_slots": 40,
+        "matched_slots": 37,
+        "correctly_localized_and_classified": 37,
+        "localization_precision": 0.925,
+        "localization_recall": 0.925,
+        "localization_f1": 0.925,
+        "matched_mean_iou": 0.7252212730613915,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.925,
+        "joint_macro_f1": 0.9615384615384616,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.9230769230769231
+        },
+        "gt_by_class": {
+          "empty": 1,
+          "occupied": 39
+        },
+        "predicted_by_class": {
+          "empty": 1,
+          "occupied": 39
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            36
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L5\\scene_005\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L5/scene_005",
+        "camera": "Rear_Right",
+        "gt_slots": 47,
+        "predicted_slots": 47,
+        "matched_slots": 47,
+        "correctly_localized_and_classified": 47,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7564305244608128,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 2,
+          "occupied": 45
+        },
+        "predicted_by_class": {
+          "empty": 2,
+          "occupied": 45
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            45
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L5\\scene_005\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L5/scene_005",
+        "camera": "Rear",
+        "gt_slots": 36,
+        "predicted_slots": 36,
+        "matched_slots": 36,
+        "correctly_localized_and_classified": 36,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7686134444342719,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 1,
+          "occupied": 35
+        },
+        "predicted_by_class": {
+          "empty": 1,
+          "occupied": 35
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            35
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L5\\scene_005\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L5/scene_005",
+        "camera": "Rear_Left",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7489066123962402,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 2,
+          "occupied": 46
+        },
+        "predicted_by_class": {
+          "empty": 2,
+          "occupied": 46
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            46
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L5\\scene_005\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L5/scene_005",
+        "camera": "Left",
+        "gt_slots": 42,
+        "predicted_slots": 42,
+        "matched_slots": 41,
+        "correctly_localized_and_classified": 41,
+        "localization_precision": 0.9761904761904762,
+        "localization_recall": 0.9761904761904762,
+        "localization_f1": 0.9761904761904762,
+        "matched_mean_iou": 0.7497146420362519,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9761904761904762,
+        "joint_macro_f1": 0.75,
+        "joint_f1_by_class": {
+          "empty": 0.5,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 2,
+          "occupied": 40
+        },
+        "predicted_by_class": {
+          "empty": 2,
+          "occupied": 40
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            40
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v2\\output\\augmentation_v4\\L5\\scene_005\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v2/output/augmentation_v4/L5/scene_005",
+        "camera": "Top",
+        "gt_slots": 48,
+        "predicted_slots": 48,
+        "matched_slots": 48,
+        "correctly_localized_and_classified": 48,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8253943920135498,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 2,
+          "occupied": 46
+        },
+        "predicted_by_class": {
+          "empty": 2,
+          "occupied": 46
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            46
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L1\\scene_003\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L1/scene_003",
+        "camera": "Front_Left",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 78,
+        "correctly_localized_and_classified": 78,
+        "localization_precision": 0.975,
+        "localization_recall": 0.975,
+        "localization_f1": 0.975,
+        "matched_mean_iou": 0.6900243514623398,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.975,
+        "joint_macro_f1": 0.9863013698630136,
+        "joint_f1_by_class": {
+          "empty": 0.9726027397260274,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 73,
+          "occupied": 7
+        },
+        "predicted_by_class": {
+          "empty": 73,
+          "occupied": 7
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            71,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L1\\scene_003\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L1/scene_003",
+        "camera": "Front",
+        "gt_slots": 56,
+        "predicted_slots": 56,
+        "matched_slots": 56,
+        "correctly_localized_and_classified": 56,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8227893284388951,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 53,
+          "occupied": 3
+        },
+        "predicted_by_class": {
+          "empty": 53,
+          "occupied": 3
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            53,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L1\\scene_003\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L1/scene_003",
+        "camera": "Front_Right",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 79,
+        "correctly_localized_and_classified": 79,
+        "localization_precision": 0.9875,
+        "localization_recall": 0.9875,
+        "localization_f1": 0.9875,
+        "matched_mean_iou": 0.6996925933451592,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9875,
+        "joint_macro_f1": 0.9931506849315068,
+        "joint_f1_by_class": {
+          "empty": 0.9863013698630136,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 73,
+          "occupied": 7
+        },
+        "predicted_by_class": {
+          "empty": 73,
+          "occupied": 7
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            72,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L1\\scene_003\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L1/scene_003",
+        "camera": "Right",
+        "gt_slots": 62,
+        "predicted_slots": 60,
+        "matched_slots": 60,
+        "correctly_localized_and_classified": 60,
+        "localization_precision": 1.0,
+        "localization_recall": 0.967741935483871,
+        "localization_f1": 0.9836065573770492,
+        "matched_mean_iou": 0.7919897715250651,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9836065573770492,
+        "joint_macro_f1": 0.990909090909091,
+        "joint_f1_by_class": {
+          "empty": 0.9818181818181818,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 56,
+          "occupied": 6
+        },
+        "predicted_by_class": {
+          "empty": 54,
+          "occupied": 6
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            54,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L1\\scene_003\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L1/scene_003",
+        "camera": "Rear_Right",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 79,
+        "correctly_localized_and_classified": 79,
+        "localization_precision": 0.9875,
+        "localization_recall": 0.9875,
+        "localization_f1": 0.9875,
+        "matched_mean_iou": 0.6843387265748615,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9875,
+        "joint_macro_f1": 0.9931506849315068,
+        "joint_f1_by_class": {
+          "empty": 0.9863013698630136,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 73,
+          "occupied": 7
+        },
+        "predicted_by_class": {
+          "empty": 73,
+          "occupied": 7
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            72,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L1\\scene_003\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L1/scene_003",
+        "camera": "Rear",
+        "gt_slots": 56,
+        "predicted_slots": 56,
+        "matched_slots": 56,
+        "correctly_localized_and_classified": 56,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8194100516183036,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 51,
+          "occupied": 5
+        },
+        "predicted_by_class": {
+          "empty": 51,
+          "occupied": 5
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            51,
+            0
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L1\\scene_003\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L1/scene_003",
+        "camera": "Rear_Left",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 76,
+        "correctly_localized_and_classified": 76,
+        "localization_precision": 0.95,
+        "localization_recall": 0.95,
+        "localization_f1": 0.95,
+        "matched_mean_iou": 0.691760916458933,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.95,
+        "joint_macro_f1": 0.9726027397260274,
+        "joint_f1_by_class": {
+          "empty": 0.9452054794520548,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 73,
+          "occupied": 7
+        },
+        "predicted_by_class": {
+          "empty": 73,
+          "occupied": 7
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            69,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L1\\scene_003\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L1/scene_003",
+        "camera": "Left",
+        "gt_slots": 62,
+        "predicted_slots": 61,
+        "matched_slots": 60,
+        "correctly_localized_and_classified": 60,
+        "localization_precision": 0.9836065573770492,
+        "localization_recall": 0.967741935483871,
+        "localization_f1": 0.975609756097561,
+        "matched_mean_iou": 0.798090108235677,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.975609756097561,
+        "joint_macro_f1": 0.9869565217391305,
+        "joint_f1_by_class": {
+          "empty": 0.9739130434782609,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 58,
+          "occupied": 4
+        },
+        "predicted_by_class": {
+          "empty": 57,
+          "occupied": 4
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            56,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L1\\scene_003\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L1/scene_003",
+        "camera": "Top",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 80,
+        "correctly_localized_and_classified": 80,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7871752262115479,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 73,
+          "occupied": 7
+        },
+        "predicted_by_class": {
+          "empty": 73,
+          "occupied": 7
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            73,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L2\\scene_010\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L2/scene_010",
+        "camera": "Front_Left",
+        "gt_slots": 80,
+        "predicted_slots": 79,
+        "matched_slots": 75,
+        "correctly_localized_and_classified": 75,
+        "localization_precision": 0.9493670886075949,
+        "localization_recall": 0.9375,
+        "localization_f1": 0.9433962264150944,
+        "matched_mean_iou": 0.6837117513020833,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9433962264150944,
+        "joint_macro_f1": 0.9462759462759462,
+        "joint_f1_by_class": {
+          "empty": 0.9401709401709402,
+          "occupied": 0.9523809523809523
+        },
+        "gt_by_class": {
+          "empty": 59,
+          "occupied": 21
+        },
+        "predicted_by_class": {
+          "empty": 58,
+          "occupied": 21
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            55,
+            0
+          ],
+          [
+            0,
+            20
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L2\\scene_010\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L2/scene_010",
+        "camera": "Front",
+        "gt_slots": 56,
+        "predicted_slots": 56,
+        "matched_slots": 56,
+        "correctly_localized_and_classified": 56,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8154681750706264,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 39,
+          "occupied": 17
+        },
+        "predicted_by_class": {
+          "empty": 39,
+          "occupied": 17
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            39,
+            0
+          ],
+          [
+            0,
+            17
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L2\\scene_010\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L2/scene_010",
+        "camera": "Front_Right",
+        "gt_slots": 80,
+        "predicted_slots": 78,
+        "matched_slots": 78,
+        "correctly_localized_and_classified": 78,
+        "localization_precision": 1.0,
+        "localization_recall": 0.975,
+        "localization_f1": 0.9873417721518988,
+        "matched_mean_iou": 0.6811514145288712,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9873417721518988,
+        "joint_macro_f1": 0.9835313737752762,
+        "joint_f1_by_class": {
+          "empty": 0.9914529914529915,
+          "occupied": 0.975609756097561
+        },
+        "gt_by_class": {
+          "empty": 59,
+          "occupied": 21
+        },
+        "predicted_by_class": {
+          "empty": 58,
+          "occupied": 20
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            58,
+            0
+          ],
+          [
+            0,
+            20
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L2\\scene_010\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L2/scene_010",
+        "camera": "Right",
+        "gt_slots": 62,
+        "predicted_slots": 60,
+        "matched_slots": 60,
+        "correctly_localized_and_classified": 60,
+        "localization_precision": 1.0,
+        "localization_recall": 0.967741935483871,
+        "localization_f1": 0.9836065573770492,
+        "matched_mean_iou": 0.783090337117513,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9836065573770492,
+        "joint_macro_f1": 0.9883720930232558,
+        "joint_f1_by_class": {
+          "empty": 0.9767441860465116,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 44,
+          "occupied": 18
+        },
+        "predicted_by_class": {
+          "empty": 42,
+          "occupied": 18
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            42,
+            0
+          ],
+          [
+            0,
+            18
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L2\\scene_010\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L2/scene_010",
+        "camera": "Rear_Right",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 75,
+        "correctly_localized_and_classified": 75,
+        "localization_precision": 0.9375,
+        "localization_recall": 0.9375,
+        "localization_f1": 0.9375,
+        "matched_mean_iou": 0.6858289591471354,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9375,
+        "joint_macro_f1": 0.9422921711057304,
+        "joint_f1_by_class": {
+          "empty": 0.9322033898305084,
+          "occupied": 0.9523809523809523
+        },
+        "gt_by_class": {
+          "empty": 59,
+          "occupied": 21
+        },
+        "predicted_by_class": {
+          "empty": 59,
+          "occupied": 21
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            55,
+            0
+          ],
+          [
+            0,
+            20
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L2\\scene_010\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L2/scene_010",
+        "camera": "Rear",
+        "gt_slots": 56,
+        "predicted_slots": 56,
+        "matched_slots": 56,
+        "correctly_localized_and_classified": 56,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.802612440926688,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 38,
+          "occupied": 18
+        },
+        "predicted_by_class": {
+          "empty": 38,
+          "occupied": 18
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            38,
+            0
+          ],
+          [
+            0,
+            18
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L2\\scene_010\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L2/scene_010",
+        "camera": "Rear_Left",
+        "gt_slots": 80,
+        "predicted_slots": 79,
+        "matched_slots": 78,
+        "correctly_localized_and_classified": 78,
+        "localization_precision": 0.9873417721518988,
+        "localization_recall": 0.975,
+        "localization_f1": 0.9811320754716981,
+        "matched_mean_iou": 0.679684565617488,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9811320754716981,
+        "joint_macro_f1": 0.9871794871794872,
+        "joint_f1_by_class": {
+          "empty": 0.9743589743589743,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 59,
+          "occupied": 21
+        },
+        "predicted_by_class": {
+          "empty": 58,
+          "occupied": 21
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            57,
+            0
+          ],
+          [
+            0,
+            21
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L2\\scene_010\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L2/scene_010",
+        "camera": "Left",
+        "gt_slots": 62,
+        "predicted_slots": 62,
+        "matched_slots": 62,
+        "correctly_localized_and_classified": 62,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7808623160085371,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 45,
+          "occupied": 17
+        },
+        "predicted_by_class": {
+          "empty": 45,
+          "occupied": 17
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            45,
+            0
+          ],
+          [
+            0,
+            17
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L2\\scene_010\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L2/scene_010",
+        "camera": "Top",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 80,
+        "correctly_localized_and_classified": 80,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7791205406188965,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 59,
+          "occupied": 21
+        },
+        "predicted_by_class": {
+          "empty": 59,
+          "occupied": 21
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            59,
+            0
+          ],
+          [
+            0,
+            21
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L3\\scene_004\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L3/scene_004",
+        "camera": "Front_Left",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 78,
+        "correctly_localized_and_classified": 78,
+        "localization_precision": 0.975,
+        "localization_recall": 0.975,
+        "localization_f1": 0.975,
+        "matched_mean_iou": 0.6734828459910858,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.975,
+        "joint_macro_f1": 0.9748585795097423,
+        "joint_f1_by_class": {
+          "empty": 0.9767441860465116,
+          "occupied": 0.972972972972973
+        },
+        "gt_by_class": {
+          "empty": 43,
+          "occupied": 37
+        },
+        "predicted_by_class": {
+          "empty": 43,
+          "occupied": 37
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            42,
+            0
+          ],
+          [
+            0,
+            36
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L3\\scene_004\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L3/scene_004",
+        "camera": "Front",
+        "gt_slots": 56,
+        "predicted_slots": 56,
+        "matched_slots": 56,
+        "correctly_localized_and_classified": 56,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8103832517351423,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 30,
+          "occupied": 26
+        },
+        "predicted_by_class": {
+          "empty": 30,
+          "occupied": 26
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            30,
+            0
+          ],
+          [
+            0,
+            26
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L3\\scene_004\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L3/scene_004",
+        "camera": "Front_Right",
+        "gt_slots": 80,
+        "predicted_slots": 79,
+        "matched_slots": 78,
+        "correctly_localized_and_classified": 78,
+        "localization_precision": 0.9873417721518988,
+        "localization_recall": 0.975,
+        "localization_f1": 0.9811320754716981,
+        "matched_mean_iou": 0.6780413114107572,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9811320754716981,
+        "joint_macro_f1": 0.9815227779547626,
+        "joint_f1_by_class": {
+          "empty": 0.9767441860465116,
+          "occupied": 0.9863013698630136
+        },
+        "gt_by_class": {
+          "empty": 43,
+          "occupied": 37
+        },
+        "predicted_by_class": {
+          "empty": 43,
+          "occupied": 36
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            42,
+            0
+          ],
+          [
+            0,
+            36
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L3\\scene_004\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L3/scene_004",
+        "camera": "Right",
+        "gt_slots": 62,
+        "predicted_slots": 61,
+        "matched_slots": 61,
+        "correctly_localized_and_classified": 61,
+        "localization_precision": 1.0,
+        "localization_recall": 0.9838709677419355,
+        "localization_f1": 0.991869918699187,
+        "matched_mean_iou": 0.771325345899238,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.991869918699187,
+        "joint_macro_f1": 0.9931506849315068,
+        "joint_f1_by_class": {
+          "empty": 0.9863013698630136,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 37,
+          "occupied": 25
+        },
+        "predicted_by_class": {
+          "empty": 36,
+          "occupied": 25
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            36,
+            0
+          ],
+          [
+            0,
+            25
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L3\\scene_004\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L3/scene_004",
+        "camera": "Rear_Right",
+        "gt_slots": 80,
+        "predicted_slots": 79,
+        "matched_slots": 78,
+        "correctly_localized_and_classified": 78,
+        "localization_precision": 0.9873417721518988,
+        "localization_recall": 0.975,
+        "localization_f1": 0.9811320754716981,
+        "matched_mean_iou": 0.6799403459597857,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9811320754716981,
+        "joint_macro_f1": 0.9815227779547626,
+        "joint_f1_by_class": {
+          "empty": 0.9767441860465116,
+          "occupied": 0.9863013698630136
+        },
+        "gt_by_class": {
+          "empty": 43,
+          "occupied": 37
+        },
+        "predicted_by_class": {
+          "empty": 43,
+          "occupied": 36
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            42,
+            0
+          ],
+          [
+            0,
+            36
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L3\\scene_004\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L3/scene_004",
+        "camera": "Rear",
+        "gt_slots": 56,
+        "predicted_slots": 56,
+        "matched_slots": 56,
+        "correctly_localized_and_classified": 56,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8038315773010254,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 28,
+          "occupied": 28
+        },
+        "predicted_by_class": {
+          "empty": 28,
+          "occupied": 28
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            28,
+            0
+          ],
+          [
+            0,
+            28
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L3\\scene_004\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L3/scene_004",
+        "camera": "Rear_Left",
+        "gt_slots": 80,
+        "predicted_slots": 78,
+        "matched_slots": 76,
+        "correctly_localized_and_classified": 76,
+        "localization_precision": 0.9743589743589743,
+        "localization_recall": 0.95,
+        "localization_f1": 0.9620253164556962,
+        "matched_mean_iou": 0.6793672160098427,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9620253164556962,
+        "joint_macro_f1": 0.9618049959709911,
+        "joint_f1_by_class": {
+          "empty": 0.9647058823529412,
+          "occupied": 0.958904109589041
+        },
+        "gt_by_class": {
+          "empty": 43,
+          "occupied": 37
+        },
+        "predicted_by_class": {
+          "empty": 42,
+          "occupied": 36
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            41,
+            0
+          ],
+          [
+            0,
+            35
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L3\\scene_004\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L3/scene_004",
+        "camera": "Left",
+        "gt_slots": 62,
+        "predicted_slots": 61,
+        "matched_slots": 61,
+        "correctly_localized_and_classified": 61,
+        "localization_precision": 1.0,
+        "localization_recall": 0.9838709677419355,
+        "localization_f1": 0.991869918699187,
+        "matched_mean_iou": 0.7680316362224642,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.991869918699187,
+        "joint_macro_f1": 0.9915254237288136,
+        "joint_f1_by_class": {
+          "empty": 0.9830508474576272,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 30,
+          "occupied": 32
+        },
+        "predicted_by_class": {
+          "empty": 29,
+          "occupied": 32
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            29,
+            0
+          ],
+          [
+            0,
+            32
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L3\\scene_004\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L3/scene_004",
+        "camera": "Top",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 80,
+        "correctly_localized_and_classified": 80,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7700787544250488,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 43,
+          "occupied": 37
+        },
+        "predicted_by_class": {
+          "empty": 43,
+          "occupied": 37
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            43,
+            0
+          ],
+          [
+            0,
+            37
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L4\\scene_009\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L4/scene_009",
+        "camera": "Front_Left",
+        "gt_slots": 80,
+        "predicted_slots": 79,
+        "matched_slots": 76,
+        "correctly_localized_and_classified": 76,
+        "localization_precision": 0.9620253164556962,
+        "localization_recall": 0.95,
+        "localization_f1": 0.9559748427672956,
+        "matched_mean_iou": 0.6757120333219829,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9559748427672956,
+        "joint_macro_f1": 0.9580592105263157,
+        "joint_f1_by_class": {
+          "empty": 0.96875,
+          "occupied": 0.9473684210526315
+        },
+        "gt_by_class": {
+          "empty": 32,
+          "occupied": 48
+        },
+        "predicted_by_class": {
+          "empty": 32,
+          "occupied": 47
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            31,
+            0
+          ],
+          [
+            0,
+            45
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L4\\scene_009\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L4/scene_009",
+        "camera": "Front",
+        "gt_slots": 56,
+        "predicted_slots": 56,
+        "matched_slots": 56,
+        "correctly_localized_and_classified": 56,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8012845856802804,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 20,
+          "occupied": 36
+        },
+        "predicted_by_class": {
+          "empty": 20,
+          "occupied": 36
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            36
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L4\\scene_009\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L4/scene_009",
+        "camera": "Front_Right",
+        "gt_slots": 80,
+        "predicted_slots": 79,
+        "matched_slots": 78,
+        "correctly_localized_and_classified": 78,
+        "localization_precision": 0.9873417721518988,
+        "localization_recall": 0.975,
+        "localization_f1": 0.9811320754716981,
+        "matched_mean_iou": 0.6721315139379257,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9811320754716981,
+        "joint_macro_f1": 0.9816468253968254,
+        "joint_f1_by_class": {
+          "empty": 0.9841269841269841,
+          "occupied": 0.9791666666666666
+        },
+        "gt_by_class": {
+          "empty": 32,
+          "occupied": 48
+        },
+        "predicted_by_class": {
+          "empty": 31,
+          "occupied": 48
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            31,
+            0
+          ],
+          [
+            0,
+            47
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L4\\scene_009\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L4/scene_009",
+        "camera": "Right",
+        "gt_slots": 62,
+        "predicted_slots": 59,
+        "matched_slots": 59,
+        "correctly_localized_and_classified": 59,
+        "localization_precision": 1.0,
+        "localization_recall": 0.9516129032258065,
+        "localization_f1": 0.9752066115702479,
+        "matched_mean_iou": 0.7697920071876655,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9752066115702479,
+        "joint_macro_f1": 0.9723173515981736,
+        "joint_f1_by_class": {
+          "empty": 0.9583333333333334,
+          "occupied": 0.9863013698630136
+        },
+        "gt_by_class": {
+          "empty": 25,
+          "occupied": 37
+        },
+        "predicted_by_class": {
+          "empty": 23,
+          "occupied": 36
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            23,
+            0
+          ],
+          [
+            0,
+            36
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L4\\scene_009\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L4/scene_009",
+        "camera": "Rear_Right",
+        "gt_slots": 80,
+        "predicted_slots": 78,
+        "matched_slots": 75,
+        "correctly_localized_and_classified": 75,
+        "localization_precision": 0.9615384615384616,
+        "localization_recall": 0.9375,
+        "localization_f1": 0.9493670886075949,
+        "matched_mean_iou": 0.6828778076171875,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9493670886075949,
+        "joint_macro_f1": 0.949874686716792,
+        "joint_f1_by_class": {
+          "empty": 0.9523809523809523,
+          "occupied": 0.9473684210526315
+        },
+        "gt_by_class": {
+          "empty": 32,
+          "occupied": 48
+        },
+        "predicted_by_class": {
+          "empty": 31,
+          "occupied": 47
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            30,
+            0
+          ],
+          [
+            0,
+            45
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L4\\scene_009\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L4/scene_009",
+        "camera": "Rear",
+        "gt_slots": 56,
+        "predicted_slots": 56,
+        "matched_slots": 56,
+        "correctly_localized_and_classified": 56,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.809147834777832,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 22,
+          "occupied": 34
+        },
+        "predicted_by_class": {
+          "empty": 22,
+          "occupied": 34
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            22,
+            0
+          ],
+          [
+            0,
+            34
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L4\\scene_009\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L4/scene_009",
+        "camera": "Rear_Left",
+        "gt_slots": 80,
+        "predicted_slots": 79,
+        "matched_slots": 79,
+        "correctly_localized_and_classified": 79,
+        "localization_precision": 1.0,
+        "localization_recall": 0.9875,
+        "localization_f1": 0.9937106918238994,
+        "matched_mean_iou": 0.6831980355178253,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9937106918238994,
+        "joint_macro_f1": 0.9947368421052631,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.9894736842105263
+        },
+        "gt_by_class": {
+          "empty": 32,
+          "occupied": 48
+        },
+        "predicted_by_class": {
+          "empty": 32,
+          "occupied": 47
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            32,
+            0
+          ],
+          [
+            0,
+            47
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L4\\scene_009\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L4/scene_009",
+        "camera": "Left",
+        "gt_slots": 62,
+        "predicted_slots": 60,
+        "matched_slots": 60,
+        "correctly_localized_and_classified": 60,
+        "localization_precision": 1.0,
+        "localization_recall": 0.967741935483871,
+        "localization_f1": 0.9836065573770492,
+        "matched_mean_iou": 0.7637208938598633,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9836065573770492,
+        "joint_macro_f1": 0.9820429790992051,
+        "joint_f1_by_class": {
+          "empty": 0.9767441860465116,
+          "occupied": 0.9873417721518988
+        },
+        "gt_by_class": {
+          "empty": 22,
+          "occupied": 40
+        },
+        "predicted_by_class": {
+          "empty": 21,
+          "occupied": 39
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            21,
+            0
+          ],
+          [
+            0,
+            39
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L4\\scene_009\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L4/scene_009",
+        "camera": "Top",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 80,
+        "correctly_localized_and_classified": 80,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7753984451293945,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 32,
+          "occupied": 48
+        },
+        "predicted_by_class": {
+          "empty": 32,
+          "occupied": 48
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            32,
+            0
+          ],
+          [
+            0,
+            48
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L5\\scene_004\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L5/scene_004",
+        "camera": "Front_Left",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 79,
+        "correctly_localized_and_classified": 79,
+        "localization_precision": 0.9875,
+        "localization_recall": 0.9875,
+        "localization_f1": 0.9875,
+        "matched_mean_iou": 0.6691585492484177,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9875,
+        "joint_macro_f1": 0.9932432432432432,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.9864864864864865
+        },
+        "gt_by_class": {
+          "empty": 6,
+          "occupied": 74
+        },
+        "predicted_by_class": {
+          "empty": 6,
+          "occupied": 74
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            73
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L5\\scene_004\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L5/scene_004",
+        "camera": "Front",
+        "gt_slots": 56,
+        "predicted_slots": 56,
+        "matched_slots": 56,
+        "correctly_localized_and_classified": 56,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8038672038487026,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 4,
+          "occupied": 52
+        },
+        "predicted_by_class": {
+          "empty": 4,
+          "occupied": 52
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            52
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L5\\scene_004\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L5/scene_004",
+        "camera": "Front_Right",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 78,
+        "correctly_localized_and_classified": 78,
+        "localization_precision": 0.975,
+        "localization_recall": 0.975,
+        "localization_f1": 0.975,
+        "matched_mean_iou": 0.6857043046217698,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.975,
+        "joint_macro_f1": 0.9864864864864865,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.972972972972973
+        },
+        "gt_by_class": {
+          "empty": 6,
+          "occupied": 74
+        },
+        "predicted_by_class": {
+          "empty": 6,
+          "occupied": 74
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            72
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L5\\scene_004\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L5/scene_004",
+        "camera": "Right",
+        "gt_slots": 62,
+        "predicted_slots": 62,
+        "matched_slots": 62,
+        "correctly_localized_and_classified": 62,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7702167264876827,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 3,
+          "occupied": 59
+        },
+        "predicted_by_class": {
+          "empty": 3,
+          "occupied": 59
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            59
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L5\\scene_004\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L5/scene_004",
+        "camera": "Rear_Right",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 77,
+        "correctly_localized_and_classified": 77,
+        "localization_precision": 0.9625,
+        "localization_recall": 0.9625,
+        "localization_f1": 0.9625,
+        "matched_mean_iou": 0.6853307748769785,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9625,
+        "joint_macro_f1": 0.9797297297297297,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.9594594594594594
+        },
+        "gt_by_class": {
+          "empty": 6,
+          "occupied": 74
+        },
+        "predicted_by_class": {
+          "empty": 6,
+          "occupied": 74
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            71
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L5\\scene_004\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L5/scene_004",
+        "camera": "Rear",
+        "gt_slots": 56,
+        "predicted_slots": 56,
+        "matched_slots": 56,
+        "correctly_localized_and_classified": 56,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7974984305245536,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 5,
+          "occupied": 51
+        },
+        "predicted_by_class": {
+          "empty": 5,
+          "occupied": 51
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            51
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L5\\scene_004\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L5/scene_004",
+        "camera": "Rear_Left",
+        "gt_slots": 80,
+        "predicted_slots": 79,
+        "matched_slots": 77,
+        "correctly_localized_and_classified": 77,
+        "localization_precision": 0.9746835443037974,
+        "localization_recall": 0.9625,
+        "localization_f1": 0.9685534591194969,
+        "matched_mean_iou": 0.6724580541833655,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9685534591194969,
+        "joint_macro_f1": 0.9064625850340136,
+        "joint_f1_by_class": {
+          "empty": 0.8333333333333334,
+          "occupied": 0.9795918367346939
+        },
+        "gt_by_class": {
+          "empty": 6,
+          "occupied": 74
+        },
+        "predicted_by_class": {
+          "empty": 6,
+          "occupied": 73
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            72
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L5\\scene_004\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L5/scene_004",
+        "camera": "Left",
+        "gt_slots": 62,
+        "predicted_slots": 62,
+        "matched_slots": 62,
+        "correctly_localized_and_classified": 62,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7638717159148185,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 6,
+          "occupied": 56
+        },
+        "predicted_by_class": {
+          "empty": 6,
+          "occupied": 56
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            56
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\augmentation\\L5\\scene_004\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v3/output/augmentation/L5/scene_004",
+        "camera": "Top",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 80,
+        "correctly_localized_and_classified": 80,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7907858848571777,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 6,
+          "occupied": 74
+        },
+        "predicted_by_class": {
+          "empty": 6,
+          "occupied": 74
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            74
+          ]
+        ]
+      }
+    ]
+  },
+  "extra": {
+    "images": 18,
+    "scenes": 2,
+    "gt_slots": 886,
+    "predicted_slots": 660,
+    "matched_slots": 628,
+    "correctly_localized_and_classified": 628,
+    "localization_precision": 0.9515151515151515,
+    "localization_recall": 0.708803611738149,
+    "localization_f1": 0.8124191461836999,
+    "matched_mean_iou": 0.7264262476734294,
+    "matched_occupancy_accuracy": 1.0,
+    "joint_f1": 0.8124191461836999,
+    "joint_macro_f1": 0.7683188158269285,
+    "joint_f1_by_class": {
+      "empty": 0.6826666666666666,
+      "occupied": 0.8539709649871904
+    },
+    "gt_by_class": {
+      "empty": 228,
+      "occupied": 658
+    },
+    "predicted_by_class": {
+      "empty": 147,
+      "occupied": 513
+    },
+    "matched_confusion_true_rows_predicted_columns": [
+      [
+        128,
+        0
+      ],
+      [
+        0,
+        500
+      ]
+    ],
+    "by_layout_or_scene": {
+      "blender_parking_lot_v3/output": {
+        "gt_slots": 636,
+        "predicted_slots": 631,
+        "matched_slots": 623,
+        "correctly_localized_and_classified": 623,
+        "localization_precision": 0.9873217115689382,
+        "localization_recall": 0.9795597484276729,
+        "localization_f1": 0.9834254143646409,
+        "matched_mean_iou": 0.7280858561851048,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9834254143646409,
+        "joint_macro_f1": 0.9824109824109823,
+        "joint_f1_by_class": {
+          "empty": 0.9806949806949807,
+          "occupied": 0.9841269841269841
+        },
+        "gt_by_class": {
+          "empty": 131,
+          "occupied": 505
+        },
+        "predicted_by_class": {
+          "empty": 128,
+          "occupied": 503
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            127,
+            0
+          ],
+          [
+            0,
+            496
+          ]
+        ]
+      },
+      "blender_parking_lot_v3/output/parking_version5_outputs": {
+        "gt_slots": 250,
+        "predicted_slots": 29,
+        "matched_slots": 5,
+        "correctly_localized_and_classified": 5,
+        "localization_precision": 0.1724137931034483,
+        "localization_recall": 0.02,
+        "localization_f1": 0.035842293906810034,
+        "matched_mean_iou": 0.5196390271186828,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.035842293906810034,
+        "joint_macro_f1": 0.03316056695578591,
+        "joint_f1_by_class": {
+          "empty": 0.017241379310344827,
+          "occupied": 0.049079754601226995
+        },
+        "gt_by_class": {
+          "empty": 97,
+          "occupied": 153
+        },
+        "predicted_by_class": {
+          "empty": 19,
+          "occupied": 10
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      }
+    },
+    "by_image": [
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v3/output",
+        "camera": "Front_Left",
+        "gt_slots": 80,
+        "predicted_slots": 79,
+        "matched_slots": 77,
+        "correctly_localized_and_classified": 77,
+        "localization_precision": 0.9746835443037974,
+        "localization_recall": 0.9625,
+        "localization_f1": 0.9685534591194969,
+        "matched_mean_iou": 0.6754742411824016,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9685534591194969,
+        "joint_macro_f1": 0.9682459677419355,
+        "joint_f1_by_class": {
+          "empty": 0.967741935483871,
+          "occupied": 0.96875
+        },
+        "gt_by_class": {
+          "empty": 16,
+          "occupied": 64
+        },
+        "predicted_by_class": {
+          "empty": 15,
+          "occupied": 64
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            15,
+            0
+          ],
+          [
+            0,
+            62
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v3/output",
+        "camera": "Front",
+        "gt_slots": 56,
+        "predicted_slots": 56,
+        "matched_slots": 56,
+        "correctly_localized_and_classified": 56,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.8026648930140904,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 12,
+          "occupied": 44
+        },
+        "predicted_by_class": {
+          "empty": 12,
+          "occupied": 44
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            12,
+            0
+          ],
+          [
+            0,
+            44
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v3/output",
+        "camera": "Front_Right",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 78,
+        "correctly_localized_and_classified": 78,
+        "localization_precision": 0.975,
+        "localization_recall": 0.975,
+        "localization_f1": 0.975,
+        "matched_mean_iou": 0.6789859869541266,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.975,
+        "joint_macro_f1": 0.984375,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.96875
+        },
+        "gt_by_class": {
+          "empty": 16,
+          "occupied": 64
+        },
+        "predicted_by_class": {
+          "empty": 16,
+          "occupied": 64
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            16,
+            0
+          ],
+          [
+            0,
+            62
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v3/output",
+        "camera": "Right",
+        "gt_slots": 62,
+        "predicted_slots": 60,
+        "matched_slots": 60,
+        "correctly_localized_and_classified": 60,
+        "localization_precision": 1.0,
+        "localization_recall": 0.967741935483871,
+        "localization_f1": 0.9836065573770492,
+        "matched_mean_iou": 0.7691212972005208,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9836065573770492,
+        "joint_macro_f1": 0.9545454545454546,
+        "joint_f1_by_class": {
+          "empty": 0.9090909090909091,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 12,
+          "occupied": 50
+        },
+        "predicted_by_class": {
+          "empty": 10,
+          "occupied": 50
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            10,
+            0
+          ],
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v3/output",
+        "camera": "Rear_Right",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 76,
+        "correctly_localized_and_classified": 76,
+        "localization_precision": 0.95,
+        "localization_recall": 0.95,
+        "localization_f1": 0.95,
+        "matched_mean_iou": 0.6719998811420641,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.95,
+        "joint_macro_f1": 0.9453125,
+        "joint_f1_by_class": {
+          "empty": 0.9375,
+          "occupied": 0.953125
+        },
+        "gt_by_class": {
+          "empty": 16,
+          "occupied": 64
+        },
+        "predicted_by_class": {
+          "empty": 16,
+          "occupied": 64
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            15,
+            0
+          ],
+          [
+            0,
+            61
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v3/output",
+        "camera": "Rear",
+        "gt_slots": 56,
+        "predicted_slots": 56,
+        "matched_slots": 56,
+        "correctly_localized_and_classified": 56,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7935584613255092,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 13,
+          "occupied": 43
+        },
+        "predicted_by_class": {
+          "empty": 13,
+          "occupied": 43
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            13,
+            0
+          ],
+          [
+            0,
+            43
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v3/output",
+        "camera": "Rear_Left",
+        "gt_slots": 80,
+        "predicted_slots": 79,
+        "matched_slots": 79,
+        "correctly_localized_and_classified": 79,
+        "localization_precision": 1.0,
+        "localization_recall": 0.9875,
+        "localization_f1": 0.9937106918238994,
+        "matched_mean_iou": 0.6696846394599238,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.9937106918238994,
+        "joint_macro_f1": 0.9960629921259843,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.9921259842519685
+        },
+        "gt_by_class": {
+          "empty": 16,
+          "occupied": 64
+        },
+        "predicted_by_class": {
+          "empty": 16,
+          "occupied": 63
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            16,
+            0
+          ],
+          [
+            0,
+            63
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v3/output",
+        "camera": "Left",
+        "gt_slots": 62,
+        "predicted_slots": 61,
+        "matched_slots": 61,
+        "correctly_localized_and_classified": 61,
+        "localization_precision": 1.0,
+        "localization_recall": 0.9838709677419355,
+        "localization_f1": 0.991869918699187,
+        "matched_mean_iou": 0.7690541001616932,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.991869918699187,
+        "joint_macro_f1": 0.9947368421052631,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 0.9894736842105263
+        },
+        "gt_by_class": {
+          "empty": 14,
+          "occupied": 48
+        },
+        "predicted_by_class": {
+          "empty": 14,
+          "occupied": 47
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            14,
+            0
+          ],
+          [
+            0,
+            47
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v3/output",
+        "camera": "Top",
+        "gt_slots": 80,
+        "predicted_slots": 80,
+        "matched_slots": 80,
+        "correctly_localized_and_classified": 80,
+        "localization_precision": 1.0,
+        "localization_recall": 1.0,
+        "localization_f1": 1.0,
+        "matched_mean_iou": 0.7774987697601319,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 1.0,
+        "joint_macro_f1": 1.0,
+        "joint_f1_by_class": {
+          "empty": 1.0,
+          "occupied": 1.0
+        },
+        "gt_by_class": {
+          "empty": 16,
+          "occupied": 64
+        },
+        "predicted_by_class": {
+          "empty": 16,
+          "occupied": 64
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            16,
+            0
+          ],
+          [
+            0,
+            64
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\parking_version5_outputs\\Parking_Cam_Front_Left.png",
+        "scene": "blender_parking_lot_v3/output/parking_version5_outputs",
+        "camera": "Front_Left",
+        "gt_slots": 28,
+        "predicted_slots": 2,
+        "matched_slots": 2,
+        "correctly_localized_and_classified": 2,
+        "localization_precision": 1.0,
+        "localization_recall": 0.07142857142857142,
+        "localization_f1": 0.13333333333333333,
+        "matched_mean_iou": 0.5218498706817627,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.13333333333333333,
+        "joint_macro_f1": 0.10526315789473684,
+        "joint_f1_by_class": {
+          "empty": 0.0,
+          "occupied": 0.21052631578947367
+        },
+        "gt_by_class": {
+          "empty": 11,
+          "occupied": 17
+        },
+        "predicted_by_class": {
+          "empty": 0,
+          "occupied": 2
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\parking_version5_outputs\\Parking_Cam_Front.png",
+        "scene": "blender_parking_lot_v3/output/parking_version5_outputs",
+        "camera": "Front",
+        "gt_slots": 16,
+        "predicted_slots": 7,
+        "matched_slots": 0,
+        "correctly_localized_and_classified": 0,
+        "localization_precision": 0.0,
+        "localization_recall": 0.0,
+        "localization_f1": 0.0,
+        "matched_mean_iou": 0.0,
+        "matched_occupancy_accuracy": 0.0,
+        "joint_f1": 0.0,
+        "joint_macro_f1": 0.0,
+        "joint_f1_by_class": {
+          "empty": 0.0,
+          "occupied": 0.0
+        },
+        "gt_by_class": {
+          "empty": 6,
+          "occupied": 10
+        },
+        "predicted_by_class": {
+          "empty": 7,
+          "occupied": 0
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\parking_version5_outputs\\Parking_Cam_Front_Right.png",
+        "scene": "blender_parking_lot_v3/output/parking_version5_outputs",
+        "camera": "Front_Right",
+        "gt_slots": 22,
+        "predicted_slots": 0,
+        "matched_slots": 0,
+        "correctly_localized_and_classified": 0,
+        "localization_precision": 0.0,
+        "localization_recall": 0.0,
+        "localization_f1": 0.0,
+        "matched_mean_iou": 0.0,
+        "matched_occupancy_accuracy": 0.0,
+        "joint_f1": 0.0,
+        "joint_macro_f1": 0.0,
+        "joint_f1_by_class": {
+          "empty": 0.0,
+          "occupied": 0.0
+        },
+        "gt_by_class": {
+          "empty": 9,
+          "occupied": 13
+        },
+        "predicted_by_class": {
+          "empty": 0,
+          "occupied": 0
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\parking_version5_outputs\\Parking_Cam_Right.png",
+        "scene": "blender_parking_lot_v3/output/parking_version5_outputs",
+        "camera": "Right",
+        "gt_slots": 37,
+        "predicted_slots": 5,
+        "matched_slots": 0,
+        "correctly_localized_and_classified": 0,
+        "localization_precision": 0.0,
+        "localization_recall": 0.0,
+        "localization_f1": 0.0,
+        "matched_mean_iou": 0.0,
+        "matched_occupancy_accuracy": 0.0,
+        "joint_f1": 0.0,
+        "joint_macro_f1": 0.0,
+        "joint_f1_by_class": {
+          "empty": 0.0,
+          "occupied": 0.0
+        },
+        "gt_by_class": {
+          "empty": 15,
+          "occupied": 22
+        },
+        "predicted_by_class": {
+          "empty": 4,
+          "occupied": 1
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\parking_version5_outputs\\Parking_Cam_Rear_Right.png",
+        "scene": "blender_parking_lot_v3/output/parking_version5_outputs",
+        "camera": "Rear_Right",
+        "gt_slots": 28,
+        "predicted_slots": 0,
+        "matched_slots": 0,
+        "correctly_localized_and_classified": 0,
+        "localization_precision": 0.0,
+        "localization_recall": 0.0,
+        "localization_f1": 0.0,
+        "matched_mean_iou": 0.0,
+        "matched_occupancy_accuracy": 0.0,
+        "joint_f1": 0.0,
+        "joint_macro_f1": 0.0,
+        "joint_f1_by_class": {
+          "empty": 0.0,
+          "occupied": 0.0
+        },
+        "gt_by_class": {
+          "empty": 9,
+          "occupied": 19
+        },
+        "predicted_by_class": {
+          "empty": 0,
+          "occupied": 0
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\parking_version5_outputs\\Parking_Cam_Rear.png",
+        "scene": "blender_parking_lot_v3/output/parking_version5_outputs",
+        "camera": "Rear",
+        "gt_slots": 24,
+        "predicted_slots": 9,
+        "matched_slots": 2,
+        "correctly_localized_and_classified": 2,
+        "localization_precision": 0.2222222222222222,
+        "localization_recall": 0.08333333333333333,
+        "localization_f1": 0.12121212121212122,
+        "matched_mean_iou": 0.5110387802124023,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.12121212121212122,
+        "joint_macro_f1": 0.12222222222222222,
+        "joint_f1_by_class": {
+          "empty": 0.13333333333333333,
+          "occupied": 0.1111111111111111
+        },
+        "gt_by_class": {
+          "empty": 9,
+          "occupied": 15
+        },
+        "predicted_by_class": {
+          "empty": 6,
+          "occupied": 3
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\parking_version5_outputs\\Parking_Cam_Rear_Left.png",
+        "scene": "blender_parking_lot_v3/output/parking_version5_outputs",
+        "camera": "Rear_Left",
+        "gt_slots": 24,
+        "predicted_slots": 1,
+        "matched_slots": 0,
+        "correctly_localized_and_classified": 0,
+        "localization_precision": 0.0,
+        "localization_recall": 0.0,
+        "localization_f1": 0.0,
+        "matched_mean_iou": 0.0,
+        "matched_occupancy_accuracy": 0.0,
+        "joint_f1": 0.0,
+        "joint_macro_f1": 0.0,
+        "joint_f1_by_class": {
+          "empty": 0.0,
+          "occupied": 0.0
+        },
+        "gt_by_class": {
+          "empty": 11,
+          "occupied": 13
+        },
+        "predicted_by_class": {
+          "empty": 0,
+          "occupied": 1
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\parking_version5_outputs\\Parking_Cam_Left.png",
+        "scene": "blender_parking_lot_v3/output/parking_version5_outputs",
+        "camera": "Left",
+        "gt_slots": 38,
+        "predicted_slots": 4,
+        "matched_slots": 0,
+        "correctly_localized_and_classified": 0,
+        "localization_precision": 0.0,
+        "localization_recall": 0.0,
+        "localization_f1": 0.0,
+        "matched_mean_iou": 0.0,
+        "matched_occupancy_accuracy": 0.0,
+        "joint_f1": 0.0,
+        "joint_macro_f1": 0.0,
+        "joint_f1_by_class": {
+          "empty": 0.0,
+          "occupied": 0.0
+        },
+        "gt_by_class": {
+          "empty": 14,
+          "occupied": 24
+        },
+        "predicted_by_class": {
+          "empty": 2,
+          "occupied": 2
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "image": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v3\\output\\parking_version5_outputs\\Parking_Cam_Top.png",
+        "scene": "blender_parking_lot_v3/output/parking_version5_outputs",
+        "camera": "Top",
+        "gt_slots": 33,
+        "predicted_slots": 1,
+        "matched_slots": 1,
+        "correctly_localized_and_classified": 1,
+        "localization_precision": 1.0,
+        "localization_recall": 0.030303030303030304,
+        "localization_f1": 0.058823529411764705,
+        "matched_mean_iou": 0.5324178338050842,
+        "matched_occupancy_accuracy": 1.0,
+        "joint_f1": 0.058823529411764705,
+        "joint_macro_f1": 0.047619047619047616,
+        "joint_f1_by_class": {
+          "empty": 0.0,
+          "occupied": 0.09523809523809523
+        },
+        "gt_by_class": {
+          "empty": 13,
+          "occupied": 20
+        },
+        "predicted_by_class": {
+          "empty": 0,
+          "occupied": 1
+        },
+        "matched_confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  "elapsed_seconds": 951.0
+}

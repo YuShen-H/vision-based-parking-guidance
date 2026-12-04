@@ -1,0 +1,407 @@
+{
+  "thresholds": {
+    "heat": 0.3,
+    "detector_nms_iou": 0.15,
+    "match_iou": 0.5,
+    "occupancy": 0.65
+  },
+  "results": {
+    "fused": {
+      "scenes": 5,
+      "empty": {
+        "tp": 0,
+        "fp": 20,
+        "fn": 207,
+        "gt": 207,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "confusion": {
+        "empty": {
+          "empty": 0,
+          "occupied": 0,
+          "unknown": 0,
+          "missed": 207
+        },
+        "occupied": {
+          "empty": 0,
+          "occupied": 6,
+          "unknown": 1,
+          "missed": 206
+        }
+      },
+      "unmatched": {
+        "empty": 20,
+        "occupied": 54,
+        "unknown": 5
+      },
+      "predictions": 86,
+      "matched_slots": 7,
+      "true_slots": 420
+    },
+    "top": {
+      "scenes": 5,
+      "empty": {
+        "tp": 207,
+        "fp": 0,
+        "fn": 0,
+        "gt": 207,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "confusion": {
+        "empty": {
+          "empty": 207,
+          "occupied": 0,
+          "unknown": 0,
+          "missed": 0
+        },
+        "occupied": {
+          "empty": 0,
+          "occupied": 213,
+          "unknown": 0,
+          "missed": 0
+        }
+      },
+      "unmatched": {
+        "empty": 0,
+        "occupied": 0,
+        "unknown": 0
+      },
+      "predictions": 420,
+      "matched_slots": 420,
+      "true_slots": 420
+    }
+  },
+  "source_pairs": [
+    {
+      "scene": 1,
+      "split": "val",
+      "fused": "C:\\Users\\johnn\\Desktop\\master\\computer vision\\Neural\\semantic-bev-fusion-v1\\results\\scene1\\fused.png",
+      "top": "C:\\Users\\johnn\\Desktop\\master\\computer vision\\Neural\\semantic-bev-fusion-v1\\reference\\scene1-top.png",
+      "fused_to_top": [
+        [
+          0.5329565677503852,
+          0.0,
+          394.60460200549153
+        ],
+        [
+          0.0,
+          0.5326635589836329,
+          43.294684670375425
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "scene": 2,
+      "split": "train",
+      "fused": "C:\\Users\\johnn\\Desktop\\master\\computer vision\\Neural\\semantic-bev-fusion-v1\\results\\scene2\\fused.png",
+      "top": "C:\\Users\\johnn\\Desktop\\master\\computer vision\\Neural\\semantic-bev-fusion-v1\\reference\\scene2-top.png",
+      "fused_to_top": [
+        [
+          0.5329565677503852,
+          0.0,
+          394.60460200549153
+        ],
+        [
+          0.0,
+          0.5326635589836329,
+          43.294684670375425
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "scene": 3,
+      "split": "train",
+      "fused": "C:\\Users\\johnn\\Desktop\\master\\computer vision\\Neural\\semantic-bev-fusion-v1\\results\\scene3\\fused.png",
+      "top": "C:\\Users\\johnn\\Desktop\\master\\computer vision\\Neural\\semantic-bev-fusion-v1\\reference\\scene3-top.png",
+      "fused_to_top": [
+        [
+          0.5329565677503852,
+          0.0,
+          394.60460200549153
+        ],
+        [
+          0.0,
+          0.5326635589836329,
+          43.294684670375425
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "scene": 4,
+      "split": "train",
+      "fused": "C:\\Users\\johnn\\Desktop\\master\\computer vision\\Neural\\semantic-bev-fusion-v1\\results\\scene4\\fused.png",
+      "top": "C:\\Users\\johnn\\Desktop\\master\\computer vision\\Neural\\semantic-bev-fusion-v1\\reference\\scene4-top.png",
+      "fused_to_top": [
+        [
+          0.5329565677503852,
+          0.0,
+          394.60460200549153
+        ],
+        [
+          0.0,
+          0.5326635589836329,
+          43.294684670375425
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "scene": 5,
+      "split": "train",
+      "fused": "C:\\Users\\johnn\\Desktop\\master\\computer vision\\Neural\\semantic-bev-fusion-v1\\results\\scene5\\fused.png",
+      "top": "C:\\Users\\johnn\\Desktop\\master\\computer vision\\Neural\\semantic-bev-fusion-v1\\reference\\scene5-top.png",
+      "fused_to_top": [
+        [
+          0.5329565677503852,
+          0.0,
+          394.60460200549153
+        ],
+        [
+          0.0,
+          0.5326635589836329,
+          43.294684670375425
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "view": "fused",
+      "prior_partition": "val",
+      "true_slots": 84,
+      "detected_slots": 19,
+      "matched_slots": 1,
+      "localization_f1": 0.019417475728155338,
+      "true_empty": 42,
+      "reported_empty": 4,
+      "matched_empty": 0,
+      "false_empty": 4,
+      "missed_empty": 42,
+      "occupied_called_empty": 0,
+      "empty_precision": 0.0,
+      "empty_recall": 0.0,
+      "empty_f1": 0.0,
+      "reported_occupied": 15,
+      "reported_unknown": 0,
+      "overlay": "fused/scene1-fused-occupancy.png"
+    },
+    {
+      "scene": 1,
+      "view": "top",
+      "prior_partition": "val",
+      "true_slots": 84,
+      "detected_slots": 84,
+      "matched_slots": 84,
+      "localization_f1": 1.0,
+      "true_empty": 42,
+      "reported_empty": 42,
+      "matched_empty": 42,
+      "false_empty": 0,
+      "missed_empty": 0,
+      "occupied_called_empty": 0,
+      "empty_precision": 1.0,
+      "empty_recall": 1.0,
+      "empty_f1": 1.0,
+      "reported_occupied": 42,
+      "reported_unknown": 0,
+      "overlay": "top/scene1-top-occupancy.png"
+    },
+    {
+      "scene": 2,
+      "view": "fused",
+      "prior_partition": "train",
+      "true_slots": 84,
+      "detected_slots": 18,
+      "matched_slots": 2,
+      "localization_f1": 0.0392156862745098,
+      "true_empty": 40,
+      "reported_empty": 4,
+      "matched_empty": 0,
+      "false_empty": 4,
+      "missed_empty": 40,
+      "occupied_called_empty": 0,
+      "empty_precision": 0.0,
+      "empty_recall": 0.0,
+      "empty_f1": 0.0,
+      "reported_occupied": 14,
+      "reported_unknown": 0,
+      "overlay": "fused/scene2-fused-occupancy.png"
+    },
+    {
+      "scene": 2,
+      "view": "top",
+      "prior_partition": "train",
+      "true_slots": 84,
+      "detected_slots": 84,
+      "matched_slots": 84,
+      "localization_f1": 1.0,
+      "true_empty": 40,
+      "reported_empty": 40,
+      "matched_empty": 40,
+      "false_empty": 0,
+      "missed_empty": 0,
+      "occupied_called_empty": 0,
+      "empty_precision": 1.0,
+      "empty_recall": 1.0,
+      "empty_f1": 1.0,
+      "reported_occupied": 44,
+      "reported_unknown": 0,
+      "overlay": "top/scene2-top-occupancy.png"
+    },
+    {
+      "scene": 3,
+      "view": "fused",
+      "prior_partition": "train",
+      "true_slots": 84,
+      "detected_slots": 15,
+      "matched_slots": 1,
+      "localization_f1": 0.0202020202020202,
+      "true_empty": 50,
+      "reported_empty": 3,
+      "matched_empty": 0,
+      "false_empty": 3,
+      "missed_empty": 50,
+      "occupied_called_empty": 0,
+      "empty_precision": 0.0,
+      "empty_recall": 0.0,
+      "empty_f1": 0.0,
+      "reported_occupied": 8,
+      "reported_unknown": 4,
+      "overlay": "fused/scene3-fused-occupancy.png"
+    },
+    {
+      "scene": 3,
+      "view": "top",
+      "prior_partition": "train",
+      "true_slots": 84,
+      "detected_slots": 84,
+      "matched_slots": 84,
+      "localization_f1": 1.0,
+      "true_empty": 50,
+      "reported_empty": 50,
+      "matched_empty": 50,
+      "false_empty": 0,
+      "missed_empty": 0,
+      "occupied_called_empty": 0,
+      "empty_precision": 1.0,
+      "empty_recall": 1.0,
+      "empty_f1": 1.0,
+      "reported_occupied": 34,
+      "reported_unknown": 0,
+      "overlay": "top/scene3-top-occupancy.png"
+    },
+    {
+      "scene": 4,
+      "view": "fused",
+      "prior_partition": "train",
+      "true_slots": 84,
+      "detected_slots": 14,
+      "matched_slots": 1,
+      "localization_f1": 0.02040816326530612,
+      "true_empty": 38,
+      "reported_empty": 3,
+      "matched_empty": 0,
+      "false_empty": 3,
+      "missed_empty": 38,
+      "occupied_called_empty": 0,
+      "empty_precision": 0.0,
+      "empty_recall": 0.0,
+      "empty_f1": 0.0,
+      "reported_occupied": 11,
+      "reported_unknown": 0,
+      "overlay": "fused/scene4-fused-occupancy.png"
+    },
+    {
+      "scene": 4,
+      "view": "top",
+      "prior_partition": "train",
+      "true_slots": 84,
+      "detected_slots": 84,
+      "matched_slots": 84,
+      "localization_f1": 1.0,
+      "true_empty": 38,
+      "reported_empty": 38,
+      "matched_empty": 38,
+      "false_empty": 0,
+      "missed_empty": 0,
+      "occupied_called_empty": 0,
+      "empty_precision": 1.0,
+      "empty_recall": 1.0,
+      "empty_f1": 1.0,
+      "reported_occupied": 46,
+      "reported_unknown": 0,
+      "overlay": "top/scene4-top-occupancy.png"
+    },
+    {
+      "scene": 5,
+      "view": "fused",
+      "prior_partition": "train",
+      "true_slots": 84,
+      "detected_slots": 20,
+      "matched_slots": 2,
+      "localization_f1": 0.038461538461538464,
+      "true_empty": 37,
+      "reported_empty": 6,
+      "matched_empty": 0,
+      "false_empty": 6,
+      "missed_empty": 37,
+      "occupied_called_empty": 0,
+      "empty_precision": 0.0,
+      "empty_recall": 0.0,
+      "empty_f1": 0.0,
+      "reported_occupied": 12,
+      "reported_unknown": 2,
+      "overlay": "fused/scene5-fused-occupancy.png"
+    },
+    {
+      "scene": 5,
+      "view": "top",
+      "prior_partition": "train",
+      "true_slots": 84,
+      "detected_slots": 84,
+      "matched_slots": 84,
+      "localization_f1": 1.0,
+      "true_empty": 37,
+      "reported_empty": 37,
+      "matched_empty": 37,
+      "false_empty": 0,
+      "missed_empty": 0,
+      "occupied_called_empty": 0,
+      "empty_precision": 1.0,
+      "empty_recall": 1.0,
+      "empty_f1": 1.0,
+      "reported_occupied": 47,
+      "reported_unknown": 0,
+      "overlay": "top/scene5-top-occupancy.png"
+    }
+  ]
+}

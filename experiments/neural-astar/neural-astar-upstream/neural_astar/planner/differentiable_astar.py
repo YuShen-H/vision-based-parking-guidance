@@ -93,6 +93,15 @@ def expand(x: torch.tensor, neighbor_filter: torch.tensor) -> torch.tensor:
     return y
 
 
+def expand_directed(values: torch.Tensor, transitions: torch.Tensor) -> torch.Tensor:
+    """Expand selected cells through the supplied directed links."""
+    sources, destinations = transitions
+    flat = values.flatten(1)
+    incoming = flat.index_select(1, sources)
+    indices = destinations.unsqueeze(0).expand(flat.shape[0], -1)
+    return torch.zeros_like(flat).scatter_add_(1, indices, incoming).reshape_as(values)
+
+
 def backtrack(
     start_maps: torch.tensor,
     goal_maps: torch.tensor,
@@ -154,6 +163,7 @@ class DifferentiableAstar(nn.Module):
         goal_maps: torch.tensor,
         obstacles_maps: torch.tensor,
         store_intermediate_results: bool = False,
+        transitions: Optional[torch.Tensor] = None,
     ) -> AstarOutput:
         """
         Perform differentiable A* search
@@ -164,6 +174,7 @@ class DifferentiableAstar(nn.Module):
             goal_maps (torch.tensor): goal maps indicating the goal location with one-hot binary map
             obstacle_maps (torch.tensor): binary maps indicating obstacle locations
             store_intermediate_results (bool, optional): If the intermediate search results are stored in Astar output. Defaults to False.
+            transitions (torch.Tensor, optional): A [2, edges] tensor of flat source and destination cell indexes.
 
         Returns:
             AstarOutput: search histories and solution paths, and optionally intermediate search results.
@@ -180,6 +191,8 @@ class DifferentiableAstar(nn.Module):
         obstacles_maps = obstacles_maps[:, 0]
 
         num_samples = start_maps.shape[0]
+        if transitions is not None and (transitions.ndim != 2 or transitions.shape[0] != 2):
+            raise ValueError("transitions must contain a source and destination row")
         neighbor_filter = self.neighbor_filter
         neighbor_filter = torch.repeat_interleave(neighbor_filter, num_samples, 0)
         size = start_maps.shape[-1]
@@ -225,13 +238,18 @@ class DifferentiableAstar(nn.Module):
             open_maps = torch.clamp(open_maps, 0, 1)
 
             # open neighboring nodes, add them to the openlist if they satisfy certain requirements
-            neighbor_nodes = expand(selected_node_maps, neighbor_filter)
+            selected_costs = (g + cost_maps) * selected_node_maps
+            if transitions is None:
+                neighbor_nodes = expand(selected_node_maps, neighbor_filter)
+                g2 = expand(selected_costs, neighbor_filter)
+            else:
+                neighbor_nodes = expand_directed(selected_node_maps, transitions)
+                g2 = expand_directed(selected_costs, transitions)
             neighbor_nodes = neighbor_nodes * obstacles_maps
 
             # update g if one of the following conditions is met
             # 1) neighbor is not in the close list (1 - histories) nor in the open list (1 - open_maps)
             # 2) neighbor is in the open list but g < g2
-            g2 = expand((g + cost_maps) * selected_node_maps, neighbor_filter)
             idx = (1 - open_maps) * (1 - histories) + open_maps * (g > g2)
             idx = idx * neighbor_nodes
             idx = idx.detach()

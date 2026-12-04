@@ -1,0 +1,13 @@
+{
+  "mode": "train",
+  "data": "C:\\abc\\ncu\\CV\\Project\\blender_parking",
+  "pretrained": "C:\\abc\\ncu\\CV\\Project\\runs\\multitask_unet\\best_multitask_unet.pt",
+  "out": "runs\\multitask_unet_blender_occupancy",
+  "epochs": 16,
+  "batch_size": 8,
+  "height": 288,
+  "width": 512,
+  "lr": 0.0002,
+  "seed": 42,
+  "device": "cuda"
+}

@@ -51,11 +51,14 @@ class VanillaAstar(nn.Module):
         goal_maps: torch.tensor,
         obstacles_maps: torch.tensor,
         store_intermediate_results: bool = False,
+        transitions: torch.Tensor | None = None,
     ) -> AstarOutput:
 
         if self.use_differentiable_astar:
             astar = self.astar
         else:
+            if transitions is not None:
+                raise ValueError("Directed movements require differentiable A*")
             from .pq_astar import pq_astar
             astar = partial(pq_astar, g_ratio=self.g_ratio)
 
@@ -65,6 +68,7 @@ class VanillaAstar(nn.Module):
             goal_maps,
             obstacles_maps,
             store_intermediate_results,
+            **({} if transitions is None else {"transitions": transitions}),
         )
 
         return astar_outputs
@@ -184,6 +188,7 @@ class NeuralAstar(VanillaAstar):
         start_maps: torch.tensor,
         goal_maps: torch.tensor,
         store_intermediate_results: bool = False,
+        transitions: torch.Tensor | None = None,
     ) -> AstarOutput:
         """
         Perform neural A* search
@@ -193,6 +198,7 @@ class NeuralAstar(VanillaAstar):
             start_maps (torch.tensor): start maps indicating the start location with one-hot binary map
             goal_maps (torch.tensor): goal maps indicating the goal location with one-hot binary map
             store_intermediate_results (bool, optional): If the intermediate search results are stored in Astar output. Defaults to False.
+            transitions (torch.Tensor, optional): A [2, edges] tensor of flat source and destination cell indexes.
 
         Returns:
             AstarOutput: search histories and solution paths, and optionally intermediate search results.
@@ -209,4 +215,5 @@ class NeuralAstar(VanillaAstar):
             goal_maps,
             obstacles_maps,
             store_intermediate_results,
+            transitions,
         )

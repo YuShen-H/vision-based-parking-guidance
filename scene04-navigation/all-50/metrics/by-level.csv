@@ -1,0 +1,6 @@
+﻿level,predicted_empty,predicted_occupied,predicted_unknown,scenes,ground_truth_empty,confirmed_empty,false_empty,missed_empty,false_empty_pct,astar_legal_routes,astar_shortest_routes,astar_mean_distance,astar_mean_expanded_nodes,astar_shortest_pct,neural_astar_legal_routes,neural_astar_shortest_routes,neural_astar_mean_distance,neural_astar_mean_expanded_nodes,neural_astar_shortest_pct
+L1,761,79,0,10,761,761,0,0,0.0,761,761,14.204823,30.87385,100.0,761,635,15.926767,24.186597,83.4428
+L2,590,250,0,10,589,589,1,0,0.1695,590,590,14.50322,31.637288,100.0,590,479,16.459831,24.967797,81.1864
+L3,416,424,0,10,415,415,1,0,0.2404,416,416,14.123365,30.497596,100.0,416,352,15.723365,23.735577,84.6154
+L4,252,586,2,10,248,248,4,0,1.5873,252,252,14.493016,31.861111,100.0,252,204,16.473968,25.087302,80.9524
+L5,116,710,14,10,94,94,22,0,18.9655,116,116,13.947586,30.448276,100.0,116,99,15.471724,23.474138,85.3448

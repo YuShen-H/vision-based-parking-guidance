@@ -19,10 +19,16 @@ from neural_astar.planner import NeuralAstar
 
 MOVES = [(dy, dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx]
 
-def astar(grid, start, goal):
-    """8 neighbors, unit cost, corner cutting allowed, matching upstream planner."""
-    def h(p):
+def astar(grid, start, goal, transitions=None, heuristic=None):
+    """Search the original grid or accept weighted directed links between its cells."""
+    def grid_heuristic(p):
         return max(abs(p[0]-goal[0]), abs(p[1]-goal[1]))
+
+    def grid_neighbors(p):
+        return (((p[0] + dy, p[1] + dx), 1) for dy, dx in MOVES)
+
+    h = heuristic if heuristic is not None else grid_heuristic
+    neighbors = transitions.get if transitions is not None else grid_neighbors
     queue = [(h(start), 0, start)]
     dist, parent, expanded = {start: 0}, {start: None}, set()
     while queue:
@@ -36,11 +42,10 @@ def astar(grid, start, goal):
                 path.append(node)
                 node = parent[node]
             return path[::-1], len(expanded)
-        for dy, dx in MOVES:
-            nxt = (node[0]+dy, node[1]+dx)
+        for nxt, weight in neighbors(node) or ():
             if not (0 <= nxt[0] < grid.shape[0] and 0 <= nxt[1] < grid.shape[1]) or not grid[nxt]:
                 continue
-            new = cost + 1
+            new = cost + weight
             if new < dist.get(nxt, float('inf')):
                 dist[nxt], parent[nxt] = new, node
                 heapq.heappush(queue, (new+h(nxt), new, nxt))
