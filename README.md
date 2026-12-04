@@ -1,39 +1,64 @@
-# 視覺式停車導引系統
+# Vision-Based Parking Guidance
 
-**Vision-Based Parking Guidance** 把固定相機影像投影並融合成 RGB 俯視圖，將車格定位與占用結果對應到 2D 地圖，再沿車道規劃前往空位的路線。
+An offline parking guidance prototype for National Central University (NCU). The system aligns fixed-camera views into an RGB bird’s-eye view (BEV), maps parking-space detections onto the lot, and plans routes along one-way lanes.
 
-**第 05 組｜黃御珅、陸薏如、蔡咏學**
+**Team 05** · 黃御珅, 陸薏如, 蔡咏學
 
-## 正式網站
+[Run the campus demo](#run-the-demo) · [Watch the 45-second showcase](demo-video2/parking_demo.mp4) · [Explore the Blender benchmark](#blender-benchmark)
 
-下載專案後，用 Chrome 或 Edge 開啟 [中大停車導引｜index.html](ncu-parking-guidance/index.html)。可以按最短行車路徑、距離入口或距離指定建築推薦車位，也可以在地圖上選格。網站使用 1778 × 1125 的實拍 RGB 俯視圖，以及 39 格的離線辨識快照，其中 11 格空位、28 格占用。[操作與車位資料說明](ncu-parking-guidance/README.md)
+![Campus demo showing an A* route to bay S02 in yellow and vacant spaces in green](demo-video2/assets/site-last.jpg)
+
+*The campus demo uses an offline snapshot of 39 spaces, with 11 vacant and 28 occupied.*
+
+## Run the demo
 
 ```bash
 git clone https://github.com/YuShen-H/vision-based-parking-guidance.git
 cd vision-based-parking-guidance
 ```
 
-## 展示與實驗
+Open [ncu-parking-guidance/index.html](ncu-parking-guidance/index.html) in Chrome or Edge. Select a vacant bay on the map, or ask the demo to recommend one by shortest driving route, proximity to the lot entrance, or proximity to a selected building. You can also import a new [occupancy snapshot](ncu-parking-guidance/assets/ncu-bev-predictions.json). [Campus demo guide](ncu-parking-guidance/README.md)
 
-| 成果 | 內容 |
+## From camera views to parking routes
+
+1. **Align and fuse the camera views.** Calibrate the fixed cameras, project their images onto a shared ground plane, and blend overlap regions. The fusion aims to preserve bay lines, pavement markings, road geometry, and the appearance of vehicle roofs. [RGB BEV fusion](experiments/parking-bev/README.md)
+2. **Locate and classify parking spaces.** MultiTask U-Net predicts bay corners, and ConvNeXt-Tiny classifies occupancy. Detections are matched to mapped bays. Unmatched or conflicting results are marked unknown. [Parking-space detection and occupancy](experiments/occupancy-detection/README.md)
+3. **Recommend a bay and plan a route.** The campus demo filters for reachable vacant spaces and uses A* to trace a route from the lot entrance through the directed lane graph to the selected bay. [Campus map and routing](ncu-parking-guidance/README.md)
+
+| Fused RGB bird’s-eye view | Occupancy overlay |
 | --- | --- |
-| [競賽展示影片](demo-video2/README.md) | 45 秒成片、同版預覽與可重渲染的剪輯專案。 |
-| [Blender 50 場景展示](scene04-navigation/all-50/dist/index.html) | 離線切換不同占用等級的場景，比較傳統 A* 和 Neural A* 的路線。 |
-| [多相機 RGB 俯視融合](experiments/parking-bev/README.md) | 影像校正、拼接、接縫處理與 Scene 1–5 展示，檢視車格線、道路標線及車頂外觀。 |
-| [停車格定位與占用辨識](experiments/occupancy-detection/README.md) | MultiTask U-Net、ConvNeXt-Tiny、推論 JSON 格式與隊友的實拍／Blender 版本。 |
-| [Blender 場景與相機匯出](blender_simulation/README.md) | 場景產生程式、車道圖、相機資訊及 Lot 4 小型範例。 |
-| [Neural A* 網格實驗](experiments/neural-astar/README.md) | 合成網格訓練與路徑比較程式。 |
+| ![Fused camera views showing the parking layout, painted arrows, and vehicle roofs](ncu-parking-guidance/assets/bev.png) | ![The same view with vacant bays outlined in green and occupied bays outlined in red](ncu-parking-guidance/assets/ncu-bev-detections.png) |
 
-## Blender 路徑比較
+*Both views use the same 1778 × 1125 image coordinates.*
 
-50 個場景共有 2,135 次空位候選，兩個規劃器都產生符合車道方向的路線。A* 全數為最短路線，Neural A* 平均少擴展 21.61% 的節點，路線平均長 12.47%。候選中有 28 次經 Blender 真值核對實際有車。詳細數字、評估口徑與逐筆資料見[路徑規劃成果](scene04-navigation/all-50/README.md)。
+## Blender benchmark
 
-## 重現方式
+We compared A* and Neural A* on **50 Blender scenes** spanning five occupancy levels. Both planners used the same directed lane graph and evaluated 2,135 candidate destinations marked vacant across the scenes.
 
-- **Lot 4 整合**：使用 `samples/lot4/` 的四相機範例，搭配同一組影像的辨識 JSON，或提供模型權重執行推論。[執行指令](parking_guidance/README.md)
-- **50 場景評估**：使用已保存的融合圖、辨識結果、Blender 標註與小型 Neural A* checkpoint。[重建步驟](scene04-navigation/README.md)
-- **訓練資料與權重**：各實驗 README 記錄輸入格式及來源。訓練輸出請存入 `outputs/` 或各實驗的 `runs/`。
+| Planner | Valid routes | Shortest routes | Mean route length (scene units) | Mean nodes expanded |
+| --- | ---: | ---: | ---: | ---: |
+| A* | 2,135 / 2,135 | 2,135 (100%) | 14.29 | 31.10 |
+| Neural A* | 2,135 / 2,135 | 1,769 (82.86%) | 16.07 | 24.38 |
 
-## 合作方式
+Neural A* expanded **21.61% fewer nodes** and produced routes that were **12.47% longer** on average. Blender ground truth showed that 28 of the 2,135 candidates were actually occupied (1.31%). [Benchmark methods and data](scene04-navigation/all-50/README.md)
 
-從最新的 main 建立功能分支，完成後以 Pull Request 說明變更、資料來源與測試方法。合併後請更新本機 main，再開始下一項工作。
+![Two routes to bay R04_S01 on the same simulated lot. A* follows the yellow route and Neural A* follows the cyan route.](scene04-navigation/all-50/figures/route-example.png)
+
+*In this example, A* travels 16.57 scene units and Neural A* travels 26.97 scene units to the same vacant bay.*
+
+## Reproduce the results
+
+| What to run | Where to start |
+| --- | --- |
+| Compare planners in the browser | Open the [50-scene offline demo](scene04-navigation/all-50/dist/index.html). |
+| Regenerate the benchmark | Follow the [navigation workflow](scene04-navigation/README.md) using the bundled BEVs, detections, Blender ground truth, and Neural A* checkpoint. |
+| Run the four-camera Lot 4 example | Use the [Lot 4 integration guide](parking_guidance/README.md) with the [sample frames](samples/lot4/) and either matching detection JSON or model weights. |
+| Generate a simulated parking lot | Use the [Blender scene and camera export guide](blender_simulation/README.md). |
+| Train or evaluate the grid planner | See the [Neural A* grid experiments](experiments/neural-astar/README.md). |
+| Re-render the showcase | See the [video project and source assets](demo-video2/README.md). |
+
+Each experiment guide lists its data and model sources. Store generated training results in `outputs/` or the experiment’s `runs/` directory.
+
+## Contributing
+
+Start from the latest `main` and open a pull request with a summary of the changes, data sources, and test results.
