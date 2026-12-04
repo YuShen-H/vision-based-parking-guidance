@@ -1,0 +1,3 @@
+# Preserve input and evidence bytes recorded in the navigation SHA-256 summaries.
+scene04-navigation/**/*.json -text
+scene04-navigation/**/*.csv -text

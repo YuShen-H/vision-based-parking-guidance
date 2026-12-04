@@ -1,0 +1,39 @@
+
+.recommendation-fields { margin: 17px 0 12px; }
+.recommendation-fields .field { margin-top: 12px; }
+.recommendation-help { margin: 8px 0 0; color: var(--muted); font-size: .8125rem; line-height: 1.45; }
+.building-marker {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    position: absolute;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    color: #4e3976;
+    white-space: nowrap;
+}
+.building-marker::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #7654af;
+    box-shadow: 0 0 0 1px #7654af;
+}
+.building-marker-label {
+    border-radius: 5px;
+    padding: 3px 5px;
+    background: #f3edff;
+    border: 1px solid #dbcef0;
+    font-size: .75rem;
+    font-weight: 700;
+}
+.building-marker[data-active="true"] { z-index: 1; }
+.building-marker[data-active="true"] .building-marker-label {
+    border-color: #7654af;
+    box-shadow: 0 0 0 1px #7654af;
+}
+.building-marker[data-side="east"] { flex-direction: row-reverse; transform: translate(calc(-100% + 5px), -50%); }
+.building-marker[data-side="west"] { transform: translate(-5px, -50%); }
+.building-marker[data-side="north"] { transform: translate(-5px, -30%); }

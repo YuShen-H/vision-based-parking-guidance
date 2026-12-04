@@ -1,0 +1,814 @@
+{
+  "image_count": 15,
+  "localizer": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\v1_bev_redetect\\best_bev_unet.pt",
+  "occupancy_classifier": "C:\\Users\\admin\\Documents\\ChatGPT\\魯爐叔叔\\runs\\blender_convnext_occupancy\\best_model.pt",
+  "axis_aligned": true,
+  "bev_alignment_reference": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L1\\scene_008\\Parking_Cam_Top.png",
+  "center_threshold": 0.15,
+  "match_iou_threshold": 0.5,
+  "ground_truth_sources": {
+    "scene1": {
+      "labels": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L3\\scene_001\\parking_slot_world_rois.csv",
+      "occupied": 42,
+      "empty": 42,
+      "source_split_unet": "train",
+      "source_split_convnext": "train",
+      "source_match_evidence": {
+        "central_bays_checked": 56,
+        "occupancy_pattern_mismatches": 0,
+        "next_candidate_mismatches": 18,
+        "red_blue_car_colors_matched": 27,
+        "red_blue_bays_in_bevs": 30
+      }
+    },
+    "scene2": {
+      "labels": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L3\\scene_002\\parking_slot_world_rois.csv",
+      "occupied": 44,
+      "empty": 40,
+      "source_split_unet": "train",
+      "source_split_convnext": "train",
+      "source_match_evidence": {
+        "central_bays_checked": 56,
+        "occupancy_pattern_mismatches": 0,
+        "next_candidate_mismatches": 20,
+        "red_blue_car_colors_matched": 26,
+        "red_blue_bays_in_bevs": 31
+      }
+    },
+    "scene3": {
+      "labels": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L3\\scene_003\\parking_slot_world_rois.csv",
+      "occupied": 34,
+      "empty": 50,
+      "source_split_unet": "train",
+      "source_split_convnext": "train",
+      "source_match_evidence": {
+        "central_bays_checked": 56,
+        "occupancy_pattern_mismatches": 0,
+        "next_candidate_mismatches": 19,
+        "red_blue_car_colors_matched": 19,
+        "red_blue_bays_in_bevs": 21
+      }
+    },
+    "scene4": {
+      "labels": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L3\\scene_004\\parking_slot_world_rois.csv",
+      "occupied": 46,
+      "empty": 38,
+      "source_split_unet": "train",
+      "source_split_convnext": "train",
+      "source_match_evidence": {
+        "central_bays_checked": 56,
+        "occupancy_pattern_mismatches": 0,
+        "next_candidate_mismatches": 22,
+        "red_blue_car_colors_matched": 25,
+        "red_blue_bays_in_bevs": 29
+      }
+    },
+    "scene5": {
+      "labels": "C:\\abc\\ncu\\CV\\Project\\blender_parking\\blender_parking_lot_v1\\output\\augmentation\\L3\\scene_005\\parking_slot_world_rois.csv",
+      "occupied": 47,
+      "empty": 37,
+      "source_split_unet": "train",
+      "source_split_convnext": "train",
+      "source_match_evidence": {
+        "central_bays_checked": 56,
+        "occupancy_pattern_mismatches": 0,
+        "next_candidate_mismatches": 18,
+        "red_blue_car_colors_matched": 31,
+        "red_blue_bays_in_bevs": 33
+      }
+    }
+  },
+  "white_car": {
+    "slot_id": "R02_S14",
+    "occupancy": "occupied",
+    "center_score": 0.914290726184845
+  },
+  "results": {
+    "00-homography": {
+      "summary": {
+        "reference_slots": 420,
+        "detections": 421,
+        "matched": 420,
+        "missed": 0,
+        "unmatched_boxes": 1,
+        "predicted_occupied": 218,
+        "predicted_empty": 203,
+        "correct_occupancy": 415,
+        "false_vacant": 0,
+        "false_occupied": 5,
+        "occupancy_accuracy_on_matched": 0.9880952380952381,
+        "correct_position_and_occupancy_rate": 0.9880952380952381
+      },
+      "images": [
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\00-homography\\scene1.png",
+          "sha256": "35353834ec4d1c8ec9e7ea4e7e8f313b7039a408a662532c3224289775626aca",
+          "scene": "scene1",
+          "overlay": "00-homography/scene1.png",
+          "reference_slots": 84,
+          "detections": 84,
+          "matched": 84,
+          "missed": 0,
+          "unmatched_boxes": 0,
+          "predicted_occupied": 44,
+          "predicted_empty": 40,
+          "correct_occupancy": 82,
+          "false_vacant": 0,
+          "false_occupied": 2,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [],
+          "occupation_accuracy_on_matched": 0.9761904761904762,
+          "occupancy_errors": [
+            {
+              "slot_id": "R06_S12",
+              "expected": "empty",
+              "predicted": "occupied",
+              "iou": 0.8254029750823975
+            },
+            {
+              "slot_id": "R01_S05",
+              "expected": "empty",
+              "predicted": "occupied",
+              "iou": 0.7793114185333252
+            }
+          ]
+        },
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\00-homography\\scene2.png",
+          "sha256": "f3cf0c8242efe7224403fec0bbff79d0862a7d88756885549cc09765f189391a",
+          "scene": "scene2",
+          "overlay": "00-homography/scene2.png",
+          "reference_slots": 84,
+          "detections": 84,
+          "matched": 84,
+          "missed": 0,
+          "unmatched_boxes": 0,
+          "predicted_occupied": 45,
+          "predicted_empty": 39,
+          "correct_occupancy": 83,
+          "false_vacant": 0,
+          "false_occupied": 1,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [],
+          "occupation_accuracy_on_matched": 0.9880952380952381,
+          "occupancy_errors": [
+            {
+              "slot_id": "R01_S10",
+              "expected": "empty",
+              "predicted": "occupied",
+              "iou": 0.8536543250083923
+            }
+          ]
+        },
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\00-homography\\scene3.png",
+          "sha256": "9cce0f4b07385bdf2dfa2f307e455f22bb250be9907b33edd0b47ecbbc009497",
+          "scene": "scene3",
+          "overlay": "00-homography/scene3.png",
+          "reference_slots": 84,
+          "detections": 84,
+          "matched": 84,
+          "missed": 0,
+          "unmatched_boxes": 0,
+          "predicted_occupied": 36,
+          "predicted_empty": 48,
+          "correct_occupancy": 82,
+          "false_vacant": 0,
+          "false_occupied": 2,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [],
+          "occupation_accuracy_on_matched": 0.9761904761904762,
+          "occupancy_errors": [
+            {
+              "slot_id": "R05_S02",
+              "expected": "empty",
+              "predicted": "occupied",
+              "iou": 0.839262068271637
+            },
+            {
+              "slot_id": "R01_S05",
+              "expected": "empty",
+              "predicted": "occupied",
+              "iou": 0.7776956558227539
+            }
+          ]
+        },
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\00-homography\\scene4.png",
+          "sha256": "5a59fbf393227c3641afc543dadbf9a4fde5e167685802fa215bfe72bb6efd49",
+          "scene": "scene4",
+          "overlay": "00-homography/scene4.png",
+          "reference_slots": 84,
+          "detections": 84,
+          "matched": 84,
+          "missed": 0,
+          "unmatched_boxes": 0,
+          "predicted_occupied": 46,
+          "predicted_empty": 38,
+          "correct_occupancy": 84,
+          "false_vacant": 0,
+          "false_occupied": 0,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [],
+          "occupation_accuracy_on_matched": 1.0,
+          "occupancy_errors": []
+        },
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\00-homography\\scene5.png",
+          "sha256": "f7b549e6bb9aa8d824580670f9a8fa74aaedf1719cf6ab032755c8a848dd8158",
+          "scene": "scene5",
+          "overlay": "00-homography/scene5.png",
+          "reference_slots": 84,
+          "detections": 85,
+          "matched": 84,
+          "missed": 0,
+          "unmatched_boxes": 1,
+          "predicted_occupied": 47,
+          "predicted_empty": 38,
+          "correct_occupancy": 84,
+          "false_vacant": 0,
+          "false_occupied": 0,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [],
+          "occupation_accuracy_on_matched": 1.0,
+          "occupancy_errors": []
+        }
+      ]
+    },
+    "01-multiplane-sena-verified-ground": {
+      "summary": {
+        "reference_slots": 420,
+        "detections": 419,
+        "matched": 419,
+        "missed": 1,
+        "unmatched_boxes": 0,
+        "predicted_occupied": 179,
+        "predicted_empty": 240,
+        "correct_occupancy": 382,
+        "false_vacant": 35,
+        "false_occupied": 2,
+        "occupancy_accuracy_on_matched": 0.9116945107398569,
+        "correct_position_and_occupancy_rate": 0.9095238095238095
+      },
+      "images": [
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\01-multiplane-sena-verified-ground\\scene1.png",
+          "sha256": "7d5057ad0052fd4deaacc5d23e85fab412720fce8ab1869694af9ca13e05d559",
+          "scene": "scene1",
+          "overlay": "01-multiplane-sena-verified-ground/scene1.png",
+          "reference_slots": 84,
+          "detections": 84,
+          "matched": 84,
+          "missed": 0,
+          "unmatched_boxes": 0,
+          "predicted_occupied": 34,
+          "predicted_empty": 50,
+          "correct_occupancy": 76,
+          "false_vacant": 8,
+          "false_occupied": 0,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [],
+          "occupation_accuracy_on_matched": 0.9047619047619048,
+          "occupancy_errors": [
+            {
+              "slot_id": "R06_S11",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8219510912895203
+            },
+            {
+              "slot_id": "R06_S14",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8038030862808228
+            },
+            {
+              "slot_id": "R02_S02",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.9060883522033691
+            },
+            {
+              "slot_id": "R06_S13",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7263170480728149
+            },
+            {
+              "slot_id": "R04_S01",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8508889675140381
+            },
+            {
+              "slot_id": "R06_S01",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.796805739402771
+            },
+            {
+              "slot_id": "R01_S01",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8262613415718079
+            },
+            {
+              "slot_id": "R06_S09",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8289340734481812
+            }
+          ]
+        },
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\01-multiplane-sena-verified-ground\\scene2.png",
+          "sha256": "2246e93df48d7d1dc4698b3482ab3f950dda187415b03a92834b9b6d17850cd6",
+          "scene": "scene2",
+          "overlay": "01-multiplane-sena-verified-ground/scene2.png",
+          "reference_slots": 84,
+          "detections": 83,
+          "matched": 83,
+          "missed": 1,
+          "unmatched_boxes": 0,
+          "predicted_occupied": 37,
+          "predicted_empty": 46,
+          "correct_occupancy": 75,
+          "false_vacant": 7,
+          "false_occupied": 1,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [
+            "R05_S04"
+          ],
+          "occupation_accuracy_on_matched": 0.9036144578313253,
+          "occupancy_errors": [
+            {
+              "slot_id": "R01_S02",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8272830247879028
+            },
+            {
+              "slot_id": "R06_S14",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7750847339630127
+            },
+            {
+              "slot_id": "R06_S13",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7510575652122498
+            },
+            {
+              "slot_id": "R06_S06",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7685586810112
+            },
+            {
+              "slot_id": "R03_S02",
+              "expected": "empty",
+              "predicted": "occupied",
+              "iou": 0.8870443105697632
+            },
+            {
+              "slot_id": "R02_S10",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8748033046722412
+            },
+            {
+              "slot_id": "R04_S01",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.806667685508728
+            },
+            {
+              "slot_id": "R02_S02",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7084262371063232
+            }
+          ]
+        },
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\01-multiplane-sena-verified-ground\\scene3.png",
+          "sha256": "177ce070b4c4606b5b0ba84c9374aa074c6c8c5a43d009fe309d65b31f85d7c5",
+          "scene": "scene3",
+          "overlay": "01-multiplane-sena-verified-ground/scene3.png",
+          "reference_slots": 84,
+          "detections": 84,
+          "matched": 84,
+          "missed": 0,
+          "unmatched_boxes": 0,
+          "predicted_occupied": 27,
+          "predicted_empty": 57,
+          "correct_occupancy": 77,
+          "false_vacant": 7,
+          "false_occupied": 0,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [],
+          "occupation_accuracy_on_matched": 0.9166666666666666,
+          "occupancy_errors": [
+            {
+              "slot_id": "R01_S07",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8589372634887695
+            },
+            {
+              "slot_id": "R06_S11",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7903012037277222
+            },
+            {
+              "slot_id": "R02_S02",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8970810174942017
+            },
+            {
+              "slot_id": "R01_S01",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8313138484954834
+            },
+            {
+              "slot_id": "R06_S05",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7837658524513245
+            },
+            {
+              "slot_id": "R06_S10",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.72353196144104
+            },
+            {
+              "slot_id": "R02_S13",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7735031247138977
+            }
+          ]
+        },
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\01-multiplane-sena-verified-ground\\scene4.png",
+          "sha256": "53eb3f8453bdc03f7122c399bef93210d8da9148e5930c16a4d2926a1febc71a",
+          "scene": "scene4",
+          "overlay": "01-multiplane-sena-verified-ground/scene4.png",
+          "reference_slots": 84,
+          "detections": 84,
+          "matched": 84,
+          "missed": 0,
+          "unmatched_boxes": 0,
+          "predicted_occupied": 38,
+          "predicted_empty": 46,
+          "correct_occupancy": 76,
+          "false_vacant": 8,
+          "false_occupied": 0,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [],
+          "occupation_accuracy_on_matched": 0.9047619047619048,
+          "occupancy_errors": [
+            {
+              "slot_id": "R01_S03",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.745568037033081
+            },
+            {
+              "slot_id": "R04_S14",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7447056174278259
+            },
+            {
+              "slot_id": "R06_S01",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.753300130367279
+            },
+            {
+              "slot_id": "R06_S14",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7737841010093689
+            },
+            {
+              "slot_id": "R06_S06",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7752049565315247
+            },
+            {
+              "slot_id": "R06_S09",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.9103453159332275
+            },
+            {
+              "slot_id": "R06_S13",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.9346721172332764
+            },
+            {
+              "slot_id": "R06_S03",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8683643937110901
+            }
+          ]
+        },
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\01-multiplane-sena-verified-ground\\scene5.png",
+          "sha256": "a293b6eeab939339551b8c6e0ac3a91866b68fcec62275e84bb99beb28556ca3",
+          "scene": "scene5",
+          "overlay": "01-multiplane-sena-verified-ground/scene5.png",
+          "reference_slots": 84,
+          "detections": 84,
+          "matched": 84,
+          "missed": 0,
+          "unmatched_boxes": 0,
+          "predicted_occupied": 43,
+          "predicted_empty": 41,
+          "correct_occupancy": 78,
+          "false_vacant": 5,
+          "false_occupied": 1,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [],
+          "occupation_accuracy_on_matched": 0.9285714285714286,
+          "occupancy_errors": [
+            {
+              "slot_id": "R01_S03",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7637762427330017
+            },
+            {
+              "slot_id": "R02_S10",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8162248134613037
+            },
+            {
+              "slot_id": "R06_S01",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7480954527854919
+            },
+            {
+              "slot_id": "R03_S10",
+              "expected": "empty",
+              "predicted": "occupied",
+              "iou": 0.8124774694442749
+            },
+            {
+              "slot_id": "R06_S05",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7355321645736694
+            },
+            {
+              "slot_id": "R06_S06",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7107629179954529
+            }
+          ]
+        }
+      ]
+    },
+    "04-homography-sena-corner-repair": {
+      "summary": {
+        "reference_slots": 420,
+        "detections": 420,
+        "matched": 420,
+        "missed": 0,
+        "unmatched_boxes": 0,
+        "predicted_occupied": 198,
+        "predicted_empty": 222,
+        "correct_occupancy": 405,
+        "false_vacant": 15,
+        "false_occupied": 0,
+        "occupancy_accuracy_on_matched": 0.9642857142857143,
+        "correct_position_and_occupancy_rate": 0.9642857142857143
+      },
+      "images": [
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\04-homography-sena-corner-repair\\scene1.png",
+          "sha256": "101f57c2824374c5b318b6b8b907b53930160b6fec009e5eb8fd120f419b2c85",
+          "scene": "scene1",
+          "overlay": "04-homography-sena-corner-repair/scene1.png",
+          "reference_slots": 84,
+          "detections": 84,
+          "matched": 84,
+          "missed": 0,
+          "unmatched_boxes": 0,
+          "predicted_occupied": 39,
+          "predicted_empty": 45,
+          "correct_occupancy": 81,
+          "false_vacant": 3,
+          "false_occupied": 0,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [],
+          "occupation_accuracy_on_matched": 0.9642857142857143,
+          "occupancy_errors": [
+            {
+              "slot_id": "R03_S14",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8663679361343384
+            },
+            {
+              "slot_id": "R06_S03",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8191174864768982
+            },
+            {
+              "slot_id": "R05_S01",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7579026818275452
+            }
+          ]
+        },
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\04-homography-sena-corner-repair\\scene2.png",
+          "sha256": "217374377e99f51e3dedb3068793781f252c90a9fe1f90b6e346a67278760e93",
+          "scene": "scene2",
+          "overlay": "04-homography-sena-corner-repair/scene2.png",
+          "reference_slots": 84,
+          "detections": 84,
+          "matched": 84,
+          "missed": 0,
+          "unmatched_boxes": 0,
+          "predicted_occupied": 42,
+          "predicted_empty": 42,
+          "correct_occupancy": 82,
+          "false_vacant": 2,
+          "false_occupied": 0,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [],
+          "occupation_accuracy_on_matched": 0.9761904761904762,
+          "occupancy_errors": [
+            {
+              "slot_id": "R06_S14",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8314669728279114
+            },
+            {
+              "slot_id": "R05_S14",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8068898916244507
+            }
+          ]
+        },
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\04-homography-sena-corner-repair\\scene3.png",
+          "sha256": "5dc04c8b266bb96744f21c4d89b9c4fe8582bd19f99e1a751b82b5a9e745ceac",
+          "scene": "scene3",
+          "overlay": "04-homography-sena-corner-repair/scene3.png",
+          "reference_slots": 84,
+          "detections": 84,
+          "matched": 84,
+          "missed": 0,
+          "unmatched_boxes": 0,
+          "predicted_occupied": 31,
+          "predicted_empty": 53,
+          "correct_occupancy": 81,
+          "false_vacant": 3,
+          "false_occupied": 0,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [],
+          "occupation_accuracy_on_matched": 0.9642857142857143,
+          "occupancy_errors": [
+            {
+              "slot_id": "R03_S14",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8678810596466064
+            },
+            {
+              "slot_id": "R05_S03",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7075374126434326
+            },
+            {
+              "slot_id": "R01_S13",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7601203918457031
+            }
+          ]
+        },
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\04-homography-sena-corner-repair\\scene4.png",
+          "sha256": "cd1cbe6d1683e2da2ef1a1da432851cfd73f2bd37c2ededcc1c1b73fb8642ca1",
+          "scene": "scene4",
+          "overlay": "04-homography-sena-corner-repair/scene4.png",
+          "reference_slots": 84,
+          "detections": 84,
+          "matched": 84,
+          "missed": 0,
+          "unmatched_boxes": 0,
+          "predicted_occupied": 42,
+          "predicted_empty": 42,
+          "correct_occupancy": 80,
+          "false_vacant": 4,
+          "false_occupied": 0,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [],
+          "occupation_accuracy_on_matched": 0.9523809523809523,
+          "occupancy_errors": [
+            {
+              "slot_id": "R06_S14",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.9203205704689026
+            },
+            {
+              "slot_id": "R06_S03",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.8054242134094238
+            },
+            {
+              "slot_id": "R05_S04",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.6884298324584961
+            },
+            {
+              "slot_id": "R05_S01",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7621824741363525
+            }
+          ]
+        },
+        {
+          "image": "C:\\abc\\ncu\\CV\\Project\\parking-repo\\experiments\\parking-bev\\results\\scene1-5\\04-homography-sena-corner-repair\\scene5.png",
+          "sha256": "c88426e5961053a4e949f2e235f028ab7c96f72e7d4228433b27f5979a2f5ca4",
+          "scene": "scene5",
+          "overlay": "04-homography-sena-corner-repair/scene5.png",
+          "reference_slots": 84,
+          "detections": 84,
+          "matched": 84,
+          "missed": 0,
+          "unmatched_boxes": 0,
+          "predicted_occupied": 44,
+          "predicted_empty": 40,
+          "correct_occupancy": 81,
+          "false_vacant": 3,
+          "false_occupied": 0,
+          "unchanged_predictions_vs_previous_run": true,
+          "pixel_identical_previous_overlay": true,
+          "missed_slot_ids": [],
+          "occupation_accuracy_on_matched": 0.9642857142857143,
+          "occupancy_errors": [
+            {
+              "slot_id": "R05_S14",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7738585472106934
+            },
+            {
+              "slot_id": "R05_S04",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7094313502311707
+            },
+            {
+              "slot_id": "R03_S01",
+              "expected": "occupied",
+              "predicted": "empty",
+              "iou": 0.7043209075927734
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

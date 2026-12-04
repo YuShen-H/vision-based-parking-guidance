@@ -1,0 +1,134 @@
+{
+  "variant": "04-homography-sena-corner-repair",
+  "start_node": "ENTRY",
+  "input_sha256": "d31c3b5cc5ce17d110f422a2387e0c8a1d70109b31762c8f973cdc95ab290075",
+  "checkpoint": {
+    "file": "neural-astar-model.pt",
+    "sha256": "92a24b3ee22073dd4b29768a5eac93993401361696ac7c59e8eb3ca1697af482",
+    "training_arguments": {
+      "train_count": 100,
+      "val_count": 20,
+      "size": 16,
+      "epochs": 1,
+      "batch_size": 4,
+      "seed": 42,
+      "device": "auto"
+    },
+    "device_used": "cpu"
+  },
+  "distance_unit": "scene world units",
+  "scene_slot_cases": {
+    "astar": {
+      "total": 222,
+      "legal_routes": 222,
+      "shortest_routes": 222,
+      "mean_distance": 14.288018,
+      "mean_expanded_nodes": 30.869369
+    },
+    "neural_astar": {
+      "total": 222,
+      "legal_routes": 222,
+      "shortest_routes": 188,
+      "mean_distance": 15.880811,
+      "mean_expanded_nodes": 24.157658
+    }
+  },
+  "unique_destinations": {
+    "astar": {
+      "total": 82,
+      "legal_routes": 82,
+      "shortest_routes": 82,
+      "mean_distance": 14.210244,
+      "mean_expanded_nodes": 30.853659
+    },
+    "neural_astar": {
+      "total": 82,
+      "legal_routes": 82,
+      "shortest_routes": 69,
+      "mean_distance": 15.859024,
+      "mean_expanded_nodes": 24
+    }
+  },
+  "by_scene": {
+    "scene1": {
+      "astar": {
+        "total": 45,
+        "legal_routes": 45,
+        "shortest_routes": 45,
+        "mean_distance": 14.972222,
+        "mean_expanded_nodes": 32.711111
+      },
+      "neural_astar": {
+        "total": 45,
+        "legal_routes": 45,
+        "shortest_routes": 39,
+        "mean_distance": 16.358889,
+        "mean_expanded_nodes": 24.8
+      }
+    },
+    "scene2": {
+      "astar": {
+        "total": 42,
+        "legal_routes": 42,
+        "shortest_routes": 42,
+        "mean_distance": 13.731905,
+        "mean_expanded_nodes": 29.47619
+      },
+      "neural_astar": {
+        "total": 42,
+        "legal_routes": 42,
+        "shortest_routes": 34,
+        "mean_distance": 15.712857,
+        "mean_expanded_nodes": 24.690476
+      }
+    },
+    "scene3": {
+      "astar": {
+        "total": 53,
+        "legal_routes": 53,
+        "shortest_routes": 53,
+        "mean_distance": 14.12283,
+        "mean_expanded_nodes": 30.54717
+      },
+      "neural_astar": {
+        "total": 53,
+        "legal_routes": 53,
+        "shortest_routes": 43,
+        "mean_distance": 16.085094,
+        "mean_expanded_nodes": 24.396226
+      }
+    },
+    "scene4": {
+      "astar": {
+        "total": 42,
+        "legal_routes": 42,
+        "shortest_routes": 42,
+        "mean_distance": 14.653333,
+        "mean_expanded_nodes": 31.761905
+      },
+      "neural_astar": {
+        "total": 42,
+        "legal_routes": 42,
+        "shortest_routes": 36,
+        "mean_distance": 16.139048,
+        "mean_expanded_nodes": 25.095238
+      }
+    },
+    "scene5": {
+      "astar": {
+        "total": 40,
+        "legal_routes": 40,
+        "shortest_routes": 40,
+        "mean_distance": 13.9375,
+        "mean_expanded_nodes": 29.75
+      },
+      "neural_astar": {
+        "total": 40,
+        "legal_routes": 40,
+        "shortest_routes": 36,
+        "mean_distance": 14.9775,
+        "mean_expanded_nodes": 21.575
+      }
+    }
+  }
+}

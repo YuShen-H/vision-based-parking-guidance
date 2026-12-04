@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="在已完成辨識的 04 俯視影像上選擇車格，從停車場入口規劃最短路線。">
+    <title>停車導引系統</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="navigation-data.js" defer></script>
+    <script src="routing.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand"><span class="brand-mark" aria-hidden="true">P</span>視覺式停車導引</div>
+            <span class="demo-status">離線操作展示</span>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <div class="page-heading">
+            <h1>停車導引系統</h1>
+            <p id="page-description">點選辨識出的空位，查看從停車場入口出發的 A* 最短路線。</p>
+        </div>
+
+        <div class="workspace-grid">
+            <section class="map-section" aria-labelledby="map-heading">
+                <div class="map-toolbar">
+                    <div class="map-title">
+                        <h2 id="map-heading">停車場俯視圖</h2>
+                        <span id="map-scene" class="map-scene"></span>
+                    </div>
+                    <div class="map-legend" aria-label="地圖圖例">
+                        <span><i class="swatch empty" aria-hidden="true"></i>空位</span>
+                        <span><i class="swatch occupied" aria-hidden="true"></i>已占用</span>
+                        <span><i class="swatch unknown" aria-hidden="true"></i>未知</span>
+                        <span><i class="swatch route" aria-hidden="true"></i>路線</span>
+                    </div>
+                </div>
+                <div class="map-stage">
+                    <div id="map" class="map">
+                        <img id="map-image" alt="" draggable="false">
+                        <div id="slot-overlay" class="slot-overlay"></div>
+                        <canvas id="route-overlay" class="route-overlay" aria-hidden="true"></canvas>
+                        <span id="entry-marker" class="entry-marker">入口</span>
+                        <span id="destination-marker" class="destination-marker" aria-hidden="true" hidden></span>
+                    </div>
+                    <p id="map-error" class="map-error" hidden>地圖載入失敗。請保留 maps 資料夾並重新整理。</p>
+                </div>
+                <div class="map-footer"><span>04 角落修補版</span><span>8 相機俯視融合</span></div>
+            </section>
+
+            <section class="control-section" aria-labelledby="controls-heading">
+                <h2 id="controls-heading">選擇停車格</h2>
+                <dl id="availability" class="availability" aria-label="場景車格統計">
+                    <div><dt>空位</dt><dd id="empty-count">–</dd></div>
+                    <div><dt>已占用</dt><dd id="occupied-count">–</dd></div>
+                    <div><dt>未知</dt><dd id="unknown-count">–</dd></div>
+                </dl>
+
+                <div class="field">
+                    <label for="scene-select">場景</label>
+                    <select id="scene-select"></select>
+                </div>
+                <div class="field">
+                    <label for="slot-select">目的車格</label>
+                    <select id="slot-select"></select>
+                </div>
+                <div id="method-field" class="field" hidden>
+                    <label for="method-select">路徑規劃方法</label>
+                    <select id="method-select">
+                        <option value="astar">A*（即時計算）</option>
+                        <option value="neural_astar">Neural A*（離線結果）</option>
+                    </select>
+                </div>
+
+                <div class="route-card" aria-live="polite" aria-atomic="true">
+                    <div class="route-card-header">
+                        <strong id="route-method">A* 路線</strong>
+                        <span id="route-status" class="route-status">待選位</span>
+                    </div>
+                    <div id="route-start" class="route-start" hidden>停車場入口</div>
+                    <p id="route-title" class="route-title">選擇一個空位</p>
+                    <p id="route-detail" class="route-detail">起點固定在停車場入口。</p>
+                    <dl id="route-distance" class="route-distance" hidden>
+                        <dt>行駛距離</dt>
+                        <dd><strong id="distance-value"></strong><span>場景單位</span></dd>
+                    </dl>
+                </div>
+                <button type="button" id="clear-route" class="clear-route" disabled>清除選擇</button>
+                <p class="data-note">車位狀態來自既有影像的辨識結果。</p>
+                <noscript>請啟用 JavaScript 以操作導航。</noscript>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

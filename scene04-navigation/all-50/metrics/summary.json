@@ -1,0 +1,854 @@
+{
+  "variant": "04-homography-sena-corner-repair",
+  "start_node": "ENTRY",
+  "input_sha256": "b1ac64184ece3c8d30799a76eb525ecdc3b5e11ec9e3ef352da252ccfebeb98e",
+  "checkpoint": {
+    "file": "neural-astar-model.pt",
+    "sha256": "92a24b3ee22073dd4b29768a5eac93993401361696ac7c59e8eb3ca1697af482",
+    "training_arguments": {
+      "train_count": 100,
+      "val_count": 20,
+      "size": 16,
+      "epochs": 1,
+      "batch_size": 4,
+      "seed": 42,
+      "device": "auto"
+    },
+    "device_used": "cpu"
+  },
+  "distance_unit": "scene world units",
+  "scene_slot_cases": {
+    "astar": {
+      "total": 2135,
+      "legal_routes": 2135,
+      "shortest_routes": 2135,
+      "mean_distance": 14.291452,
+      "mean_expanded_nodes": 31.104918
+    },
+    "neural_astar": {
+      "total": 2135,
+      "legal_routes": 2135,
+      "shortest_routes": 1769,
+      "mean_distance": 16.074309,
+      "mean_expanded_nodes": 24.382201
+    }
+  },
+  "unique_destinations": {
+    "astar": {
+      "total": 84,
+      "legal_routes": 84,
+      "shortest_routes": 84,
+      "mean_distance": 14.286667,
+      "mean_expanded_nodes": 31.107143
+    },
+    "neural_astar": {
+      "total": 84,
+      "legal_routes": 84,
+      "shortest_routes": 70,
+      "mean_distance": 16.02,
+      "mean_expanded_nodes": 24.297619
+    }
+  },
+  "by_scene": {
+    "L1/scene_001": {
+      "astar": {
+        "total": 84,
+        "legal_routes": 84,
+        "shortest_routes": 84,
+        "mean_distance": 14.286667,
+        "mean_expanded_nodes": 31.107143
+      },
+      "neural_astar": {
+        "total": 84,
+        "legal_routes": 84,
+        "shortest_routes": 70,
+        "mean_distance": 16.02,
+        "mean_expanded_nodes": 24.297619
+      }
+    },
+    "L1/scene_002": {
+      "astar": {
+        "total": 74,
+        "legal_routes": 74,
+        "shortest_routes": 74,
+        "mean_distance": 14.053784,
+        "mean_expanded_nodes": 30.324324
+      },
+      "neural_astar": {
+        "total": 74,
+        "legal_routes": 74,
+        "shortest_routes": 61,
+        "mean_distance": 15.880811,
+        "mean_expanded_nodes": 23.756757
+      }
+    },
+    "L1/scene_003": {
+      "astar": {
+        "total": 77,
+        "legal_routes": 77,
+        "shortest_routes": 77,
+        "mean_distance": 14.18039,
+        "mean_expanded_nodes": 30.662338
+      },
+      "neural_astar": {
+        "total": 77,
+        "legal_routes": 77,
+        "shortest_routes": 66,
+        "mean_distance": 15.666104,
+        "mean_expanded_nodes": 24.012987
+      }
+    },
+    "L1/scene_004": {
+      "astar": {
+        "total": 76,
+        "legal_routes": 76,
+        "shortest_routes": 76,
+        "mean_distance": 14.181842,
+        "mean_expanded_nodes": 30.802632
+      },
+      "neural_astar": {
+        "total": 76,
+        "legal_routes": 76,
+        "shortest_routes": 62,
+        "mean_distance": 16.097632,
+        "mean_expanded_nodes": 24.355263
+      }
+    },
+    "L1/scene_005": {
+      "astar": {
+        "total": 81,
+        "legal_routes": 81,
+        "shortest_routes": 81,
+        "mean_distance": 14.508272,
+        "mean_expanded_nodes": 31.839506
+      },
+      "neural_astar": {
+        "total": 81,
+        "legal_routes": 81,
+        "shortest_routes": 67,
+        "mean_distance": 16.305802,
+        "mean_expanded_nodes": 24.802469
+      }
+    },
+    "L1/scene_006": {
+      "astar": {
+        "total": 68,
+        "legal_routes": 68,
+        "shortest_routes": 68,
+        "mean_distance": 13.872941,
+        "mean_expanded_nodes": 29.588235
+      },
+      "neural_astar": {
+        "total": 68,
+        "legal_routes": 68,
+        "shortest_routes": 57,
+        "mean_distance": 15.555294,
+        "mean_expanded_nodes": 23.029412
+      }
+    },
+    "L1/scene_007": {
+      "astar": {
+        "total": 71,
+        "legal_routes": 71,
+        "shortest_routes": 71,
+        "mean_distance": 14.147465,
+        "mean_expanded_nodes": 30.901408
+      },
+      "neural_astar": {
+        "total": 71,
+        "legal_routes": 71,
+        "shortest_routes": 59,
+        "mean_distance": 15.905211,
+        "mean_expanded_nodes": 24.084507
+      }
+    },
+    "L1/scene_008": {
+      "astar": {
+        "total": 78,
+        "legal_routes": 78,
+        "shortest_routes": 78,
+        "mean_distance": 14.359744,
+        "mean_expanded_nodes": 31.153846
+      },
+      "neural_astar": {
+        "total": 78,
+        "legal_routes": 78,
+        "shortest_routes": 66,
+        "mean_distance": 15.959744,
+        "mean_expanded_nodes": 24.320513
+      }
+    },
+    "L1/scene_009": {
+      "astar": {
+        "total": 82,
+        "legal_routes": 82,
+        "shortest_routes": 82,
+        "mean_distance": 14.134634,
+        "mean_expanded_nodes": 30.658537
+      },
+      "neural_astar": {
+        "total": 82,
+        "legal_routes": 82,
+        "shortest_routes": 68,
+        "mean_distance": 15.910244,
+        "mean_expanded_nodes": 24.243902
+      }
+    },
+    "L1/scene_010": {
+      "astar": {
+        "total": 70,
+        "legal_routes": 70,
+        "shortest_routes": 70,
+        "mean_distance": 14.257143,
+        "mean_expanded_nodes": 31.528571
+      },
+      "neural_astar": {
+        "total": 70,
+        "legal_routes": 70,
+        "shortest_routes": 59,
+        "mean_distance": 15.891429,
+        "mean_expanded_nodes": 24.814286
+      }
+    },
+    "L2/scene_001": {
+      "astar": {
+        "total": 58,
+        "legal_routes": 58,
+        "shortest_routes": 58,
+        "mean_distance": 14.742414,
+        "mean_expanded_nodes": 32.068966
+      },
+      "neural_astar": {
+        "total": 58,
+        "legal_routes": 58,
+        "shortest_routes": 47,
+        "mean_distance": 16.714828,
+        "mean_expanded_nodes": 25.068966
+      }
+    },
+    "L2/scene_002": {
+      "astar": {
+        "total": 66,
+        "legal_routes": 66,
+        "shortest_routes": 66,
+        "mean_distance": 13.727576,
+        "mean_expanded_nodes": 29.272727
+      },
+      "neural_astar": {
+        "total": 66,
+        "legal_routes": 66,
+        "shortest_routes": 54,
+        "mean_distance": 15.618485,
+        "mean_expanded_nodes": 23.742424
+      }
+    },
+    "L2/scene_003": {
+      "astar": {
+        "total": 67,
+        "legal_routes": 67,
+        "shortest_routes": 67,
+        "mean_distance": 14.356567,
+        "mean_expanded_nodes": 31.671642
+      },
+      "neural_astar": {
+        "total": 67,
+        "legal_routes": 67,
+        "shortest_routes": 57,
+        "mean_distance": 15.908806,
+        "mean_expanded_nodes": 24.268657
+      }
+    },
+    "L2/scene_004": {
+      "astar": {
+        "total": 51,
+        "legal_routes": 51,
+        "shortest_routes": 51,
+        "mean_distance": 14.822941,
+        "mean_expanded_nodes": 31.843137
+      },
+      "neural_astar": {
+        "total": 51,
+        "legal_routes": 51,
+        "shortest_routes": 40,
+        "mean_distance": 17.066078,
+        "mean_expanded_nodes": 25.588235
+      }
+    },
+    "L2/scene_005": {
+      "astar": {
+        "total": 63,
+        "legal_routes": 63,
+        "shortest_routes": 63,
+        "mean_distance": 14.347778,
+        "mean_expanded_nodes": 31.52381
+      },
+      "neural_astar": {
+        "total": 63,
+        "legal_routes": 63,
+        "shortest_routes": 51,
+        "mean_distance": 16.32873,
+        "mean_expanded_nodes": 24.761905
+      }
+    },
+    "L2/scene_006": {
+      "astar": {
+        "total": 57,
+        "legal_routes": 57,
+        "shortest_routes": 57,
+        "mean_distance": 14.301579,
+        "mean_expanded_nodes": 31.438596
+      },
+      "neural_astar": {
+        "total": 57,
+        "legal_routes": 57,
+        "shortest_routes": 45,
+        "mean_distance": 16.491053,
+        "mean_expanded_nodes": 25.22807
+      }
+    },
+    "L2/scene_007": {
+      "astar": {
+        "total": 57,
+        "legal_routes": 57,
+        "shortest_routes": 57,
+        "mean_distance": 14.554211,
+        "mean_expanded_nodes": 31.54386
+      },
+      "neural_astar": {
+        "total": 57,
+        "legal_routes": 57,
+        "shortest_routes": 47,
+        "mean_distance": 16.378772,
+        "mean_expanded_nodes": 24.824561
+      }
+    },
+    "L2/scene_008": {
+      "astar": {
+        "total": 54,
+        "legal_routes": 54,
+        "shortest_routes": 54,
+        "mean_distance": 14.423704,
+        "mean_expanded_nodes": 31.648148
+      },
+      "neural_astar": {
+        "total": 54,
+        "legal_routes": 54,
+        "shortest_routes": 44,
+        "mean_distance": 16.34963,
+        "mean_expanded_nodes": 25.240741
+      }
+    },
+    "L2/scene_009": {
+      "astar": {
+        "total": 65,
+        "legal_routes": 65,
+        "shortest_routes": 65,
+        "mean_distance": 14.762308,
+        "mean_expanded_nodes": 31.861538
+      },
+      "neural_astar": {
+        "total": 65,
+        "legal_routes": 65,
+        "shortest_routes": 52,
+        "mean_distance": 16.842308,
+        "mean_expanded_nodes": 25.123077
+      }
+    },
+    "L2/scene_010": {
+      "astar": {
+        "total": 52,
+        "legal_routes": 52,
+        "shortest_routes": 52,
+        "mean_distance": 15.208462,
+        "mean_expanded_nodes": 34.076923
+      },
+      "neural_astar": {
+        "total": 52,
+        "legal_routes": 52,
+        "shortest_routes": 42,
+        "mean_distance": 17.208462,
+        "mean_expanded_nodes": 26.346154
+      }
+    },
+    "L3/scene_001": {
+      "astar": {
+        "total": 42,
+        "legal_routes": 42,
+        "shortest_routes": 42,
+        "mean_distance": 14.912857,
+        "mean_expanded_nodes": 33.166667
+      },
+      "neural_astar": {
+        "total": 42,
+        "legal_routes": 42,
+        "shortest_routes": 36,
+        "mean_distance": 16.398571,
+        "mean_expanded_nodes": 25.02381
+      }
+    },
+    "L3/scene_002": {
+      "astar": {
+        "total": 41,
+        "legal_routes": 41,
+        "shortest_routes": 41,
+        "mean_distance": 13.535854,
+        "mean_expanded_nodes": 28.853659
+      },
+      "neural_astar": {
+        "total": 41,
+        "legal_routes": 41,
+        "shortest_routes": 33,
+        "mean_distance": 15.565122,
+        "mean_expanded_nodes": 24.585366
+      }
+    },
+    "L3/scene_003": {
+      "astar": {
+        "total": 50,
+        "legal_routes": 50,
+        "shortest_routes": 50,
+        "mean_distance": 14.086,
+        "mean_expanded_nodes": 30.76
+      },
+      "neural_astar": {
+        "total": 50,
+        "legal_routes": 50,
+        "shortest_routes": 40,
+        "mean_distance": 16.166,
+        "mean_expanded_nodes": 24.5
+      }
+    },
+    "L3/scene_004": {
+      "astar": {
+        "total": 38,
+        "legal_routes": 38,
+        "shortest_routes": 38,
+        "mean_distance": 14.446316,
+        "mean_expanded_nodes": 31.973684
+      },
+      "neural_astar": {
+        "total": 38,
+        "legal_routes": 38,
+        "shortest_routes": 32,
+        "mean_distance": 16.088421,
+        "mean_expanded_nodes": 25.657895
+      }
+    },
+    "L3/scene_005": {
+      "astar": {
+        "total": 37,
+        "legal_routes": 37,
+        "shortest_routes": 37,
+        "mean_distance": 13.610541,
+        "mean_expanded_nodes": 28.648649
+      },
+      "neural_astar": {
+        "total": 37,
+        "legal_routes": 37,
+        "shortest_routes": 33,
+        "mean_distance": 14.734865,
+        "mean_expanded_nodes": 21.054054
+      }
+    },
+    "L3/scene_006": {
+      "astar": {
+        "total": 45,
+        "legal_routes": 45,
+        "shortest_routes": 45,
+        "mean_distance": 13.674444,
+        "mean_expanded_nodes": 28.688889
+      },
+      "neural_astar": {
+        "total": 45,
+        "legal_routes": 45,
+        "shortest_routes": 40,
+        "mean_distance": 14.83,
+        "mean_expanded_nodes": 21.933333
+      }
+    },
+    "L3/scene_007": {
+      "astar": {
+        "total": 35,
+        "legal_routes": 35,
+        "shortest_routes": 35,
+        "mean_distance": 14.45,
+        "mean_expanded_nodes": 32.2
+      },
+      "neural_astar": {
+        "total": 35,
+        "legal_routes": 35,
+        "shortest_routes": 31,
+        "mean_distance": 15.638571,
+        "mean_expanded_nodes": 23.2
+      }
+    },
+    "L3/scene_008": {
+      "astar": {
+        "total": 41,
+        "legal_routes": 41,
+        "shortest_routes": 41,
+        "mean_distance": 14.333415,
+        "mean_expanded_nodes": 30.341463
+      },
+      "neural_astar": {
+        "total": 41,
+        "legal_routes": 41,
+        "shortest_routes": 39,
+        "mean_distance": 14.840732,
+        "mean_expanded_nodes": 22.097561
+      }
+    },
+    "L3/scene_009": {
+      "astar": {
+        "total": 43,
+        "legal_routes": 43,
+        "shortest_routes": 43,
+        "mean_distance": 13.763023,
+        "mean_expanded_nodes": 29.116279
+      },
+      "neural_astar": {
+        "total": 43,
+        "legal_routes": 43,
+        "shortest_routes": 34,
+        "mean_distance": 15.939767,
+        "mean_expanded_nodes": 23.906977
+      }
+    },
+    "L3/scene_010": {
+      "astar": {
+        "total": 44,
+        "legal_routes": 44,
+        "shortest_routes": 44,
+        "mean_distance": 14.467727,
+        "mean_expanded_nodes": 31.454545
+      },
+      "neural_astar": {
+        "total": 44,
+        "legal_routes": 44,
+        "shortest_routes": 34,
+        "mean_distance": 16.831364,
+        "mean_expanded_nodes": 25.068182
+      }
+    },
+    "L4/scene_001": {
+      "astar": {
+        "total": 19,
+        "legal_routes": 19,
+        "shortest_routes": 19,
+        "mean_distance": 14.743684,
+        "mean_expanded_nodes": 31.684211
+      },
+      "neural_astar": {
+        "total": 19,
+        "legal_routes": 19,
+        "shortest_routes": 15,
+        "mean_distance": 16.933158,
+        "mean_expanded_nodes": 23.526316
+      }
+    },
+    "L4/scene_002": {
+      "astar": {
+        "total": 33,
+        "legal_routes": 33,
+        "shortest_routes": 33,
+        "mean_distance": 14.479091,
+        "mean_expanded_nodes": 32.69697
+      },
+      "neural_astar": {
+        "total": 33,
+        "legal_routes": 33,
+        "shortest_routes": 27,
+        "mean_distance": 16.37,
+        "mean_expanded_nodes": 25.606061
+      }
+    },
+    "L4/scene_003": {
+      "astar": {
+        "total": 24,
+        "legal_routes": 24,
+        "shortest_routes": 24,
+        "mean_distance": 14.936667,
+        "mean_expanded_nodes": 33.875
+      },
+      "neural_astar": {
+        "total": 24,
+        "legal_routes": 24,
+        "shortest_routes": 20,
+        "mean_distance": 16.67,
+        "mean_expanded_nodes": 27.583333
+      }
+    },
+    "L4/scene_004": {
+      "astar": {
+        "total": 23,
+        "legal_routes": 23,
+        "shortest_routes": 23,
+        "mean_distance": 13.20913,
+        "mean_expanded_nodes": 30
+      },
+      "neural_astar": {
+        "total": 23,
+        "legal_routes": 23,
+        "shortest_routes": 16,
+        "mean_distance": 16.374348,
+        "mean_expanded_nodes": 24.869565
+      }
+    },
+    "L4/scene_005": {
+      "astar": {
+        "total": 24,
+        "legal_routes": 24,
+        "shortest_routes": 24,
+        "mean_distance": 13.4325,
+        "mean_expanded_nodes": 28.208333
+      },
+      "neural_astar": {
+        "total": 24,
+        "legal_routes": 24,
+        "shortest_routes": 18,
+        "mean_distance": 16.0325,
+        "mean_expanded_nodes": 23.291667
+      }
+    },
+    "L4/scene_006": {
+      "astar": {
+        "total": 30,
+        "legal_routes": 30,
+        "shortest_routes": 30,
+        "mean_distance": 15.27,
+        "mean_expanded_nodes": 34.233333
+      },
+      "neural_astar": {
+        "total": 30,
+        "legal_routes": 30,
+        "shortest_routes": 24,
+        "mean_distance": 17.35,
+        "mean_expanded_nodes": 25.566667
+      }
+    },
+    "L4/scene_007": {
+      "astar": {
+        "total": 29,
+        "legal_routes": 29,
+        "shortest_routes": 29,
+        "mean_distance": 15.611379,
+        "mean_expanded_nodes": 34.896552
+      },
+      "neural_astar": {
+        "total": 29,
+        "legal_routes": 29,
+        "shortest_routes": 23,
+        "mean_distance": 17.763103,
+        "mean_expanded_nodes": 27.275862
+      }
+    },
+    "L4/scene_008": {
+      "astar": {
+        "total": 26,
+        "legal_routes": 26,
+        "shortest_routes": 26,
+        "mean_distance": 16.308462,
+        "mean_expanded_nodes": 37.538462
+      },
+      "neural_astar": {
+        "total": 26,
+        "legal_routes": 26,
+        "shortest_routes": 20,
+        "mean_distance": 18.708462,
+        "mean_expanded_nodes": 29.038462
+      }
+    },
+    "L4/scene_009": {
+      "astar": {
+        "total": 19,
+        "legal_routes": 19,
+        "shortest_routes": 19,
+        "mean_distance": 13.675263,
+        "mean_expanded_nodes": 28.526316
+      },
+      "neural_astar": {
+        "total": 19,
+        "legal_routes": 19,
+        "shortest_routes": 17,
+        "mean_distance": 14.77,
+        "mean_expanded_nodes": 23.157895
+      }
+    },
+    "L4/scene_010": {
+      "astar": {
+        "total": 25,
+        "legal_routes": 25,
+        "shortest_routes": 25,
+        "mean_distance": 12.598,
+        "mean_expanded_nodes": 24.44
+      },
+      "neural_astar": {
+        "total": 25,
+        "legal_routes": 25,
+        "shortest_routes": 24,
+        "mean_distance": 13.014,
+        "mean_expanded_nodes": 19.36
+      }
+    },
+    "L5/scene_001": {
+      "astar": {
+        "total": 9,
+        "legal_routes": 9,
+        "shortest_routes": 9,
+        "mean_distance": 14.081111,
+        "mean_expanded_nodes": 29.333333
+      },
+      "neural_astar": {
+        "total": 9,
+        "legal_routes": 9,
+        "shortest_routes": 8,
+        "mean_distance": 15.236667,
+        "mean_expanded_nodes": 23.111111
+      }
+    },
+    "L5/scene_002": {
+      "astar": {
+        "total": 5,
+        "legal_routes": 5,
+        "shortest_routes": 5,
+        "mean_distance": 13.73,
+        "mean_expanded_nodes": 27.8
+      },
+      "neural_astar": {
+        "total": 5,
+        "legal_routes": 5,
+        "shortest_routes": 4,
+        "mean_distance": 15.81,
+        "mean_expanded_nodes": 20
+      }
+    },
+    "L5/scene_003": {
+      "astar": {
+        "total": 14,
+        "legal_routes": 14,
+        "shortest_routes": 14,
+        "mean_distance": 14.17,
+        "mean_expanded_nodes": 31.785714
+      },
+      "neural_astar": {
+        "total": 14,
+        "legal_routes": 14,
+        "shortest_routes": 10,
+        "mean_distance": 17.141429,
+        "mean_expanded_nodes": 26.142857
+      }
+    },
+    "L5/scene_004": {
+      "astar": {
+        "total": 11,
+        "legal_routes": 11,
+        "shortest_routes": 11,
+        "mean_distance": 13.879091,
+        "mean_expanded_nodes": 31.272727
+      },
+      "neural_astar": {
+        "total": 11,
+        "legal_routes": 11,
+        "shortest_routes": 9,
+        "mean_distance": 15.77,
+        "mean_expanded_nodes": 25.181818
+      }
+    },
+    "L5/scene_005": {
+      "astar": {
+        "total": 10,
+        "legal_routes": 10,
+        "shortest_routes": 10,
+        "mean_distance": 16.26,
+        "mean_expanded_nodes": 37.5
+      },
+      "neural_astar": {
+        "total": 10,
+        "legal_routes": 10,
+        "shortest_routes": 10,
+        "mean_distance": 16.26,
+        "mean_expanded_nodes": 24.8
+      }
+    },
+    "L5/scene_006": {
+      "astar": {
+        "total": 13,
+        "legal_routes": 13,
+        "shortest_routes": 13,
+        "mean_distance": 13.762308,
+        "mean_expanded_nodes": 32.384615
+      },
+      "neural_astar": {
+        "total": 13,
+        "legal_routes": 13,
+        "shortest_routes": 10,
+        "mean_distance": 16.162308,
+        "mean_expanded_nodes": 27.307692
+      }
+    },
+    "L5/scene_007": {
+      "astar": {
+        "total": 17,
+        "legal_routes": 17,
+        "shortest_routes": 17,
+        "mean_distance": 13.181765,
+        "mean_expanded_nodes": 27.058824
+      },
+      "neural_astar": {
+        "total": 17,
+        "legal_routes": 17,
+        "shortest_routes": 16,
+        "mean_distance": 13.793529,
+        "mean_expanded_nodes": 20.352941
+      }
+    },
+    "L5/scene_008": {
+      "astar": {
+        "total": 4,
+        "legal_routes": 4,
+        "shortest_routes": 4,
+        "mean_distance": 13.895,
+        "mean_expanded_nodes": 31
+      },
+      "neural_astar": {
+        "total": 4,
+        "legal_routes": 4,
+        "shortest_routes": 4,
+        "mean_distance": 13.895,
+        "mean_expanded_nodes": 18.75
+      }
+    },
+    "L5/scene_009": {
+      "astar": {
+        "total": 17,
+        "legal_routes": 17,
+        "shortest_routes": 17,
+        "mean_distance": 14.211176,
+        "mean_expanded_nodes": 29.705882
+      },
+      "neural_astar": {
+        "total": 17,
+        "legal_routes": 17,
+        "shortest_routes": 15,
+        "mean_distance": 15.434706,
+        "mean_expanded_nodes": 23.117647
+      }
+    },
+    "L5/scene_010": {
+      "astar": {
+        "total": 16,
+        "legal_routes": 16,
+        "shortest_routes": 16,
+        "mean_distance": 13.045,
+        "mean_expanded_nodes": 28.4375
+      },
+      "neural_astar": {
+        "total": 16,
+        "legal_routes": 16,
+        "shortest_routes": 13,
+        "mean_distance": 14.995,
+        "mean_expanded_nodes": 22.1875
+      }
+    }
+  }
+}

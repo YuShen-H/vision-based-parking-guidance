@@ -1,0 +1,1148 @@
+{
+  "scenes": [
+    {
+      "scene": 1,
+      "changed_pixels": 29062,
+      "protected_pixels_changed": 0,
+      "patches": [
+        {
+          "region_xyxy": [
+            60,
+            1,
+            425,
+            140
+          ],
+          "exterior_pixels_selected": 2396,
+          "exterior_vehicle_like_pixels_before_after": [
+            1396,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 1,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                424,
+                774
+              ],
+              "old_ends": [
+                202,
+                341
+              ]
+            },
+            {
+              "bay": 3,
+              "source_variant": "direct_camera",
+              "length_px": 75,
+              "visible_end_pixels": [
+                257,
+                791
+              ],
+              "old_ends": [
+                227,
+                589
+              ]
+            },
+            {
+              "bay": 4,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                750,
+                531
+              ],
+              "old_ends": [
+                250,
+                487
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            492,
+            1,
+            876,
+            140
+          ],
+          "exterior_pixels_selected": 2452,
+          "exterior_vehicle_like_pixels_before_after": [
+            1390,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 9,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                429,
+                464
+              ],
+              "old_ends": [
+                7,
+                195
+              ]
+            },
+            {
+              "bay": 11,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                765,
+                533
+              ],
+              "old_ends": [
+                181,
+                437
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            58,
+            1049,
+            425,
+            1188
+          ],
+          "exterior_pixels_selected": 3023,
+          "exterior_vehicle_like_pixels_before_after": [
+            2178,
+            1
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 74,
+              "source_variant": "early",
+              "length_px": 76,
+              "visible_end_pixels": [
+                578,
+                634
+              ],
+              "old_ends": [
+                358,
+                154
+              ]
+            },
+            {
+              "bay": 76,
+              "source_variant": "early",
+              "length_px": 72,
+              "visible_end_pixels": [
+                616,
+                570
+              ],
+              "old_ends": [
+                619,
+                69
+              ]
+            },
+            {
+              "bay": 77,
+              "source_variant": "early",
+              "length_px": 71,
+              "visible_end_pixels": [
+                351,
+                467
+              ],
+              "old_ends": [
+                184,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            492,
+            1049,
+            876,
+            1188
+          ],
+          "exterior_pixels_selected": 0,
+          "exterior_vehicle_like_pixels_before_after": [
+            0,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 79,
+              "source_variant": "early",
+              "length_px": 71,
+              "visible_end_pixels": [
+                620,
+                565
+              ],
+              "old_ends": [
+                267,
+                34
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "before": {
+          "roof_hits": 1548,
+          "roof_reference_pixels": 8887,
+          "body_hits": 1755,
+          "body_reference_pixels": 6657,
+          "empty_bays_with_vehicle_like_area": 0,
+          "cars_with_reference_at_both_ends": 5,
+          "cars_with_both_ends": 0
+        },
+        "corner_repair": {
+          "roof_hits": 2106,
+          "roof_reference_pixels": 8887,
+          "body_hits": 3721,
+          "body_reference_pixels": 6657,
+          "empty_bays_with_vehicle_like_area": 0,
+          "cars_with_reference_at_both_ends": 5,
+          "cars_with_both_ends": 4
+        }
+      }
+    },
+    {
+      "scene": 2,
+      "changed_pixels": 27901,
+      "protected_pixels_changed": 0,
+      "patches": [
+        {
+          "region_xyxy": [
+            60,
+            1,
+            425,
+            140
+          ],
+          "exterior_pixels_selected": 865,
+          "exterior_vehicle_like_pixels_before_after": [
+            683,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 3,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                678,
+                554
+              ],
+              "old_ends": [
+                275,
+                441
+              ]
+            },
+            {
+              "bay": 6,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                649,
+                533
+              ],
+              "old_ends": [
+                16,
+                600
+              ]
+            },
+            {
+              "bay": 7,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                688,
+                581
+              ],
+              "old_ends": [
+                46,
+                633
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            492,
+            1,
+            876,
+            140
+          ],
+          "exterior_pixels_selected": 3446,
+          "exterior_vehicle_like_pixels_before_after": [
+            2068,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 8,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                672,
+                580
+              ],
+              "old_ends": [
+                375,
+                418
+              ]
+            },
+            {
+              "bay": 11,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                765,
+                532
+              ],
+              "old_ends": [
+                256,
+                468
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            58,
+            1049,
+            425,
+            1188
+          ],
+          "exterior_pixels_selected": 2125,
+          "exterior_vehicle_like_pixels_before_after": [
+            1497,
+            1
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 71,
+              "source_variant": "early",
+              "length_px": 76,
+              "visible_end_pixels": [
+                674,
+                315
+              ],
+              "old_ends": [
+                329,
+                190
+              ]
+            },
+            {
+              "bay": 72,
+              "source_variant": "direct_camera",
+              "length_px": 76,
+              "visible_end_pixels": [
+                756,
+                387
+              ],
+              "old_ends": [
+                430,
+                372
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            492,
+            1049,
+            876,
+            1188
+          ],
+          "exterior_pixels_selected": 0,
+          "exterior_vehicle_like_pixels_before_after": [
+            0,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 79,
+              "source_variant": "early",
+              "length_px": 71,
+              "visible_end_pixels": [
+                620,
+                565
+              ],
+              "old_ends": [
+                267,
+                34
+              ]
+            },
+            {
+              "bay": 81,
+              "source_variant": "early",
+              "length_px": 76,
+              "visible_end_pixels": [
+                449,
+                221
+              ],
+              "old_ends": [
+                119,
+                153
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "before": {
+          "roof_hits": 2000,
+          "roof_reference_pixels": 9535,
+          "body_hits": 2256,
+          "body_reference_pixels": 7651,
+          "empty_bays_with_vehicle_like_area": 0,
+          "cars_with_reference_at_both_ends": 5,
+          "cars_with_both_ends": 0
+        },
+        "corner_repair": {
+          "roof_hits": 2149,
+          "roof_reference_pixels": 9535,
+          "body_hits": 4799,
+          "body_reference_pixels": 7651,
+          "empty_bays_with_vehicle_like_area": 0,
+          "cars_with_reference_at_both_ends": 5,
+          "cars_with_both_ends": 5
+        }
+      }
+    },
+    {
+      "scene": 3,
+      "changed_pixels": 32476,
+      "protected_pixels_changed": 0,
+      "patches": [
+        {
+          "region_xyxy": [
+            60,
+            1,
+            425,
+            140
+          ],
+          "exterior_pixels_selected": 0,
+          "exterior_vehicle_like_pixels_before_after": [
+            0,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 4,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                262,
+                533
+              ],
+              "old_ends": [
+                96,
+                611
+              ]
+            },
+            {
+              "bay": 5,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                428,
+                371
+              ],
+              "old_ends": [
+                15,
+                511
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            492,
+            1,
+            876,
+            140
+          ],
+          "exterior_pixels_selected": 994,
+          "exterior_vehicle_like_pixels_before_after": [
+            678,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 8,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                672,
+                580
+              ],
+              "old_ends": [
+                375,
+                418
+              ]
+            },
+            {
+              "bay": 10,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                676,
+                555
+              ],
+              "old_ends": [
+                176,
+                541
+              ]
+            },
+            {
+              "bay": 11,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                299,
+                533
+              ],
+              "old_ends": [
+                56,
+                414
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            58,
+            1049,
+            425,
+            1188
+          ],
+          "exterior_pixels_selected": 3023,
+          "exterior_vehicle_like_pixels_before_after": [
+            2178,
+            1
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 71,
+              "source_variant": "early",
+              "length_px": 76,
+              "visible_end_pixels": [
+                673,
+                314
+              ],
+              "old_ends": [
+                329,
+                274
+              ]
+            },
+            {
+              "bay": 74,
+              "source_variant": "early",
+              "length_px": 76,
+              "visible_end_pixels": [
+                578,
+                634
+              ],
+              "old_ends": [
+                358,
+                154
+              ]
+            },
+            {
+              "bay": 76,
+              "source_variant": "early",
+              "length_px": 72,
+              "visible_end_pixels": [
+                616,
+                570
+              ],
+              "old_ends": [
+                619,
+                69
+              ]
+            },
+            {
+              "bay": 77,
+              "source_variant": "early",
+              "length_px": 71,
+              "visible_end_pixels": [
+                351,
+                467
+              ],
+              "old_ends": [
+                184,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            492,
+            1049,
+            876,
+            1188
+          ],
+          "exterior_pixels_selected": 0,
+          "exterior_vehicle_like_pixels_before_after": [
+            0,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 81,
+              "source_variant": "early",
+              "length_px": 76,
+              "visible_end_pixels": [
+                449,
+                221
+              ],
+              "old_ends": [
+                68,
+                156
+              ]
+            },
+            {
+              "bay": 82,
+              "source_variant": "early",
+              "length_px": 76,
+              "visible_end_pixels": [
+                540,
+                300
+              ],
+              "old_ends": [
+                586,
+                238
+              ]
+            },
+            {
+              "bay": 83,
+              "source_variant": "early",
+              "length_px": 76,
+              "visible_end_pixels": [
+                635,
+                301
+              ],
+              "old_ends": [
+                407,
+                66
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "before": {
+          "roof_hits": 2295,
+          "roof_reference_pixels": 8853,
+          "body_hits": 1479,
+          "body_reference_pixels": 6540,
+          "empty_bays_with_vehicle_like_area": 0,
+          "cars_with_reference_at_both_ends": 4,
+          "cars_with_both_ends": 0
+        },
+        "corner_repair": {
+          "roof_hits": 2721,
+          "roof_reference_pixels": 8853,
+          "body_hits": 3567,
+          "body_reference_pixels": 6540,
+          "empty_bays_with_vehicle_like_area": 0,
+          "cars_with_reference_at_both_ends": 4,
+          "cars_with_both_ends": 3
+        }
+      }
+    },
+    {
+      "scene": 4,
+      "changed_pixels": 35360,
+      "protected_pixels_changed": 0,
+      "patches": [
+        {
+          "region_xyxy": [
+            60,
+            1,
+            425,
+            140
+          ],
+          "exterior_pixels_selected": 3261,
+          "exterior_vehicle_like_pixels_before_after": [
+            2079,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 1,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                432,
+                789
+              ],
+              "old_ends": [
+                202,
+                341
+              ]
+            },
+            {
+              "bay": 3,
+              "source_variant": "direct_camera",
+              "length_px": 76,
+              "visible_end_pixels": [
+                276,
+                807
+              ],
+              "old_ends": [
+                227,
+                589
+              ]
+            },
+            {
+              "bay": 4,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                750,
+                531
+              ],
+              "old_ends": [
+                250,
+                487
+              ]
+            },
+            {
+              "bay": 6,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                649,
+                533
+              ],
+              "old_ends": [
+                16,
+                600
+              ]
+            },
+            {
+              "bay": 7,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                688,
+                581
+              ],
+              "old_ends": [
+                46,
+                633
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            492,
+            1,
+            876,
+            140
+          ],
+          "exterior_pixels_selected": 3446,
+          "exterior_vehicle_like_pixels_before_after": [
+            2068,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 8,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                676,
+                581
+              ],
+              "old_ends": [
+                64,
+                631
+              ]
+            },
+            {
+              "bay": 9,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                429,
+                464
+              ],
+              "old_ends": [
+                29,
+                507
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            58,
+            1049,
+            425,
+            1188
+          ],
+          "exterior_pixels_selected": 0,
+          "exterior_vehicle_like_pixels_before_after": [
+            0,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 74,
+              "source_variant": "early",
+              "length_px": 76,
+              "visible_end_pixels": [
+                579,
+                214
+              ],
+              "old_ends": [
+                560,
+                46
+              ]
+            },
+            {
+              "bay": 75,
+              "source_variant": "early",
+              "length_px": 76,
+              "visible_end_pixels": [
+                586,
+                635
+              ],
+              "old_ends": [
+                545,
+                72
+              ]
+            },
+            {
+              "bay": 76,
+              "source_variant": "early",
+              "length_px": 72,
+              "visible_end_pixels": [
+                613,
+                625
+              ],
+              "old_ends": [
+                619,
+                69
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            492,
+            1049,
+            876,
+            1188
+          ],
+          "exterior_pixels_selected": 0,
+          "exterior_vehicle_like_pixels_before_after": [
+            0,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 79,
+              "source_variant": "early",
+              "length_px": 71,
+              "visible_end_pixels": [
+                620,
+                565
+              ],
+              "old_ends": [
+                267,
+                34
+              ]
+            },
+            {
+              "bay": 82,
+              "source_variant": "direct_camera",
+              "length_px": 76,
+              "visible_end_pixels": [
+                371,
+                565
+              ],
+              "old_ends": [
+                362,
+                260
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "before": {
+          "roof_hits": 2440,
+          "roof_reference_pixels": 11715,
+          "body_hits": 2424,
+          "body_reference_pixels": 7699,
+          "empty_bays_with_vehicle_like_area": 0,
+          "cars_with_reference_at_both_ends": 5,
+          "cars_with_both_ends": 0
+        },
+        "corner_repair": {
+          "roof_hits": 2842,
+          "roof_reference_pixels": 11715,
+          "body_hits": 4575,
+          "body_reference_pixels": 7699,
+          "empty_bays_with_vehicle_like_area": 0,
+          "cars_with_reference_at_both_ends": 5,
+          "cars_with_both_ends": 5
+        }
+      }
+    },
+    {
+      "scene": 5,
+      "changed_pixels": 33917,
+      "protected_pixels_changed": 0,
+      "patches": [
+        {
+          "region_xyxy": [
+            60,
+            1,
+            425,
+            140
+          ],
+          "exterior_pixels_selected": 3261,
+          "exterior_vehicle_like_pixels_before_after": [
+            2079,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 1,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                430,
+                796
+              ],
+              "old_ends": [
+                202,
+                341
+              ]
+            },
+            {
+              "bay": 3,
+              "source_variant": "direct_camera",
+              "length_px": 76,
+              "visible_end_pixels": [
+                280,
+                807
+              ],
+              "old_ends": [
+                103,
+                672
+              ]
+            },
+            {
+              "bay": 4,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                262,
+                531
+              ],
+              "old_ends": [
+                114,
+                643
+              ]
+            },
+            {
+              "bay": 5,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                428,
+                371
+              ],
+              "old_ends": [
+                15,
+                511
+              ]
+            },
+            {
+              "bay": 6,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                678,
+                565
+              ],
+              "old_ends": [
+                16,
+                600
+              ]
+            },
+            {
+              "bay": 7,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                688,
+                581
+              ],
+              "old_ends": [
+                46,
+                633
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            492,
+            1,
+            876,
+            140
+          ],
+          "exterior_pixels_selected": 0,
+          "exterior_vehicle_like_pixels_before_after": [
+            0,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 9,
+              "source_variant": "early",
+              "length_px": 78,
+              "visible_end_pixels": [
+                429,
+                464
+              ],
+              "old_ends": [
+                7,
+                195
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            58,
+            1049,
+            425,
+            1188
+          ],
+          "exterior_pixels_selected": 2125,
+          "exterior_vehicle_like_pixels_before_after": [
+            1497,
+            1
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 71,
+              "source_variant": "early",
+              "length_px": 73,
+              "visible_end_pixels": [
+                481,
+                190
+              ],
+              "old_ends": [
+                297,
+                161
+              ]
+            }
+          ]
+        },
+        {
+          "region_xyxy": [
+            492,
+            1049,
+            876,
+            1188
+          ],
+          "exterior_pixels_selected": 2844,
+          "exterior_vehicle_like_pixels_before_after": [
+            1686,
+            0
+          ],
+          "vehicle_edits": [
+            {
+              "bay": 78,
+              "source_variant": "early",
+              "length_px": 71,
+              "visible_end_pixels": [
+                605,
+                606
+              ],
+              "old_ends": [
+                572,
+                11
+              ]
+            },
+            {
+              "bay": 83,
+              "source_variant": "direct_camera",
+              "length_px": 76,
+              "visible_end_pixels": [
+                414,
+                534
+              ],
+              "old_ends": [
+                481,
+                369
+              ]
+            },
+            {
+              "bay": 84,
+              "source_variant": "early",
+              "length_px": 73,
+              "visible_end_pixels": [
+                452,
+                201
+              ],
+              "old_ends": [
+                310,
+                180
+              ]
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "before": {
+          "roof_hits": 1995,
+          "roof_reference_pixels": 10300,
+          "body_hits": 2593,
+          "body_reference_pixels": 8787,
+          "empty_bays_with_vehicle_like_area": 0,
+          "cars_with_reference_at_both_ends": 7,
+          "cars_with_both_ends": 1
+        },
+        "corner_repair": {
+          "roof_hits": 2961,
+          "roof_reference_pixels": 10300,
+          "body_hits": 4058,
+          "body_reference_pixels": 8787,
+          "empty_bays_with_vehicle_like_area": 0,
+          "cars_with_reference_at_both_ends": 7,
+          "cars_with_both_ends": 5
+        }
+      }
+    }
+  ],
+  "totals": {
+    "before": {
+      "roof_hits": 10278,
+      "roof_reference_pixels": 49290,
+      "body_hits": 10507,
+      "body_reference_pixels": 37334,
+      "empty_bays_with_vehicle_like_area": 0,
+      "cars_with_reference_at_both_ends": 26,
+      "cars_with_both_ends": 1
+    },
+    "corner_repair": {
+      "roof_hits": 12779,
+      "roof_reference_pixels": 49290,
+      "body_hits": 20720,
+      "body_reference_pixels": 37334,
+      "empty_bays_with_vehicle_like_area": 0,
+      "cars_with_reference_at_both_ends": 26,
+      "cars_with_both_ends": 22
+    }
+  }
+}
