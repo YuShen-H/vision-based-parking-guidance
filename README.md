@@ -2,7 +2,7 @@
 
 An offline parking guidance prototype for National Central University (NCU). The system aligns fixed-camera views into an RGB bird’s-eye view (BEV), maps parking-space detections onto the lot, and plans routes along one-way lanes.
 
-**Team 05** · 黃御珅, 陸薏如, 蔡咏學
+**Team** · 黃御珅, 陸薏如, 蔡咏學
 
 [Run the campus demo](#run-the-demo) · [Watch the 45-second showcase](demo-video2/parking_demo.mp4) · [Explore the Blender benchmark](#blender-benchmark)
 
